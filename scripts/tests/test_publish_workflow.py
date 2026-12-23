@@ -19,7 +19,9 @@ class PublishWorkflowTest(unittest.TestCase):
             self.assertNotIn("\n  push:", workflow)
             self.assertNotIn("\n  pull_request:", workflow)
         self.assertIn("publish-documentation.sh", docs)
-        self.assertNotIn("deploy-pages", docs)
+        self.assertIn("actions/deploy-pages@", docs)
+        self.assertIn("name: github-pages", docs)
+        self.assertIn("https://jcube.ravcube.com", docs)
         self.assertIn("steps.tag.outputs.commit", github)
         self.assertIn("upload-artifact", github)
         self.assertIn("download-artifact", central)
@@ -28,6 +30,23 @@ class PublishWorkflowTest(unittest.TestCase):
     def test_release_workflow_header_is_at_root(self):
         workflow = (ROOT / ".github/workflows/release.yml").read_text(encoding="utf-8")
         self.assertTrue(workflow.startswith("name: "))
+
+    def test_release_uses_the_created_tag(self):
+        workflow = (ROOT / ".github/workflows/release.yml").read_text(encoding="utf-8")
+        self.assertIn('echo "tag=$tag" >> "$GITHUB_OUTPUT"', workflow)
+        self.assertIn("steps.tag.outputs.tag", workflow)
+        self.assertIn('gh release view "$RELEASE_TAG"', workflow)
+        self.assertIn('gh release create "$RELEASE_TAG" --verify-tag', workflow)
+        self.assertIn("--generate-notes", workflow)
+        self.assertIn("--latest", workflow)
+
+    def test_release_status_depends_on_merge_target(self):
+        workflow = (ROOT / ".github/workflows/release.yml").read_text(encoding="utf-8")
+        self.assertNotIn("branches: [master]", workflow)
+        self.assertIn("github.event.pull_request.base.ref", workflow)
+        self.assertIn('TARGET_BRANCH" == "master"', workflow)
+        self.assertIn("--prerelease --latest=false", workflow)
+        self.assertIn('gh release edit "$RELEASE_TAG" --prerelease=false --latest', workflow)
 
     def run_publish(self, failure):
         bash = shutil.which("bash")
