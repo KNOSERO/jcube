@@ -445,6 +445,16 @@ na publiczne typy. Kontrakt EntityViewExecutor znajduje się w Data core pod
 dotychczasową nazwą pakietu. Zaktualizowano przewodniki instalacji i kontrolę
 struktury modułów.
 
+## [2026-12-23] wydania | GitHub Release po scaleniu
+
+Workflow tworzący tag wydania tworzy również GitHub Release z tym tagiem
+i wygenerowanymi informacjami o zmianach. Ponowienie pomija istniejące wydanie.
+
+## [2026-12-23] wydania | Pre-release dla pozostałych gałęzi
+
+Scalenie `release/*` do `master` tworzy Latest, a do pozostałych gałęzi
+GitHub Pre-release. Oba używają numerowanych tagów wydania.
+
 ## [2026-12-23] publikacja | Kontrakty common w artefaktach API
 
 Źródła modułów `lib:*:common` są kompilowane w API. Moduły te pominięto
@@ -459,3 +469,9 @@ w Maven Repository.
 ## [2026-12-23] dokumentacja | Odznaka publikacji Maven Central
 
 README pokazuje stan workflow publikacji Maven Central.
+
+## [2026-12-23] dokumentacja | Domena GitHub Pages
+
+Workflow wdraża dokumentację w środowisku `github-pages` pod adresem
+[jcube.ravcube.com](https://jcube.ravcube.com). Zachowano branch `documentation`.
+Konfiguracja domeny w ustawieniach Pages i DNS jest wymagana w GitHub.
