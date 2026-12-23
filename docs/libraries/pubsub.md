@@ -9,6 +9,7 @@ Rozsyła tekstowe sygnały pomiędzy aktywnymi subskrybentami Redis.
 ~~~kotlin
 dependencies {
     implementation("com.ravcube.jcube.lib.pubsub:api")
+    implementation("com.ravcube.jcube.lib.pubsub:core")
 }
 ~~~
 
@@ -18,9 +19,14 @@ Wersję ustala [BOM JCube](../getting-started/index.md). W Maven użyj podanych 
 <summary>Maven</summary>
 
 ~~~xml
+
 <dependency>
   <groupId>com.ravcube.jcube.lib.pubsub</groupId>
   <artifactId>api</artifactId>
+</dependency>
+<dependency>
+  <groupId>com.ravcube.jcube.lib.pubsub</groupId>
+  <artifactId>core</artifactId>
 </dependency>
 ~~~
 
@@ -39,6 +45,9 @@ class PubSubConfiguration {}
 ~~~
 
 Włącz profil `redis`. Ustaw połączenie według [Cache](cache/redis.md).
+Dodaj do aplikacji `org.springframework.boot:spring-boot-starter-data-redis`.
+Moduł Pub/Sub nie pobiera startera Redis w czasie uruchomienia.
+Przy ręcznej konfiguracji dostarcz również Spring Context i Spring Data Redis.
 
 ## Publikacja i odbiór
 

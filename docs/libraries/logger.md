@@ -7,6 +7,7 @@ Udostępnia neutralny interfejs logowania z domyślną implementacją Spring.
 ~~~kotlin
 dependencies {
     implementation("com.ravcube.jcube.lib.logger:api")
+    implementation("com.ravcube.jcube.lib.logger:core")
 }
 ~~~
 
@@ -16,9 +17,14 @@ Wersję ustala [BOM JCube](../getting-started/index.md). W Maven użyj podanych 
 <summary>Maven</summary>
 
 ~~~xml
+
 <dependency>
   <groupId>com.ravcube.jcube.lib.logger</groupId>
   <artifactId>api</artifactId>
+</dependency>
+<dependency>
+  <groupId>com.ravcube.jcube.lib.logger</groupId>
+  <artifactId>core</artifactId>
 </dependency>
 ~~~
 

@@ -7,6 +7,7 @@ Integruje aplikację Spring z Keycloak i zabezpiecza żądania tokenem JWT.
 ~~~kotlin
 dependencies {
     implementation("com.ravcube.jcube.lib.security:api")
+    implementation("com.ravcube.jcube.lib.security:core")
 }
 ~~~
 
@@ -16,9 +17,14 @@ Wersję ustala [BOM JCube](../getting-started/index.md). W Maven użyj podanych 
 <summary>Maven</summary>
 
 ~~~xml
+
 <dependency>
   <groupId>com.ravcube.jcube.lib.security</groupId>
   <artifactId>api</artifactId>
+</dependency>
+<dependency>
+  <groupId>com.ravcube.jcube.lib.security</groupId>
+  <artifactId>core</artifactId>
 </dependency>
 ~~~
 

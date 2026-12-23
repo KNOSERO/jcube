@@ -25,6 +25,34 @@ Wersję Spring Boot wybiera aplikacja. Spring Cloud należy dobrać według
 Zwykły Gradle `platform` dopuszcza rozstrzyganie konfliktów wersji przez Gradle;
 aplikacja może użyć `enforcedPlatform`, jeżeli wymaga dokładnego wyboru BOM.
 
+## Opcjonalne integracje
+
+[Cache](../../../lib/cache/core/build.gradle.kts) i
+[Pub/Sub](../../../lib/pubsub/core/build.gradle.kts) kompilują adaptery z
+Spring Data Redis przez `compileOnly`. [Event](../../../lib/event/core/build.gradle.kts)
+i [jego API](../../../lib/event/api/build.gradle.kts) używają `compileOnly`
+dla Spring Kafka. Aplikacja dodaje zależności integracji samodzielnie.
+Konfiguracje lokalne nadal korzystają z kontekstu Spring.
+Cache i Pub/Sub oczekują Spring Context od aplikacji przez `compileOnly`.
+Szczegóły instalacji zawierają przewodniki [Cache](../../../docs/libraries/cache.md)
+i [Event](../../../docs/libraries/event.md).
+
+Pomiar `runtimeClasspath` dla domyślnego Boot porównał bieżący graf z grafem
+po przywróceniu poprzednich deklaracji Redis i Kafka w skrypcie Gradle.
+Liczby obejmują zewnętrzne artefakty osobno dla każdego modułu.
+
+| Moduł | JAR przed | JAR po | MiB po |
+| --- | --- | --- | --- |
+| Cache API | 49 | 0 | 0,0 |
+| Pub/Sub API | 49 | 0 | 0,0 |
+| Event API | 22 | 15 | 9,5 |
+| Stream API | 71 | 44 | 23,3 |
+| Idempotency Core | 71 | 43 | 19,1 |
+
+Wyniki pomijają artefakty JCube oraz zależności dodane przez aplikację.
+Cache i Pub/Sub wymagają Spring Context od aplikacji. Dodanie Redis lub Kafka
+do aplikacji zwiększy jej graf zależności.
+
 ## Weryfikacja
 
 [CI](../../../.github/workflows/ci.yml) uruchamia `check` dla par

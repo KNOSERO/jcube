@@ -7,6 +7,7 @@ Przechowuje wartości lokalnie lub we współdzielonym Redisie.
 ~~~kotlin
 dependencies {
     implementation("com.ravcube.jcube.lib.cache:api")
+    implementation("com.ravcube.jcube.lib.cache:core")
 }
 ~~~
 
@@ -16,13 +17,36 @@ Wersję ustala [BOM JCube](../getting-started/index.md). W Maven użyj podanych 
 <summary>Maven</summary>
 
 ~~~xml
+
 <dependency>
   <groupId>com.ravcube.jcube.lib.cache</groupId>
   <artifactId>api</artifactId>
 </dependency>
+<dependency>
+  <groupId>com.ravcube.jcube.lib.cache</groupId>
+  <artifactId>core</artifactId>
+</dependency>
 ~~~
 
 </details>
+
+### Redis w aplikacji
+
+Konfiguracja Cache wymaga Spring Context. Aplikacja Spring Boot otrzymuje go
+z własnego startera Boot. Przy ręcznej konfiguracji dodaj
+`org.springframework:spring-context`.
+
+Lokalny cache wymaga modułów `api` i `core` i działa bez zależności Redis.
+Aby użyć profilu `redis`, dodaj do aplikacji starter Boot i skonfiguruj połączenie:
+
+~~~kotlin
+dependencies {
+    implementation("org.springframework.boot:spring-boot-starter-data-redis")
+}
+~~~
+
+Możesz też dostarczyć własny `RedisConnectionFactory` i zależności Spring Data
+Redis. Wersję wybiera BOM aplikacji.
 
 ## Konfiguracja
 

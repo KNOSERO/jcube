@@ -43,13 +43,16 @@ W rodzinie trójmodułowej:
   własnego `core` ani `api` i nie zawiera implementacji Spring, Kafka, HTTP,
   persistence ani transportu.
 - `api` jest publiczną fasadą kompozycyjną; zależy od własnego `common` przez
-  `api(...)` i od własnego `core` przez `implementation(...)`.
+  `api(...)` i może zależeć od własnego `core` przez `compileOnly(...)`.
 - `core` zawiera implementację i adaptery; zależy od własnego `common` przez
-  `implementation(...)`, nigdy od własnego `api` ani `core` innej biblioteki.
+  `compileOnly(...)`. Jeżeli implementuje kontrakt własnego `api`, może zależeć
+  od niego przez `compileOnly(...)`; wtedy `api` nie zależy od `core`.
 
 Kierunek zależności: `api -> core`, `api -> common`, `core -> common`.
-Integracje między rodzinami używają `implementation(project(":lib:<rodzina>:api"))`.
-Konsument dodaje moduł `api`, aby otrzymać fasadę i runtime implementacji. Biblioteki
+Moduły `api` i `core` używają obcych `api` przez
+`compileOnly(project(":lib:<rodzina>:api"))`. Obce `core` dodawaj wyłącznie
+do testów przez `testImplementation(...)`.
+Konsument dodaje moduły `api` i `core` dla używanych implementacji. Biblioteki
 jednomodułowe są właściwe, gdy podział tworzyłby puste warstwy. Istniejące
 biblioteki dwumodułowe zachowują obecny kontrakt do dedykowanej migracji. Jeśli
 dwa moduły mogą posiadać zmianę, wybierz ten bliższy stabilnemu kontraktowi.
@@ -63,7 +66,8 @@ dwa moduły mogą posiadać zmianę, wybierz ten bliższy stabilnemu kontraktowi
    publicznym punktem rozszerzeń.
 4. Zmień zależności Gradle przed kodem produkcyjnym.
 5. Dodaj lub zaktualizuj test granicy konsumenta przez moduł `api`, którego
-   używa aplikacja. Moduł `api` zależy od własnego `core` przez `implementation`.
+   używa aplikacja, oraz jawnie dodany moduł `core`. Moduł `api` zależy od
+   własnego `core` przez `compileOnly`.
 6. Uruchom `./gradlew :lib:verifyLibraryStructure` przed testami modułów.
    Zadanie jest też częścią `check` bibliotek.
 7. Uruchom najwęższe testy, następnie pełny `check`; nie uznawaj zmiany za
@@ -152,7 +156,7 @@ operacyjnego logów wymaga aktualizacji odpowiedniej dokumentacji.
 - `stream:core` odpowiada za subskrypcje, routing, limity, cleanup i
   serializację SSE oraz integrację z portem Pub/Sub.
 - `pubsub:core` zawiera adapter Redis; Stream używa `pubsub:api`.
-- `stream:api` jest fasadą konsumencką, która dołącza `stream:core`.
+- `stream:api` jest fasadą konsumencką. Aplikacja dodaje `stream:core`.
 - Refresh między instancjami korzysta z Redis Pub/Sub; `CacheStore` pozostaje
   magazynem klucz-wartość, a Event osobnym mechanizmem zdarzeń.
 - Refresh niesie nazwę zasobu, ID i wersję źródłową, bez payloadu biznesowego.

@@ -406,3 +406,21 @@ sprawdza commit przebiegu, podpisuje gotowe pliki i wysyła je do Central Portal
 
 Włączono równoległe klasy z limitem dwóch wątków. Współdzielone dane testów
 otrzymały blokady, a test HTTP idempotencji korzysta z losowego portu.
+
+## [2026-12-23] zależności | Redis i Kafka jako zależności aplikacji
+
+Adaptery Cache i Pub/Sub oraz Event kompilują się z opcjonalnymi zależnościami
+Spring przez compileOnly. [Cache](../../docs/libraries/cache.md) i
+[Event](../../docs/libraries/event.md) opisują konfigurację aplikacji.
+
+## [2026-12-23] zależności | Jawne moduły core w aplikacji
+
+Moduły API kompilują się z własnym core przez `compileOnly`, a core z własnym
+common przez `compileOnly`. Aplikacje deklarują używane implementacje jawnie.
+Zaktualizowano przewodniki instalacji i kontrolę struktury Gradle.
+
+## [2026-12-23] zależności | Kontrakty między rodzinami
+
+Obce API są zależnościami compileOnly modułów api i core. Kontrakt
+EntityViewExecutor przeniesiono do Data API, a konfigurację Blaze do Data core,
+z zachowaniem nazw klas. Outbox importuje konfigurację Data przez selektor Spring.

@@ -3,9 +3,8 @@ plugins {
 }
 
 dependencies {
+    testImplementation(project(":lib:data:core"))
     api(project(":lib:data:common"))
-    implementation(project(":lib:data:core"))
-    compileOnlyApi(project(":lib:data:core"))
 
     api(libs.spring.data.jpa)
     api(libs.querydsl.core)

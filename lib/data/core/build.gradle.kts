@@ -5,7 +5,8 @@ plugins {
 val springBootVersion = providers.gradleProperty("springBootVersion").orElse(libs.versions.spring.boot)
 
 dependencies {
-    implementation(project(":lib:data:common"))
+    compileOnly(project(":lib:data:common"))
+    compileOnly(project(":lib:data:api"))
     implementation(libs.spring.data.jpa)
     implementation(libs.querydsl.core)
     implementation(variantOf(libs.querydsl.jpa) { classifier("jakarta") })

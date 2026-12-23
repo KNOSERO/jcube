@@ -4,7 +4,7 @@ plugins {
 
 dependencies {
     api(project(":lib:logger:common"))
-    implementation(project(":lib:logger:core"))
+    compileOnly(project(":lib:logger:core"))
 }
 
 

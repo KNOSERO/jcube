@@ -38,7 +38,7 @@ bezpośrednio na aktualnym kodzie i dokumentacji; strony o wzorcu cytują
 - [Konfiguracja modułów testowych](concepts/test-module-reference.md) — profile
   i kontenery.
 - [Granice i zależności modułów](concepts/module-boundaries.md) — kontrakty w
-  `common`/`api`, implementacje w `core` i kierunek zależności.
+  `common`/`api`, implementacje w `core` i zależności `compileOnly`.
 - [Zasady rozwoju repozytorium](concepts/repository-engineering-rules.md) —
   szczegółowe reguły inżynieryjne przeniesione z głównego `AGENTS.md`.
 - [Testowanie i test-support](concepts/testing-strategy.md) — granice i
@@ -47,7 +47,7 @@ bezpośrednio na aktualnym kodzie i dokumentacji; strony o wzorcu cytują
   limity workerów, tagowanie `release/*`, GitHub Packages, artefakty do ręcznej
   publikacji Maven Central oraz Pages z prefiksem.
 - [BOM i zgodność ze Springiem](concepts/spring-compatibility.md) — publikacja
-  wersji JCube, docelowy Boot 4.2, wsparcie Boot 3.5 i integracja Hibernate.
+  wersji JCube, zgodność Boot, Hibernate i opcjonalne integracje.
 - [Granica Stream, Redis i SSE](concepts/stream-event-boundary.md) — refresh
   między instancjami, Redis Pub/Sub i dostarczanie SSE.
 - [Trwała publikacja Event](concepts/event-outbox.md) — transakcyjny outbox

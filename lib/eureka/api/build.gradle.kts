@@ -4,5 +4,5 @@ plugins {
 
 dependencies {
     api(libs.spring.cloud.starter.openfeign)
-    implementation(project(":lib:eureka:core"))
+    compileOnly(project(":lib:eureka:core"))
 }

@@ -54,27 +54,44 @@ val verifyLibraryStructure by tasks.registering {
             if (common !in dependenciesByProject.getValue(api)) {
                 violations += "$api must depend on $common"
             }
-            if (api in dependenciesByProject.getValue(core)) {
-                violations += "$core must not depend on its api facade $api"
+            if (api in dependenciesByProject.getValue(core) &&
+                core in dependenciesByProject.getValue(api)
+            ) {
+                violations += "$core and $api must not depend on each other"
             }
             if (common !in dependenciesByProject.getValue(core)) {
                 violations += "$core must depend on $common"
-            }
-            val apiImplementationDependencies = project(api)
-                .configurations
-                .findByName("implementation")
-                ?.dependencies
-                ?.withType(ProjectDependency::class.java)
-                ?.map(ProjectDependency::getPath)
-                .orEmpty()
-            if (core !in apiImplementationDependencies) {
-                violations += "$api must depend on $core through implementation"
             }
             if (api in dependenciesByProject.getValue(common)
                 || core in dependenciesByProject.getValue(common)
             ) {
                 violations += "$common must not depend on its api or core module"
             }
+        }
+
+        fun declaredProjects(path: String, configuration: String): Set<String> =
+            project(path).configurations.findByName(configuration)
+                ?.dependencies?.withType(ProjectDependency::class.java)
+                ?.map(ProjectDependency::getPath)?.toSet().orEmpty()
+
+        fun requireCompileOnly(source: String, target: String) {
+            if (target !in declaredProjects(source, "compileOnly")) {
+                violations += "$source must depend on $target through compileOnly"
+            }
+            listOf("api", "implementation", "runtimeOnly", "compileOnlyApi")
+                .filter { target in declaredProjects(source, it) }
+                .forEach { violations += "$source must not expose $target through $it" }
+        }
+
+        libraryPaths.filter { it.endsWith(":api") }.forEach { api ->
+            val core = "${api.substringBeforeLast(":")}:core"
+            if (core in libraryPaths && api !in dependenciesByProject.getValue(core)) {
+                requireCompileOnly(api, core)
+            }
+        }
+        libraryPaths.filter { it.endsWith(":core") }.forEach { core ->
+            val common = "${core.substringBeforeLast(":")}:common"
+            if (common in libraryPaths) requireCompileOnly(core, common)
         }
 
         dependenciesByProject
@@ -122,6 +139,16 @@ val verifyLibraryStructure by tasks.registering {
                         violations += "$source must not depend on implementation module $target"
                     }
             }
+
+        libraryPaths.filter { it.endsWith(":api") || it.endsWith(":core") }.forEach { source ->
+            val family = source.substringBeforeLast(":")
+            dependenciesByProject.getValue(source)
+                .filter { it.endsWith(":api") && it.substringBeforeLast(":") != family }
+                .forEach { requireCompileOnly(source, it) }
+            dependenciesByProject.getValue(source)
+                .filter { it.endsWith(":core") && it.substringBeforeLast(":") != family }
+                .forEach { violations += "$source may use $it only in tests" }
+        }
 
         val visiting = linkedSetOf<String>()
         val visited = mutableSetOf<String>()

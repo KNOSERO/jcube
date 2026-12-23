@@ -40,4 +40,4 @@ PaymentResponse create(@RequestBody PaymentRequest request) {
 }
 ~~~
 
-Klient przekazuje nagłówek `Idempotency-Key`. Ponowienie z tym samym kluczem i treścią może zwrócić zapisaną odpowiedź. Bez `CacheStore` dane są lokalne. Dla wielu instancji dodaj [Cache](cache.md) z Redisem.
+Klient przekazuje nagłówek `Idempotency-Key`. Ponowienie z tym samym kluczem i treścią może zwrócić zapisaną odpowiedź. Bez `CacheStore` dane są lokalne. Aby użyć `CacheStore`, dodaj `com.ravcube.jcube.lib.cache:api` i `com.ravcube.jcube.lib.cache:core` zgodnie z [Cache](cache.md). Dla wielu instancji skonfiguruj Redis.

@@ -7,6 +7,7 @@ Ułatwia tworzenie repozytoriów JPA, zapytań QueryDSL i widoków Blaze Entity 
 ~~~kotlin
 dependencies {
     implementation("com.ravcube.jcube.lib.data:api")
+    implementation("com.ravcube.jcube.lib.data:core")
 }
 ~~~
 
@@ -16,9 +17,14 @@ Wersję ustala [BOM JCube](../getting-started/index.md). W Maven użyj podanych 
 <summary>Maven</summary>
 
 ~~~xml
+
 <dependency>
   <groupId>com.ravcube.jcube.lib.data</groupId>
   <artifactId>api</artifactId>
+</dependency>
+<dependency>
+  <groupId>com.ravcube.jcube.lib.data</groupId>
+  <artifactId>core</artifactId>
 </dependency>
 ~~~
 

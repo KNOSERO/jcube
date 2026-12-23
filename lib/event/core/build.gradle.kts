@@ -4,12 +4,14 @@ plugins {
 }
 
 dependencies {
-    implementation(project(":lib:event:common"))
+    testImplementation(project(":lib:event:common"))
+    compileOnly(project(":lib:event:common"))
     implementation(project(":lib:outbox:common"))
-    implementation(project(":lib:logger:api"))
+    compileOnly(project(":lib:logger:api"))
     implementation(libs.jackson.databind)
     api(libs.spring.context)
-    api(libs.spring.kafka)
+    compileOnly(libs.spring.kafka)
     api(libs.spring.tx)
     testImplementation("org.jetbrains.kotlin:kotlin-test-junit5")
+    testImplementation(libs.spring.kafka)
 }

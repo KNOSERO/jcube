@@ -7,7 +7,11 @@ Wysyła sygnały odświeżenia zasobów przez SSE. Redis Pub/Sub przekazuje sygn
 ~~~kotlin
 dependencies {
     implementation("com.ravcube.jcube.lib.stream:api")
+    implementation("com.ravcube.jcube.lib.stream:core")
+    implementation("com.ravcube.jcube.lib.pubsub:api")
+    implementation("com.ravcube.jcube.lib.pubsub:core")
     implementation("com.ravcube.jcube.lib.logger:api")
+    implementation("com.ravcube.jcube.lib.logger:core")
 }
 ~~~
 
@@ -17,13 +21,32 @@ Wersje ustala [BOM JCube](../getting-started/index.md).
 <summary>Maven</summary>
 
 ~~~xml
+
 <dependency>
   <groupId>com.ravcube.jcube.lib.stream</groupId>
   <artifactId>api</artifactId>
 </dependency>
 <dependency>
+  <groupId>com.ravcube.jcube.lib.stream</groupId>
+  <artifactId>core</artifactId>
+</dependency>
+
+<dependency>
+  <groupId>com.ravcube.jcube.lib.pubsub</groupId>
+  <artifactId>api</artifactId>
+</dependency>
+<dependency>
+  <groupId>com.ravcube.jcube.lib.pubsub</groupId>
+  <artifactId>core</artifactId>
+</dependency>
+
+<dependency>
   <groupId>com.ravcube.jcube.lib.logger</groupId>
   <artifactId>api</artifactId>
+</dependency>
+<dependency>
+  <groupId>com.ravcube.jcube.lib.logger</groupId>
+  <artifactId>core</artifactId>
 </dependency>
 ~~~
 
@@ -43,6 +66,7 @@ class StreamConfiguration {}
 ~~~
 
 Włącz profile `stream` i `redis`. Nazwę aplikacji i połączenie Redis ustaw zgodnie z [przykładem konfiguracji](stream/refresh.md).
+Dodaj również `org.springframework.boot:spring-boot-starter-data-redis` do aplikacji.
 
 ## Jak Stream współpracuje z Pub/Sub
 
