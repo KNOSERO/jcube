@@ -4,6 +4,6 @@ plugins {
 
 dependencies {
     api(project(":lib:pubsub:common"))
-    compileOnly(project(":lib:pubsub:core"))
-    compileOnly(libs.spring.context)
+    implementation(project(":lib:pubsub:core"))
+    implementation(libs.spring.context)
 }

@@ -9,7 +9,6 @@ Rozsyła tekstowe sygnały pomiędzy aktywnymi subskrybentami Redis.
 ~~~kotlin
 dependencies {
     implementation("com.ravcube.jcube.lib.pubsub:api")
-    implementation("com.ravcube.jcube.lib.pubsub:core")
 }
 ~~~
 
@@ -23,10 +22,6 @@ Wersję ustala [BOM JCube](../getting-started/index.md). W Maven użyj podanych 
 <dependency>
   <groupId>com.ravcube.jcube.lib.pubsub</groupId>
   <artifactId>api</artifactId>
-</dependency>
-<dependency>
-  <groupId>com.ravcube.jcube.lib.pubsub</groupId>
-  <artifactId>core</artifactId>
 </dependency>
 ~~~
 

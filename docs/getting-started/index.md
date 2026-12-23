@@ -73,7 +73,6 @@ dependencies {
     implementation(platform("org.springframework.cloud:spring-cloud-dependencies:2026.0.0"))
     implementation(platform("com.ravcube.jcube:bom:1.2.3"))
     implementation("com.ravcube.jcube.lib.cache:api")
-    implementation("com.ravcube.jcube.lib.cache:core")
 }
 ~~~
 
@@ -113,10 +112,6 @@ W Maven zaimportuj BOM w `dependencyManagement`. Spring Boot powinien być zarz�
     <groupId>com.ravcube.jcube.lib.cache</groupId>
     <artifactId>api</artifactId>
   </dependency>
-  <dependency>
-    <groupId>com.ravcube.jcube.lib.cache</groupId>
-    <artifactId>core</artifactId>
-  </dependency>
 </dependencies>
 ~~~
 
@@ -124,23 +119,11 @@ Jeśli używasz `spring-boot-starter-parent`, możesz pominąć import `spring-b
 
 ### Dodaj implementację JCube
 
-Moduł `api` udostępnia kontrakty `common`. Zależność od `core` służy wyłącznie
-do kompilacji biblioteki. Aplikacja dodaje `api` i `core` dla każdej używanej
-rodziny. Samo `core` wymaga również odpowiedniego `common`.
-
-Przykładowo Cache w Gradle wymaga obu deklaracji:
-
-~~~kotlin
-dependencies {
-    implementation("com.ravcube.jcube.lib.cache:api")
-    implementation("com.ravcube.jcube.lib.cache:core")
-}
-~~~
-
-W Maven dodaj oba artefakty w `dependencies`. Przy integracjach dodaj także
-implementacje zależnych rodzin. Przykładowo Stream potrzebuje Pub/Sub i Logger,
-a Outbox potrzebuje Event, Data i Logger. Przewodniki bibliotek zawierają
-odpowiednie deklaracje.
+Deklaracja modułu `api` pobiera jego `core` i zależności wykonawcze
+przechodnio. Moduł `common` jest udostępniany przez API. W przykładzie Cache
+wystarcza jedna deklaracja JCube. Gdy kod aplikacji bezpośrednio używa typów
+innej biblioteki JCube, dodaj jej moduł `api`. Przewodniki bibliotek pokazują
+potrzebne deklaracje oraz konfigurację usług zewnętrznych.
 
 ## 3. Importuj konfigurację
 

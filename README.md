@@ -6,10 +6,10 @@
 
 Cache, dane, zdarzenia, wyszukiwanie i SSE w jednym zestawie bibliotek.
 
-[**Dokumentacja**](https://knosero.github.io/jcube/) · [Pierwsze kroki](https://knosero.github.io/jcube/getting-started/) · [Biblioteki](https://knosero.github.io/jcube/getting-started/project-map) · [Wydania](https://github.com/KNOSERO/jcube/releases)
+[**Dokumentacja**](docs/index.md) · [Pierwsze kroki](docs/getting-started/index.md) · [Biblioteki](docs/getting-started/project-map.md) · [Tagi](https://github.com/KNOSERO/jcube/tags)
 
 [![CI](https://github.com/KNOSERO/jcube/actions/workflows/ci.yml/badge.svg)](https://github.com/KNOSERO/jcube/actions/workflows/ci.yml)
-[![Wydanie i dokumentacja](https://github.com/KNOSERO/jcube/actions/workflows/release.yml/badge.svg)](https://github.com/KNOSERO/jcube/actions/workflows/release.yml)
+[![Tag wydania](https://github.com/KNOSERO/jcube/actions/workflows/release.yml/badge.svg)](https://github.com/KNOSERO/jcube/actions/workflows/release.yml)
 [![Licencja PolyForm Noncommercial](https://img.shields.io/badge/licencja-PolyForm%20Noncommercial-blue.svg)](LICENSE)
 
 </div>
@@ -25,7 +25,7 @@ dependencies {
 }
 ~~~
 
-Zastąp `1.2.3` wersją wydania JCube. Wydania scalone do `master` są publikowane w Maven Central. Konfigurację dostępu do Maven Central i GitHub Packages znajdziesz w [instrukcji instalacji](https://knosero.github.io/jcube/getting-started/).
+Zastąp `1.2.3` wersją wydania JCube. Publikacja do GitHub Packages i Maven Central wymaga ręcznego uruchomienia workflow. Konfigurację dostępu znajdziesz w [instrukcji instalacji](docs/getting-started/index.md).
 
 Następnie zaimportuj konfigurację biblioteki w Spring.
 
@@ -39,23 +39,23 @@ import org.springframework.context.annotation.Import;
 class JcubeConfiguration {}
 ~~~
 
-[Przykład użycia Cache](https://knosero.github.io/jcube/libraries/cache) pokazuje też konfigurację Redis.
+[Przykład użycia Cache](docs/libraries/cache.md) pokazuje też konfigurację Redis.
 
 ## Biblioteki
 
 | Potrzeba | Przewodnik |
 | --- | --- |
-| Repozytoria i widoki JPA | [Data](https://knosero.github.io/jcube/libraries/data) |
-| Cache lokalny i Redis | [Cache](https://knosero.github.io/jcube/libraries/cache) |
-| Zdarzenia, Kafka i trwała publikacja | [Event](https://knosero.github.io/jcube/libraries/event) · [Outbox](https://knosero.github.io/jcube/libraries/outbox) |
-| Wyszukiwanie w Elasticsearch | [Search](https://knosero.github.io/jcube/libraries/search) |
-| SSE i komunikacja między instancjami | [Stream](https://knosero.github.io/jcube/libraries/stream) · [Pub/Sub](https://knosero.github.io/jcube/libraries/pubsub) |
-| Logowanie i ochrona przed duplikatami | [Logger](https://knosero.github.io/jcube/libraries/logger) · [Idempotency](https://knosero.github.io/jcube/libraries/idempotency) |
-| Bezpieczeństwo i wykrywanie usług | [Security](https://knosero.github.io/jcube/libraries/security) · [Eureka](https://knosero.github.io/jcube/libraries/eureka) |
-| Odporność integracji | [Fault Tolerance](https://knosero.github.io/jcube/libraries/fault-tolerance) |
-| Testy z kontenerami | [Moduły testowe](https://knosero.github.io/jcube/test-modules/) |
+| Repozytoria i widoki JPA | [Data](docs/libraries/data.md) |
+| Cache lokalny i Redis | [Cache](docs/libraries/cache.md) |
+| Zdarzenia, Kafka i trwała publikacja | [Event](docs/libraries/event.md) · [Outbox](docs/libraries/outbox.md) |
+| Wyszukiwanie w Elasticsearch | [Search](docs/libraries/search.md) |
+| SSE i komunikacja między instancjami | [Stream](docs/libraries/stream.md) · [Pub/Sub](docs/libraries/pubsub.md) |
+| Logowanie i ochrona przed duplikatami | [Logger](docs/libraries/logger.md) · [Idempotency](docs/libraries/idempotency.md) |
+| Bezpieczeństwo i wykrywanie usług | [Security](docs/libraries/security.md) · [Eureka](docs/libraries/eureka.md) |
+| Odporność integracji | [Fault Tolerance](docs/libraries/fault-tolerance.md) |
+| Testy z kontenerami | [Moduły testowe](docs/test-modules/index.md) |
 
-Więcej informacji o profilach i wspieranych wersjach znajdziesz w [przewodniku konfiguracji](https://knosero.github.io/jcube/getting-started/configuration) i [macierzy Spring](https://knosero.github.io/jcube/getting-started/versions).
+Więcej informacji o profilach i wspieranych wersjach znajdziesz w [przewodniku konfiguracji](docs/getting-started/configuration.md) i [macierzy Spring](docs/getting-started/versions.md).
 
 ## Uruchomienie lokalne
 

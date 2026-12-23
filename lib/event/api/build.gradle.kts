@@ -6,11 +6,11 @@ val springBootVersion = providers.gradleProperty("springBootVersion").orElse(lib
 
 dependencies {
     api(project(":lib:event:common"))
-    compileOnly(project(":lib:event:core"))
+    api(project(":lib:event:core"))
     implementation(project(":lib:outbox:common"))
-    compileOnly(project(":lib:logger:api"))
+    implementation(project(":lib:logger:api"))
     api(libs.spring.context)
-    compileOnly(libs.spring.kafka)
+    implementation(libs.spring.kafka)
     testImplementation(libs.spring.kafka)
     testImplementation(project(":lib:event:core"))
     testImplementation(project(":lib:outbox:api"))

@@ -4,9 +4,9 @@ plugins {
 
 dependencies {
     api(project(":lib:stream:common"))
-    compileOnly(project(":lib:stream:core"))
-    compileOnly(project(":lib:logger:api"))
-    compileOnly(project(":lib:pubsub:api"))
+    implementation(project(":lib:stream:core"))
+    implementation(project(":lib:logger:api"))
+    implementation(project(":lib:pubsub:api"))
     testImplementation(project(":lib:stream:core"))
     testImplementation(project(":lib:pubsub:common"))
     testImplementation(project(":lib:pubsub:core"))

@@ -4,7 +4,7 @@
 
 [BOM JCube](../../../bom/build.gradle.kts) obejmuje wszystkie publikowane
 moduły `lib` i `test`. Wersja pochodzi z `releaseVersion`, tej samej właściwości,
-której używa [publikacja wydania](../../../.github/workflows/release.yml).
+której używa [publikacja GitHub Packages](../../../.github/workflows/github-packages.yml).
 Klient importuje `com.ravcube.jcube:bom` raz i dodaje artefakty bibliotek
 bez wersji. Przykłady Gradle i Maven są w
 [instrukcji instalacji](../../../docs/getting-started/index.md).
@@ -28,16 +28,14 @@ aplikacja może użyć `enforcedPlatform`, jeżeli wymaga dokładnego wyboru BOM
 ## Opcjonalne integracje
 
 [Cache](../../../lib/cache/core/build.gradle.kts) i
-[Pub/Sub](../../../lib/pubsub/core/build.gradle.kts) kompilują adaptery z
-Spring Data Redis przez `compileOnly`. [Event](../../../lib/event/core/build.gradle.kts)
-i [jego API](../../../lib/event/api/build.gradle.kts) używają `compileOnly`
-dla Spring Kafka. Aplikacja dodaje zależności integracji samodzielnie.
-Konfiguracje lokalne nadal korzystają z kontekstu Spring.
-Cache i Pub/Sub oczekują Spring Context od aplikacji przez `compileOnly`.
-Szczegóły instalacji zawierają przewodniki [Cache](../../../docs/libraries/cache.md)
-i [Event](../../../docs/libraries/event.md).
+[Pub/Sub](../../../lib/pubsub/core/build.gradle.kts) pobierają Spring Data Redis,
+a [Event](../../../lib/event/core/build.gradle.kts) i jego API pobierają Spring
+Kafka przez `implementation`. Serwer Redis, broker Kafka i konfigurację połączeń
+zapewnia aplikacja. W Boot 4 autokonfiguracja Kafka wymaga modułu Boot opisanego
+poniżej.
 
-Pomiar `runtimeClasspath` dla domyślnego Boot porównał bieżący graf z grafem
+Historyczny pomiar `runtimeClasspath` przed przejściem na `implementation`
+porównał ówczesny graf z grafem
 po przywróceniu poprzednich deklaracji Redis i Kafka w skrypcie Gradle.
 Liczby obejmują zewnętrzne artefakty osobno dla każdego modułu.
 
@@ -50,8 +48,8 @@ Liczby obejmują zewnętrzne artefakty osobno dla każdego modułu.
 | Idempotency Core | 71 | 43 | 19,1 |
 
 Wyniki pomijają artefakty JCube oraz zależności dodane przez aplikację.
-Cache i Pub/Sub wymagają Spring Context od aplikacji. Dodanie Redis lub Kafka
-do aplikacji zwiększy jej graf zależności.
+Wartości w tabeli dotyczą poprzedniej konfiguracji. Obecne zależności
+przechodnie zwiększają graf klienta, również przy nieaktywnych profilach.
 
 ## Weryfikacja
 
@@ -64,7 +62,7 @@ Kotlin kompiluje kod z poziomem języka i API 2.1. Testy RestAssured używają
 Jacksona 2, a testy Elasticsearch wybierają obraz dla wersji Boot.
 
 Integracja Blaze z Hibernate zależy od wersji Hibernate. [Data core](../../../lib/data/core/build.gradle.kts)
-wybiera w testach integrację 6.2 dla Boot 3 i 7.2 dla Boot 4. Domyślna
+wybiera integrację 6.2 dla Boot 3 i 7.2 dla Boot 4 przy budowaniu projektu. Domyślna
 publikacja Boot 4.2 zawiera integrację 7.2. Klient Boot 3 musi wykluczyć
 `com.blazebit:blaze-persistence-integration-hibernate-7.2` ze wszystkich
 ścieżek zależności i dodać `com.blazebit:blaze-persistence-integration-hibernate-6.2`

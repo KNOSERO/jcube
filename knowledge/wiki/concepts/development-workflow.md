@@ -58,11 +58,8 @@ zmienić przez `-PdocsPort=...`.
 Wersja Mermaid jest przypięta w [package.json](../../../docs-site/package.json),
 a zależności instalowane przez `npm ci` z
 [pliku blokady](../../../docs-site/package-lock.json). Konfiguracja ładuje
-`d3-transition` przed użyciem diagramów. Workflow Pages sprawdza renderowanie
-diagramów Event i Stream oraz interakcję z węzłem w Chrome przez
-[test przeglądarkowy](../../../scripts/tests/docs-mermaid-smoke.mjs).
-Serwer testowy Pages otrzymuje ten sam `DOCS_BASE_URL` co build, aby działał
-również pod prefiksem repozytorium.
+`d3-transition` przed użyciem diagramów. Ręczny workflow buduje stronę
+z wybranego brancha i zapisuje wynik na branchu `documentation`.
 
 ## GitHub Actions
 
@@ -74,38 +71,36 @@ Podsumowanie przebiegu zawiera wynik `check` oraz liczbę testów zaliczonych,
 niezaliczonych i pominiętych z raportów JUnit XML.
 Skrypt [Gradle w CI](../../../scripts/ci-gradle.sh) ponawia build maksymalnie
 trzy razy po odpowiedzi serwera 429, 502, 503 lub 504. Pozostałe błędy kończą
-zadanie od razu. Ten sam skrypt działa przy budowaniu wydania.
+zadanie od razu.
 
 CI uruchamia wersje Springa na osobnych runnerach. Każdy build używa
-`--parallel --max-workers=4 --build-cache`, a wydanie używa limitu 8 workerów
-dla GitHub Packages i Maven Central. Testy bibliotek nadal wykonują się
-przy każdym sprawdzeniu. Dokumentacja działa w osobnym zadaniu.
+`--parallel --max-workers=4 --build-cache`. Publikacja GitHub Packages używa
+limitu 8 workerów.
 
-[Wydanie](../../../.github/workflows/release.yml) tworzy tag po pushu na
-`release/MAJOR.MINOR.PATCH`. Tag wskazuje commit tej gałęzi. Każdy nowy commit
-na gałęzi wydania może utworzyć kolejną wersję. Workflow wykonuje kolejno
-zadania
+[Workflow tagowania](../../../.github/workflows/release.yml) tworzy wyłącznie
+tag po scaleniu PR z `release/MAJOR.MINOR.PATCH` do `master`. Tag wskazuje
+commit scalenia. Skrypt zwiększa PATCH w danej parze MAJOR.MINOR. Dla
+`release/3.8.0` i istniejącego `v3.8.1` tworzy `v3.8.2`.
 
-1. Tworzy tag na commicie wydania. Skrypt wybiera kolejny MINOR w danej wersji
-   MAJOR i zeruje PATCH. Dla nowego MAJOR tworzy `vMAJOR.0.0`.
-2. Buduje tag, publikuje GitHub Packages i tworzy GitHub Release z archiwum JAR.
-3. Wydanie zapisuje gotowe JAR-y, POM-y i metadane Maven Central jako artefakt
-   GitHub Actions. Ręczne uruchomienie workflow na `master` z tagiem pobiera
-   artefakt z udanego przebiegu dla tego commita, podpisuje pliki i wysyła
-   pakiet do Central Portal bez uruchamiania Gradle.
+Trzy workflow uruchamia się ręcznie w Actions
 
-Wersja Maven odpowiada tagowi bez prefiksu `v`. Push do `master` publikuje
-dokumentację. Publikacja Central wymaga ręcznego uruchomienia. Przed ponowieniem
-sprawdź stan wdrożenia w Central Portal.
-Artefakty Actions mają ograniczony czas przechowywania. Po ich wygaśnięciu
-trzeba ponowić przebieg wydania, aby przygotować artefakty.
+1. [Dokumentacja](../../../.github/workflows/documentation.yml) buduje wybrany
+   branch i zapisuje statyczną stronę na branchu `documentation`.
+2. [GitHub Packages](../../../.github/workflows/github-packages.yml) przyjmuje
+   tag, buduje jego commit, publikuje pakiety i zapisuje artefakt Maven Central.
+3. [Maven Central](../../../.github/workflows/maven-central.yml) przyjmuje tag,
+   pobiera artefakt z udanego przebiegu GitHub Packages dla tego commita,
+   podpisuje pliki i wysyła je do Central Portal bez uruchamiania Gradle.
+
+Wersja Maven odpowiada tagowi bez prefiksu `v`. Artefakty Actions mają
+ograniczony czas przechowywania. Po wygaśnięciu trzeba ponownie przygotować
+artefakt w workflow GitHub Packages. Przed ponowieniem publikacji Central
+sprawdź stan wdrożenia w portalu.
 
 Grupa Maven bibliotek produkcyjnych
 ma postać `com.ravcube.jcube.lib.<rodzina>`, a identyfikator artefaktu odpowiada
-modułowi. Moduły bez rodziny używają `com.ravcube.jcube.lib`. Tag wypchnięty ręcznie
-nie uruchamia publikacji. Kolejność zadań jest widoczna w workflow, a szczegóły
-obsługują [przygotowanie tagu](../../../scripts/prepare-release-tag.sh) i
-[publikacja GitHub Release](../../../scripts/publish-github-release.sh).
+modułowi. Moduły bez rodziny używają `com.ravcube.jcube.lib`. BOM ma współrzędne
+`com.ravcube.jcube:bom:<wersja>`. Tag wypchnięty ręcznie nie uruchamia publikacji.
 
 Publikacja GitHub ponawia zadania po wybranych błędach sieciowych. Po błędzie
 wysyłania do Central sprawdź stan wdrożenia w portalu przed ponowieniem.
@@ -128,12 +123,9 @@ Publikacja do GitHub Packages wymaga
 `packages: write` dla tokenu workflow. Lokalną publikację można zweryfikować
 przez `publishToMavenLocal` z parametrem `-PreleaseVersion=1.2.3`.
 
-[Wydanie](../../../.github/workflows/release.yml) zawiera zadania `docs_build`
-i `docs_deploy`. Budują i publikują Docusaurus przy każdym pushu do `master`,
-także gdy scalony PR nie zmienia dokumentacji. W ustawieniach repozytorium
-źródłem Pages musi być GitHub Actions. Workflow pobiera ścieżkę bazową z Pages.
-Dla repozytorium `KNOSERO/jcube` domyślny adres to
-`https://knosero.github.io/jcube/`.
+Workflow dokumentacji nie publikuje do GitHub Pages. Wybór źródłowego brancha
+odbywa się w menu uruchamiania GitHub Actions. Branch `documentation` zawiera
+wynik budowania Docusaurusa.
 
 ## Źródła
 

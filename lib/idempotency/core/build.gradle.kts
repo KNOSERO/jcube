@@ -4,7 +4,7 @@ plugins {
 
 dependencies {
     api(libs.idempotency.spring.boot.starter)
-    compileOnly(project(":lib:cache:api"))
+    implementation(project(":lib:cache:api"))
     implementation(libs.idempotency.inmemory)
     implementation(libs.spring.web)
 

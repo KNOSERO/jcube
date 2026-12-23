@@ -7,11 +7,7 @@ Wysyła sygnały odświeżenia zasobów przez SSE. Redis Pub/Sub przekazuje sygn
 ~~~kotlin
 dependencies {
     implementation("com.ravcube.jcube.lib.stream:api")
-    implementation("com.ravcube.jcube.lib.stream:core")
-    implementation("com.ravcube.jcube.lib.pubsub:api")
-    implementation("com.ravcube.jcube.lib.pubsub:core")
     implementation("com.ravcube.jcube.lib.logger:api")
-    implementation("com.ravcube.jcube.lib.logger:core")
 }
 ~~~
 
@@ -26,31 +22,17 @@ Wersje ustala [BOM JCube](../getting-started/index.md).
   <groupId>com.ravcube.jcube.lib.stream</groupId>
   <artifactId>api</artifactId>
 </dependency>
-<dependency>
-  <groupId>com.ravcube.jcube.lib.stream</groupId>
-  <artifactId>core</artifactId>
-</dependency>
 
-<dependency>
-  <groupId>com.ravcube.jcube.lib.pubsub</groupId>
-  <artifactId>api</artifactId>
-</dependency>
-<dependency>
-  <groupId>com.ravcube.jcube.lib.pubsub</groupId>
-  <artifactId>core</artifactId>
-</dependency>
 
 <dependency>
   <groupId>com.ravcube.jcube.lib.logger</groupId>
   <artifactId>api</artifactId>
-</dependency>
-<dependency>
-  <groupId>com.ravcube.jcube.lib.logger</groupId>
-  <artifactId>core</artifactId>
 </dependency>
 ~~~
 
 </details>
+
+API Pub/Sub i jego implementacja są pobierane przechodnio. Deklaracja Logger API pozwala importować `LoggerConfiguration` w przykładzie.
 
 ## Konfiguracja
 

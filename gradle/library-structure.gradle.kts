@@ -74,24 +74,26 @@ val verifyLibraryStructure by tasks.registering {
                 ?.dependencies?.withType(ProjectDependency::class.java)
                 ?.map(ProjectDependency::getPath)?.toSet().orEmpty()
 
-        fun requireCompileOnly(source: String, target: String) {
-            if (target !in declaredProjects(source, "compileOnly")) {
-                violations += "$source must depend on $target through compileOnly"
+        fun requirePublishedDependency(source: String, target: String) {
+            if (target !in declaredProjects(source, "implementation") &&
+                target !in declaredProjects(source, "api")
+            ) {
+                violations += "$source must depend on $target through implementation or api"
             }
-            listOf("api", "implementation", "runtimeOnly", "compileOnlyApi")
+            listOf("compileOnly", "runtimeOnly", "compileOnlyApi")
                 .filter { target in declaredProjects(source, it) }
-                .forEach { violations += "$source must not expose $target through $it" }
+                .forEach { violations += "$source must not declare $target through $it" }
         }
 
         libraryPaths.filter { it.endsWith(":api") }.forEach { api ->
             val core = "${api.substringBeforeLast(":")}:core"
             if (core in libraryPaths && api !in dependenciesByProject.getValue(core)) {
-                requireCompileOnly(api, core)
+                requirePublishedDependency(api, core)
             }
         }
         libraryPaths.filter { it.endsWith(":core") }.forEach { core ->
             val common = "${core.substringBeforeLast(":")}:common"
-            if (common in libraryPaths) requireCompileOnly(core, common)
+            if (common in libraryPaths) requirePublishedDependency(core, common)
         }
 
         dependenciesByProject
@@ -144,7 +146,7 @@ val verifyLibraryStructure by tasks.registering {
             val family = source.substringBeforeLast(":")
             dependenciesByProject.getValue(source)
                 .filter { it.endsWith(":api") && it.substringBeforeLast(":") != family }
-                .forEach { requireCompileOnly(source, it) }
+                .forEach { requirePublishedDependency(source, it) }
             dependenciesByProject.getValue(source)
                 .filter { it.endsWith(":core") && it.substringBeforeLast(":") != family }
                 .forEach { violations += "$source may use $it only in tests" }

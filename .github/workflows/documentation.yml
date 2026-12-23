@@ -1,0 +1,39 @@
+name: Build documentation
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: jcube-documentation
+  cancel-in-progress: false
+
+jobs:
+  documentation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check branch selection
+        env:
+          REF_TYPE: ${{ github.ref_type }}
+        run: '[[ "$REF_TYPE" == branch ]]'
+
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: docs-site/package-lock.json
+
+      - name: Build documentation
+        working-directory: docs-site
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+
+      - name: Publish to documentation branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/publish-documentation.sh

@@ -7,13 +7,8 @@ Zapisuje zdarzenia w PostgreSQL. Debezium odczytuje zatwierdzone wpisy i wysyła
 ~~~kotlin
 dependencies {
     implementation("com.ravcube.jcube.lib.outbox:api")
-    implementation("com.ravcube.jcube.lib.outbox:core")
     implementation("com.ravcube.jcube.lib.event:api")
-    implementation("com.ravcube.jcube.lib.event:core")
-    implementation("com.ravcube.jcube.lib.data:api")
-    implementation("com.ravcube.jcube.lib.data:core")
     implementation("com.ravcube.jcube.lib.logger:api")
-    implementation("com.ravcube.jcube.lib.logger:core")
 }
 ~~~
 
@@ -28,36 +23,16 @@ Wersję ustala [BOM JCube](../getting-started/index.md). W Maven użyj podanych 
   <groupId>com.ravcube.jcube.lib.outbox</groupId>
   <artifactId>api</artifactId>
 </dependency>
-<dependency>
-  <groupId>com.ravcube.jcube.lib.outbox</groupId>
-  <artifactId>core</artifactId>
-</dependency>
 
 <dependency>
   <groupId>com.ravcube.jcube.lib.event</groupId>
   <artifactId>api</artifactId>
 </dependency>
-<dependency>
-  <groupId>com.ravcube.jcube.lib.event</groupId>
-  <artifactId>core</artifactId>
-</dependency>
 
-<dependency>
-  <groupId>com.ravcube.jcube.lib.data</groupId>
-  <artifactId>api</artifactId>
-</dependency>
-<dependency>
-  <groupId>com.ravcube.jcube.lib.data</groupId>
-  <artifactId>core</artifactId>
-</dependency>
 
 <dependency>
   <groupId>com.ravcube.jcube.lib.logger</groupId>
   <artifactId>api</artifactId>
-</dependency>
-<dependency>
-  <groupId>com.ravcube.jcube.lib.logger</groupId>
-  <artifactId>core</artifactId>
 </dependency>
 ~~~
 
@@ -65,7 +40,7 @@ Wersję ustala [BOM JCube](../getting-started/index.md). W Maven użyj podanych 
 
 ## Zależności i konfiguracja
 
-Dodaj również [Event](event.md) i [Logger](logger.md). Skonfiguruj źródło danych Spring Boot, Kafka Connect z konektorem PostgreSQL Debezium oraz logiczną replikację PostgreSQL.
+Przykład importuje konfiguracje [Event](event.md) i [Logger](logger.md), dlatego deklaruje ich API. Data i pozostałe zależności wykonawcze są pobierane przechodnio. Skonfiguruj źródło danych Spring Boot, Kafka Connect z konektorem PostgreSQL Debezium oraz logiczną replikację PostgreSQL.
 
 ~~~java
 import com.ravcube.jcube.lib.event.outbox.EventOutboxConfiguration;

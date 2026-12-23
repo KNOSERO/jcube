@@ -430,3 +430,17 @@ z zachowaniem nazw klas. Outbox importuje konfigurację Data przez selektor Spri
 Nowe wydania JCube korzystają z PolyForm Noncommercial 1.0.0. Zmieniono LICENSE,
 README i metadane Maven. JAR-y zawierają licencję w META-INF. Wcześniejsze
 wydania MIT zachowują swoje warunki.
+
+## [2026-12-23] wydania | Ręczne publikacje i tag po scaleniu
+
+Tag powstaje po scaleniu PR z gałęzi release do master i zwiększa PATCH.
+Dokumentacja, GitHub Packages i Maven Central mają osobne ręczne workflow.
+Central korzysta z artefaktu przygotowanego przez GitHub Packages.
+
+## [2026-12-23] zależności | Zależności przechodnie bibliotek
+
+Moduły API pobierają implementacje core, a zależności produkcyjne bibliotek
+są publikowane przechodnio. Data i Event eksportują core przez `api` ze względu
+na publiczne typy. Kontrakt EntityViewExecutor znajduje się w Data core pod
+dotychczasową nazwą pakietu. Zaktualizowano przewodniki instalacji i kontrolę
+struktury modułów.

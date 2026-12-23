@@ -13,7 +13,6 @@ Serwis wywołuje `EventPublisher.publish(...)` w transakcji. Zarejestrowany publ
 ~~~kotlin
 dependencies {
     implementation("com.ravcube.jcube.lib.event:api")
-    implementation("com.ravcube.jcube.lib.event:core")
 }
 ~~~
 
@@ -28,25 +27,18 @@ Wersję ustala [BOM JCube](../getting-started/index.md). W Maven użyj podanych 
   <groupId>com.ravcube.jcube.lib.event</groupId>
   <artifactId>api</artifactId>
 </dependency>
-<dependency>
-  <groupId>com.ravcube.jcube.lib.event</groupId>
-  <artifactId>core</artifactId>
-</dependency>
 ~~~
 
 </details>
 
 ### Kafka w aplikacji
 
-Konfiguracje korzystające z Logger wymagają również modułów `logger:api`
-i `logger:core` opisanych w [Logger](logger.md).
+Logger jest pobierany przechodnio. Jeśli aplikacja bezpośrednio importuje jego konfigurację, dodaj `logger:api` zgodnie z [Logger](logger.md).
 
-Zdarzenia lokalne Spring działają bez Spring Kafka. Dla Kafka dodaj w aplikacji
-zależność zarządzaną przez BOM Spring Boot:
+Spring Kafka jest pobierana przechodnio. Dla integracji Kafka skonfiguruj autokonfigurację Boot:
 
 ~~~kotlin
 dependencies {
-    implementation("org.springframework.kafka:spring-kafka")
     // Boot 4: autokonfiguracja Kafka
     runtimeOnly("org.springframework.boot:spring-boot-kafka")
 }

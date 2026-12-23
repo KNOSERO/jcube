@@ -4,9 +4,9 @@ plugins {
 
 dependencies {
     testImplementation(project(":lib:cache:common"))
-    compileOnly(project(":lib:cache:common"))
-    compileOnly(libs.spring.data.redis.module)
-    compileOnly(libs.spring.context)
+    implementation(project(":lib:cache:common"))
+    implementation(libs.spring.data.redis.module)
+    implementation(libs.spring.context)
 
     testImplementation(libs.spring.data.redis)
     testImplementation(project(":test:awaitility"))
