@@ -10,7 +10,7 @@ Klient importuje `com.ravcube.jcube:bom` raz i dodaje artefakty bibliotek
 bez wersji. Przykłady Gradle i Maven są w
 [instrukcji instalacji](../../../docs/getting-started/index.md).
 
-[Odznaka Maven w README](../../../README.md) prowadzi do strony BOM w Maven Repository.
+[README](../../../README.md) zawiera odznakę publikacji Maven Central oraz odnośnik do BOM w Maven Repository.
 
 ## Wersje Springa
 

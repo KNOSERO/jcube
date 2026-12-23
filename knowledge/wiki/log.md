@@ -455,3 +455,7 @@ Moduł `test:common` pozostaje publikowany jako infrastruktura testowa.
 
 Dodano do [README](../../README.md) odznakę Maven prowadzącą do BOM
 w Maven Repository.
+
+## [2026-12-23] dokumentacja | Odznaka publikacji Maven Central
+
+README pokazuje stan workflow publikacji Maven Central.
