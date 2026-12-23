@@ -1,11 +1,16 @@
 import org.gradle.api.publish.PublishingExtension
 import org.gradle.api.publish.maven.MavenPublication
 import org.gradle.api.publish.tasks.GenerateModuleMetadata
+import org.gradle.jvm.tasks.Jar
 
 val library = project
 val moduleArtifactId = name
 val githubRepository = providers.environmentVariable("GITHUB_REPOSITORY").orElse("KNOSERO/jcube").get()
 apply(plugin = "maven-publish")
+apply(from = rootProject.file("gradle/publication-license.gradle"))
+tasks.withType<Jar>().configureEach {
+    from(rootProject.file("LICENSE")) { into("META-INF") }
+}
 tasks.withType<GenerateModuleMetadata>().configureEach {
     // Spring versions are supplied by the consuming application's BOM.
     suppressedValidationErrors.add("dependencies-without-versions")

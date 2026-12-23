@@ -10,7 +10,7 @@ Cache, dane, zdarzenia, wyszukiwanie i SSE w jednym zestawie bibliotek.
 
 [![CI](https://github.com/KNOSERO/jcube/actions/workflows/ci.yml/badge.svg)](https://github.com/KNOSERO/jcube/actions/workflows/ci.yml)
 [![Wydanie i dokumentacja](https://github.com/KNOSERO/jcube/actions/workflows/release.yml/badge.svg)](https://github.com/KNOSERO/jcube/actions/workflows/release.yml)
-[![Licencja MIT](https://img.shields.io/badge/licencja-MIT-blue.svg)](LICENSE)
+[![Licencja PolyForm Noncommercial](https://img.shields.io/badge/licencja-PolyForm%20Noncommercial-blue.svg)](LICENSE)
 
 </div>
 
@@ -97,4 +97,6 @@ Wynik budowy dokumentacji znajdziesz w `docs-site/build/`.
 
 ## Licencja
 
-Projekt udostępniono na licencji [MIT](LICENSE).
+Projekt jest udostępniany na licencji [PolyForm Noncommercial 1.0.0](LICENSE).
+Użycie komercyjne wymaga osobnej zgody właściciela praw. Wcześniejsze wersje
+udostępnione na MIT pozostają dostępne na warunkach MIT.

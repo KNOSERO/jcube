@@ -12,7 +12,7 @@ bezpośrednio na aktualnym kodzie i dokumentacji; strony o wzorcu cytują
 - [Pytania projektowe do rozstrzygnięcia](synthesis/design-questions.md) —
   wybory zależne od tematu, źródeł, skali i preferowanego nadzoru.
 - [Przegląd repozytorium](synthesis/repository-overview.md) — cel projektu,
-  obszary odpowiedzialności i wejścia do dokumentacji.
+  obszary odpowiedzialności, licencja i wejścia do dokumentacji.
 
 ## Pojęcia i procesy
 

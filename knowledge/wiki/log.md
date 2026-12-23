@@ -424,3 +424,9 @@ Zaktualizowano przewodniki instalacji i kontrolę struktury Gradle.
 Obce API są zależnościami compileOnly modułów api i core. Kontrakt
 EntityViewExecutor przeniesiono do Data API, a konfigurację Blaze do Data core,
 z zachowaniem nazw klas. Outbox importuje konfigurację Data przez selektor Spring.
+
+## [2026-12-23] licencja | PolyForm Noncommercial
+
+Nowe wydania JCube korzystają z PolyForm Noncommercial 1.0.0. Zmieniono LICENSE,
+README i metadane Maven. JAR-y zawierają licencję w META-INF. Wcześniejsze
+wydania MIT zachowują swoje warunki.
