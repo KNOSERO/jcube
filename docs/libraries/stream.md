@@ -17,10 +17,13 @@ Wersje ustala [BOM JCube](../getting-started/index.md).
 <summary>Maven</summary>
 
 ~~~xml
+
 <dependency>
   <groupId>com.ravcube.jcube.lib.stream</groupId>
   <artifactId>api</artifactId>
 </dependency>
+
+
 <dependency>
   <groupId>com.ravcube.jcube.lib.logger</groupId>
   <artifactId>api</artifactId>
@@ -28,6 +31,8 @@ Wersje ustala [BOM JCube](../getting-started/index.md).
 ~~~
 
 </details>
+
+API Pub/Sub i jego implementacja są pobierane przechodnio. Deklaracja Logger API pozwala importować `LoggerConfiguration` w przykładzie.
 
 ## Konfiguracja
 
@@ -43,6 +48,7 @@ class StreamConfiguration {}
 ~~~
 
 Włącz profile `stream` i `redis`. Nazwę aplikacji i połączenie Redis ustaw zgodnie z [przykładem konfiguracji](stream/refresh.md).
+Dodaj również `org.springframework.boot:spring-boot-starter-data-redis` do aplikacji.
 
 ## Jak Stream współpracuje z Pub/Sub
 

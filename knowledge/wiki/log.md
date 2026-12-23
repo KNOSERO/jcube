@@ -1,5 +1,11 @@
 # Dziennik bazy wiedzy
 
+## [2026-12-18] Cache | Kolizje transakcji Redis
+
+Poprawiono wynik `replace` po odrzuceniu transakcji `WATCH`/`EXEC`.
+[Test integracyjny](../../lib/cache/core/src/test/java/com/ravcube/jcube/lib/cache/RedisCacheStoreTest.java)
+odtwarza równoczesny zapis i sprawdza zwrócenie `false`.
+
 ## [2026-12-17] CI | Ponawianie publikacji Maven
 
 [Workflow wydania](../../.github/workflows/release.yml) ponawia publikację po
@@ -400,3 +406,56 @@ sprawdza commit przebiegu, podpisuje gotowe pliki i wysyła je do Central Portal
 
 Włączono równoległe klasy z limitem dwóch wątków. Współdzielone dane testów
 otrzymały blokady, a test HTTP idempotencji korzysta z losowego portu.
+
+## [2026-12-23] zależności | Redis i Kafka jako zależności aplikacji
+
+Adaptery Cache i Pub/Sub oraz Event kompilują się z opcjonalnymi zależnościami
+Spring przez compileOnly. [Cache](../../docs/libraries/cache.md) i
+[Event](../../docs/libraries/event.md) opisują konfigurację aplikacji.
+
+## [2026-12-23] zależności | Jawne moduły core w aplikacji
+
+Moduły API kompilują się z własnym core przez `compileOnly`, a core z własnym
+common przez `compileOnly`. Aplikacje deklarują używane implementacje jawnie.
+Zaktualizowano przewodniki instalacji i kontrolę struktury Gradle.
+
+## [2026-12-23] zależności | Kontrakty między rodzinami
+
+Obce API są zależnościami compileOnly modułów api i core. Kontrakt
+EntityViewExecutor przeniesiono do Data API, a konfigurację Blaze do Data core,
+z zachowaniem nazw klas. Outbox importuje konfigurację Data przez selektor Spring.
+
+## [2026-12-23] licencja | PolyForm Noncommercial
+
+Nowe wydania JCube korzystają z PolyForm Noncommercial 1.0.0. Zmieniono LICENSE,
+README i metadane Maven. JAR-y zawierają licencję w META-INF. Wcześniejsze
+wydania MIT zachowują swoje warunki.
+
+## [2026-12-23] wydania | Ręczne publikacje i tag po scaleniu
+
+Tag powstaje po scaleniu PR z gałęzi release do master i zwiększa PATCH.
+Dokumentacja, GitHub Packages i Maven Central mają osobne ręczne workflow.
+Central korzysta z artefaktu przygotowanego przez GitHub Packages.
+
+## [2026-12-23] zależności | Zależności przechodnie bibliotek
+
+Moduły API pobierają implementacje core, a zależności produkcyjne bibliotek
+są publikowane przechodnio. Data i Event eksportują core przez `api` ze względu
+na publiczne typy. Kontrakt EntityViewExecutor znajduje się w Data core pod
+dotychczasową nazwą pakietu. Zaktualizowano przewodniki instalacji i kontrolę
+struktury modułów.
+
+## [2026-12-23] publikacja | Kontrakty common w artefaktach API
+
+Źródła modułów `lib:*:common` są kompilowane w API. Moduły te pominięto
+w publikacji i BOM. EventOutboxWriter należy do źródeł Event common.
+Moduł `test:common` pozostaje publikowany jako infrastruktura testowa.
+
+## [2026-12-23] dokumentacja | Odznaka Maven
+
+Dodano do [README](../../README.md) odznakę Maven prowadzącą do BOM
+w Maven Repository.
+
+## [2026-12-23] dokumentacja | Odznaka publikacji Maven Central
+
+README pokazuje stan workflow publikacji Maven Central.

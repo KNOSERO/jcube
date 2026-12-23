@@ -4,7 +4,8 @@ plugins {
 }
 
 dependencies {
-    implementation(project(":lib:stream:common"))
+    testImplementation(project(":lib:stream:common"))
+    compileOnly(project(":lib:stream:common"))
     implementation(project(":lib:logger:api"))
     implementation(project(":lib:pubsub:api"))
     implementation(libs.jackson.databind)

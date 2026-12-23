@@ -18,7 +18,7 @@ się różnią, potwierdź stan w kodzie builda oraz module.
 | --- | --- |
 | `lib:cache:common` | Neutralny kontrakt przechowywania w cache. |
 | `lib:cache:api` | Kontrakty Cache bez implementacji. |
-| `lib:cache:core` | Implementacje pamięciowe i Redis; eksportuje API i common. |
+| `lib:cache:core` | Implementacje pamięciowe i Redis; korzysta z common. |
 | `lib:pubsub:common` | Neutralne kontrakty publishera i handlera wiadomości. |
 | `lib:pubsub:api` | Fasada Pub/Sub dołączająca implementację Redis. |
 | `lib:pubsub:core` | Adapter Redis Pub/Sub dla publikacji i subskrypcji. |
@@ -26,33 +26,34 @@ się różnią, potwierdź stan w kodzie builda oraz module.
 | `lib:data:common` | Neutralny kontrakt encji `EntityClass`. |
 | `lib:data:api` | Repozytoria, serwis bazowy i konfiguracja Blaze dla aplikacji. |
 | `lib:data:core` | Fabryka repozytoriów i obsługa zapytań Blaze. |
+| `lib:search:common` | Neutralne kontrakty zapytań wyszukiwania. |
 | `lib:search:api` | Publiczne kontrakty zapytań i repozytorium wyszukiwania. |
-| `lib:search:core` | Implementacja repozytorium Elasticsearch i konfiguracja Spring; eksportuje API. |
-| `lib:event:common` | Neutralne kontrakty zdarzeń. |
+| `lib:search:core` | Implementacja repozytorium Elasticsearch i konfiguracja Spring. |
+| `lib:event:common` | Neutralne kontrakty zdarzeń i writer outbox. |
 | `lib:event:api` | Fasada oraz publiczne klasy `Default...Publisher` i `Default...Listener`. |
 | `lib:event:core` | Routing, adaptery i abstrakcyjne bazy publisherów używane przez API. |
-| `lib:outbox:common` | Kontrakt writer’a outbox. |
 | `lib:outbox:api` | Konfiguracja fasady PostgreSQL outbox. |
 | `lib:outbox:core` | Encje i repozytoria JPA oraz recovery dla Debezium CDC; korzysta z `lib:data`. |
 | `lib:stream:common` | Neutralny kontrakt powiadomienia o odświeżeniu i port publikacji. |
 | `lib:stream:api` | Fasada Stream dołączająca implementację. |
 | `lib:stream:core` | SSE, HTTP, Redis Pub/Sub i subskrypcje. |
+| `lib:security:common` | Neutralny kontrakt SecurityContext. |
 | `lib:security:api` | Kontrakt klienta Keycloak. |
-| `lib:security:core` | SecurityContext i integracja Spring Security/Keycloak; eksportuje API. |
+| `lib:security:core` | SecurityContext i integracja Spring Security/Keycloak. |
 | `lib:eureka:api` | Publiczne kontrakty i typy klienta Eureka. |
-| `lib:eureka:core` | Integracja Eureka; eksportuje API. |
+| `lib:eureka:core` | Integracja Eureka. |
 | `lib:fault-tolerance:core` | Domyślna konfiguracja CircuitBreaker/Resilience4j. |
 | `lib:logger:common` | Neutralne kontrakty `Logger` i `LoggerFactory`. |
 | `lib:logger:api` | Kontrakty Logger bez implementacji. |
-| `lib:logger:core` | Implementacja Spring Commons Logging; eksportuje API i common. |
+| `lib:logger:core` | Implementacja Spring Commons Logging; korzysta z common. |
 
-`cache`, `pubsub`, `event`, `logger` i `stream` mają neutralne kontrakty w `common`,
-fasadę `api` zależną przez `implementation` od własnego `core` oraz implementację
-w `core` zależną od `common`. `search`, `security` i
-`eureka` mają dwa moduły API/core, gdzie `core` eksportuje API. `idempotency:core`, `fault-tolerance:core`,
-`data` ma warstwy `api/common/core`, a `common` jest modułem skupionym. `outbox` jest osobną rodziną
-`api/common/core` obok `event`. Dla każdej rodziny sprawdź jej
-przewodnik, bo same nazwy modułów nie określają dokładnego sposobu konfiguracji.
+`cache`, `pubsub`, `event`, `logger`, `stream`, `data`, `search` i `security` mają warstwy
+`api/common/core`. Źródła common są publikowane w JAR API. Fasady pobierają własne core przechodnio.
+`outbox` ma API i core, a kontrakt writer’a znajduje się w event:common. Data i Event
+eksportują core także na ścieżkę kompilacji ze względu na publiczne typy.
+`eureka` ma dwa moduły API/core. `idempotency:core`
+i `fault-tolerance:core` są jednomodułowe. Szczegóły konfiguracji znajdziesz
+w przewodniku danej rodziny.
 
 ## Współdzielone moduły testowe
 

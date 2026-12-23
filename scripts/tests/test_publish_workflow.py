@@ -9,6 +9,22 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 class PublishWorkflowTest(unittest.TestCase):
+    def test_publication_workflows_are_manual_and_independent(self):
+        workflows = ROOT / ".github/workflows"
+        docs = (workflows / "documentation.yml").read_text(encoding="utf-8")
+        github = (workflows / "github-packages.yml").read_text(encoding="utf-8")
+        central = (workflows / "maven-central.yml").read_text(encoding="utf-8")
+        for workflow in (docs, github, central):
+            self.assertIn("workflow_dispatch:", workflow)
+            self.assertNotIn("\n  push:", workflow)
+            self.assertNotIn("\n  pull_request:", workflow)
+        self.assertIn("publish-documentation.sh", docs)
+        self.assertNotIn("deploy-pages", docs)
+        self.assertIn("steps.tag.outputs.commit", github)
+        self.assertIn("upload-artifact", github)
+        self.assertIn("download-artifact", central)
+        self.assertNotIn("gradlew", central)
+
     def test_release_workflow_header_is_at_root(self):
         workflow = (ROOT / ".github/workflows/release.yml").read_text(encoding="utf-8")
         self.assertTrue(workflow.startswith("name: "))
