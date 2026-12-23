@@ -9,7 +9,7 @@ group = "com.ravcube.jcube"
 apply(from = rootProject.file("gradle/publication-license.gradle"))
 
 val libraryPaths = rootProject.project(":lib").subprojects
-    .filter { it.buildFile.isFile }
+    .filter { it.buildFile.isFile && it.name != "common" }
     .map { it.path }
 val testPaths = rootProject.project(":test").subprojects
     .filter { it.buildFile.isFile }

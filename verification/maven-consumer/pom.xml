@@ -48,6 +48,22 @@
       <artifactId>api</artifactId>
     </dependency>
     <dependency>
+      <groupId>com.ravcube.jcube.lib.logger</groupId>
+      <artifactId>api</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.ravcube.jcube.lib.outbox</groupId>
+      <artifactId>api</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.ravcube.jcube.lib.pubsub</groupId>
+      <artifactId>api</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.ravcube.jcube.lib.stream</groupId>
+      <artifactId>api</artifactId>
+    </dependency>
+    <dependency>
       <groupId>com.ravcube.jcube.lib.eureka</groupId>
       <artifactId>api</artifactId>
     </dependency>

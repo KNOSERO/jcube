@@ -5,8 +5,7 @@ plugins {
 
 dependencies {
     testImplementation(project(":lib:event:common"))
-    implementation(project(":lib:event:common"))
-    implementation(project(":lib:outbox:common"))
+    compileOnly(project(":lib:event:common"))
     implementation(project(":lib:logger:api"))
     implementation(libs.jackson.databind)
     api(libs.spring.context)

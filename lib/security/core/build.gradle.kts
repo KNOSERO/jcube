@@ -4,7 +4,7 @@ plugins {
 
 dependencies {
     testImplementation(project(":lib:security:common"))
-    implementation(project(":lib:security:common"))
+    compileOnly(project(":lib:security:common"))
     implementation(libs.spring.cloud.starter.openfeign)
     implementation(libs.spring.boot.security)
     implementation(libs.spring.boot.oauth2.resource.server)
