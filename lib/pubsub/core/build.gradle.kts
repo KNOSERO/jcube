@@ -4,6 +4,6 @@ plugins {
 
 dependencies {
     implementation(project(":lib:pubsub:common"))
-    implementation(libs.spring.data.redis)
+    implementation(libs.spring.data.redis.module)
     implementation(libs.spring.context)
 }

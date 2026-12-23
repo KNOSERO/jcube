@@ -3,12 +3,13 @@ plugins {
 }
 
 dependencies {
+    testImplementation(project(":lib:security:common"))
     implementation(project(":lib:security:common"))
     implementation(libs.spring.cloud.starter.openfeign)
     implementation(libs.spring.boot.security)
     implementation(libs.spring.boot.oauth2.resource.server)
     implementation(libs.spring.web)
-    compileOnly(libs.jakarta.servlet.api)
+    implementation(libs.jakarta.servlet.api)
 
     testImplementation(libs.spring.test)
     testImplementation(libs.jakarta.servlet.api)

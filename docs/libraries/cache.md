@@ -16,6 +16,7 @@ Wersję ustala [BOM JCube](../getting-started/index.md). W Maven użyj podanych 
 <summary>Maven</summary>
 
 ~~~xml
+
 <dependency>
   <groupId>com.ravcube.jcube.lib.cache</groupId>
   <artifactId>api</artifactId>
@@ -23,6 +24,24 @@ Wersję ustala [BOM JCube](../getting-started/index.md). W Maven użyj podanych 
 ~~~
 
 </details>
+
+### Redis w aplikacji
+
+Konfiguracja Cache wymaga Spring Context. Aplikacja Spring Boot otrzymuje go
+z własnego startera Boot. Przy ręcznej konfiguracji dodaj
+`org.springframework:spring-context`.
+
+Lokalny cache działa bez serwera Redis. Moduł `api` pobiera `core` oraz zależności Spring Data Redis przechodnio.
+Aby użyć profilu `redis`, dodaj do aplikacji starter Boot i skonfiguruj połączenie:
+
+~~~kotlin
+dependencies {
+    implementation("org.springframework.boot:spring-boot-starter-data-redis")
+}
+~~~
+
+Możesz też dostarczyć własny `RedisConnectionFactory` i zależności Spring Data
+Redis. Wersję wybiera BOM aplikacji.
 
 ## Konfiguracja
 

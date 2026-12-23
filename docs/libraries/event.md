@@ -22,6 +22,7 @@ Wersję ustala [BOM JCube](../getting-started/index.md). W Maven użyj podanych 
 <summary>Maven</summary>
 
 ~~~xml
+
 <dependency>
   <groupId>com.ravcube.jcube.lib.event</groupId>
   <artifactId>api</artifactId>
@@ -29,6 +30,22 @@ Wersję ustala [BOM JCube](../getting-started/index.md). W Maven użyj podanych 
 ~~~
 
 </details>
+
+### Kafka w aplikacji
+
+Logger jest pobierany przechodnio. Jeśli aplikacja bezpośrednio importuje jego konfigurację, dodaj `logger:api` zgodnie z [Logger](logger.md).
+
+Spring Kafka jest pobierana przechodnio. Dla integracji Kafka skonfiguruj autokonfigurację Boot:
+
+~~~kotlin
+dependencies {
+    // Boot 4: autokonfiguracja Kafka
+    runtimeOnly("org.springframework.boot:spring-boot-kafka")
+}
+~~~
+
+Skonfiguruj również brokera i serializację zgodnie z [przewodnikiem Kafka](event/kafka.md).
+W Boot 3 autokonfiguracja Kafka jest częścią autokonfiguracji Boot.
 
 ## Konfiguracja
 

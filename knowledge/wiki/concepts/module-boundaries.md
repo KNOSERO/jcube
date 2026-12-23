@@ -14,17 +14,16 @@ tags: [architecture, modules, dependencies]
   nie zależy od `core` ani `api`; nie zawiera implementacji Spring, Kafka,
   HTTP, persistence lub innego transportu.
 - **`api`** — publiczna fasada kontraktów i konfiguracji kompozycyjnej. Eksportuje
-  własne `common` i zależy przez `implementation` od własnego `core`.
-- **`core`** — implementacja i adaptery techniczne. Zależy przez
-  `implementation` od własnego `common`; nie zależy od własnego `api` ani
-  produkcyjnie od `core` innej biblioteki. Zależności między rodzinami prowadzą
-  przez publiczne moduły `api`.
-  Kierunek: `api -> core`, `api -> common`, `core -> common`.
+  własne `common` i pobiera własne `core` przez `implementation` lub `api`.
+- **`core`** — implementacja i adaptery techniczne. Zależy od własnego `common`
+  przez `implementation` lub `api`. Zależności produkcyjne od obcych API
+  są przechodnie w czasie wykonania. Obce moduły `core` są używane w testach.
 
-Cache, Pub/Sub, Event, Stream, Logger i Search używają trzech warstw. Moduł
-`api` składa kontrakt i implementację dla konsumenta; moduły `core` wewnątrz
-innych rodzin korzystają z `api` zależności zewnętrznych. Security i Eureka
-mają osobne rodziny `api` i `core`.
+Gdy publiczne klasy dziedziczą po typach z `core`, moduł fasady używa
+`api(core)`. Dotyczy to Data i Event. Pozostałe fasady używają
+`implementation(core)`. Aplikacja deklaruje moduł `api` używanej rodziny
+i dodatkowe API, których typy bezpośrednio importuje. Zależności zewnętrzne
+są publikowane zgodnie z deklaracjami Gradle.
 
 ## Zasady przy zmianie biblioteki
 
@@ -34,7 +33,7 @@ mają osobne rodziny `api` i `core`.
 3. Rozstrzygnij, czy typ jest kontraktem, implementacją, konfiguracją czy
    publicznym punktem rozszerzeń.
 4. Zaktualizuj zależności Gradle przed kodem produkcyjnym; `api` zależy od
-   własnego `core` przez `implementation`, a `core` nie zależy od własnego `api`.
+   własnego `core` przez `implementation` lub `api`. Unikaj cykli między modułami.
 5. Dodaj test granicy konsumenta w `api`, zależny tylko od modułu publicznego.
 6. Uruchom `:lib:verifyLibraryStructure` przed testami modułów.
 
@@ -48,7 +47,7 @@ kontraktów i przenikania frameworków do warstw neutralnych.
 ## Logging jako przykład granicy
 
 Współdzielone biblioteki korzystają z `lib:logger:common`; implementacja należy
-do `lib:logger:core`, który eksportuje kontrakty. API nie zależy od core.
+do `lib:logger:core`. API pobiera core przez `implementation`.
 Nie importuj
 bezpośrednio SLF4J, Logback ani Commons Logging do kodu domenowego i bibliotek
 reusable. Loguj kontekst techniczny i błędy, bez payloadów, tokenów i nagłówków

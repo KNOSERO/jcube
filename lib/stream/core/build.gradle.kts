@@ -4,6 +4,7 @@ plugins {
 }
 
 dependencies {
+    testImplementation(project(":lib:stream:common"))
     implementation(project(":lib:stream:common"))
     implementation(project(":lib:logger:api"))
     implementation(project(":lib:pubsub:api"))

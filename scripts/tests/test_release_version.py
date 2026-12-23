@@ -13,10 +13,11 @@ SPEC.loader.exec_module(release)
 
 
 class ReleaseVersionTest(unittest.TestCase):
-    def test_increments_only_selected_major(self):
-        tags = ["v3.9.4", "v3.10.0", "v4.2.0", "v3.11.0-rc1"]
-        self.assertEqual("v3.11.0", release.next_tag("release/3.0.0", tags))
-        self.assertEqual("v5.0.0", release.next_tag("release/5.0.0", tags))
+    def test_increments_only_patch_for_selected_major_and_minor(self):
+        tags = ["v3.8.0", "v3.8.4", "v3.9.9", "v4.8.8", "v3.8.5-rc1"]
+        self.assertEqual("v3.8.5", release.next_tag("release/3.8.0", tags))
+        self.assertEqual("v5.0.1", release.next_tag("release/5.0.0", tags))
+        self.assertEqual("v3.8.8", release.next_tag("release/3.8.7", tags))
 
     def test_invalid_branch_is_rejected(self):
         with self.assertRaises(ValueError):
@@ -42,7 +43,7 @@ class ReleaseVersionTest(unittest.TestCase):
                 release.git("checkout", "-b", "release/3.0.0")
                 release.git("commit", "--allow-empty", "-m", "release")
                 tag = release.create_tag("release/3.0.0")
-                self.assertEqual("v3.2.0", tag)
+                self.assertEqual("v3.0.1", tag)
                 self.assertNotEqual(master, release.git("rev-parse", f"{tag}^{{commit}}").stdout.strip())
                 self.assertEqual(release.git("rev-parse", "HEAD").stdout.strip(),
                                  release.git("rev-parse", f"{tag}^{{commit}}").stdout.strip())

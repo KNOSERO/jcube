@@ -1,0 +1,57 @@
+name: Publish Maven Central
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag opublikowany wcześniej w GitHub Packages, np. v3.8.1
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: jcube-maven-central-${{ inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Resolve release tag
+        id: tag
+        env:
+          REQUESTED_TAG: ${{ inputs.tag }}
+        run: bash scripts/prepare-release-tag.sh
+
+      - name: Find prepared artifacts
+        id: artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ steps.tag.outputs.tag }}
+          RELEASE_COMMIT: ${{ steps.tag.outputs.commit }}
+        run: bash scripts/find-release-artifact.sh
+
+      - name: Download Maven Central artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: central-staging-${{ steps.tag.outputs.tag }}-${{ steps.tag.outputs.commit }}
+          path: central-input
+          run-id: ${{ steps.artifacts.outputs.run }}
+          github-token: ${{ github.token }}
+
+      - name: Sign and publish libraries and BOM
+        env:
+          RELEASE_TAG: ${{ steps.tag.outputs.tag }}
+          CENTRAL_USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          CENTRAL_PASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+          SIGNING_KEY: ${{ secrets.MAVEN_SIGNING_KEY }}
+          SIGNING_PASSWORD: ${{ secrets.MAVEN_SIGNING_PASSWORD }}
+        run: bash scripts/publish-central-bundle.sh

@@ -60,6 +60,22 @@ tasks.register("verifySpringSelection") {
         val expected = springVersion(expectedSpring)
         val actual = springVersion(configurations.runtimeClasspath.get())
         check(actual == expected) { "Expected spring-context $expected, got $actual" }
+        val runtimeModules = configurations.runtimeClasspath.get().incoming.resolutionResult
+            .allComponents.mapNotNull { it.moduleVersion }
+            .map { "${it.group}:${it.name}" }.toSet()
+        val expectedModules = setOf(
+            "com.ravcube.jcube.lib.cache:core",
+            "com.ravcube.jcube.lib.data:core",
+            "com.ravcube.jcube.lib.event:core",
+            "com.ravcube.jcube.lib.eureka:core",
+            "com.ravcube.jcube.lib.search:core",
+            "com.ravcube.jcube.lib.security:core",
+            "org.springframework.data:spring-data-redis",
+            "org.springframework.kafka:spring-kafka"
+        )
+        check(runtimeModules.containsAll(expectedModules)) {
+            "Missing transitive runtime modules: ${expectedModules - runtimeModules}"
+        }
         println("JCube consumer resolved spring-context $actual for Boot $boot")
     }
 }

@@ -1,7 +1,6 @@
 package com.ravcube.jcube.lib.event.outbox;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.ravcube.jcube.lib.data.config.BlazeConfig;
 import com.ravcube.jcube.lib.event.outbox.config.OutboxPhysicalNamingStrategy;
 import com.ravcube.jcube.lib.event.outbox.config.OutboxEntityScanRegistrar;
 import com.ravcube.jcube.lib.event.outbox.repository.OutboxAttemptRepository;
@@ -16,7 +15,9 @@ import org.springframework.beans.factory.config.BeanPostProcessor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
+import org.springframework.context.annotation.ImportSelector;
 import org.springframework.core.env.Environment;
+import org.springframework.core.type.AnnotationMetadata;
 import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.transaction.PlatformTransactionManager;
@@ -24,8 +25,15 @@ import org.springframework.transaction.PlatformTransactionManager;
 @Configuration
 @EnableScheduling
 @EnableConfigurationProperties(OutboxConnectProperties.class)
-@Import({BlazeConfig.class, OutboxEntityScanRegistrar.class})
+@Import({EventOutboxCoreConfiguration.DataConfigurationSelector.class, OutboxEntityScanRegistrar.class})
 public class EventOutboxCoreConfiguration {
+
+    static class DataConfigurationSelector implements ImportSelector {
+        @Override
+        public String[] selectImports(AnnotationMetadata metadata) {
+            return new String[]{"com.ravcube.jcube.lib.data.config.BlazeConfig"};
+        }
+    }
 
     @Bean
     OutboxConnectorRegistrar outboxConnectorRegistrar(

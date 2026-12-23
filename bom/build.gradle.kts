@@ -6,6 +6,7 @@ plugins {
 }
 
 group = "com.ravcube.jcube"
+apply(from = rootProject.file("gradle/publication-license.gradle"))
 
 val libraryPaths = rootProject.project(":lib").subprojects
     .filter { it.buildFile.isFile }

@@ -1,0 +1,72 @@
+name: Publish GitHub Packages
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Istniejący tag wydania, np. v3.8.1
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: jcube-github-packages-${{ inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Resolve release tag
+        id: tag
+        env:
+          REQUESTED_TAG: ${{ inputs.tag }}
+        run: bash scripts/prepare-release-tag.sh
+
+      - name: Checkout tagged source
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ steps.tag.outputs.commit }}
+          path: source
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: gradle/actions/setup-gradle@v5
+
+      - name: Build Maven Central artifacts
+        working-directory: source
+        env:
+          RELEASE_TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          ./gradlew --parallel --max-workers=8 --build-cache --no-configuration-cache \
+            publishAllPublicationsToCentralStagingRepository \
+            -PstageCentral=true "-PreleaseVersion=${RELEASE_TAG#v}"
+          python3 ../scripts/central-bundle.py prepare build/central-staging "${RELEASE_TAG#v}" ../central-staging.zip
+
+      - name: Publish GitHub Packages
+        working-directory: source
+        env:
+          RELEASE_VERSION: ${{ steps.tag.outputs.tag }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          export RELEASE_VERSION="${RELEASE_VERSION#v}"
+          bash "$GITHUB_WORKSPACE/scripts/publish-github-packages.sh"
+
+      - name: Save artifacts for Maven Central
+        uses: actions/upload-artifact@v4
+        with:
+          name: central-staging-${{ steps.tag.outputs.tag }}-${{ steps.tag.outputs.commit }}
+          path: central-staging.zip
+          if-no-files-found: error
+          overwrite: true
