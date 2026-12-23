@@ -120,7 +120,8 @@ Jeśli używasz `spring-boot-starter-parent`, możesz pominąć import `spring-b
 ### Dodaj implementację JCube
 
 Deklaracja modułu `api` pobiera jego `core` i zależności wykonawcze
-przechodnio. Moduł `common` jest udostępniany przez API. W przykładzie Cache
+przechodnio. Klasy `common` są zawarte w JAR-ze API i nie wymagają osobnej
+deklaracji. W przykładzie Cache
 wystarcza jedna deklaracja JCube. Gdy kod aplikacji bezpośrednio używa typów
 innej biblioteki JCube, dodaj jej moduł `api`. Przewodniki bibliotek pokazują
 potrzebne deklaracje oraz konfigurację usług zewnętrznych.

@@ -14,10 +14,13 @@ tags: [architecture, modules, dependencies]
   nie zależy od `core` ani `api`; nie zawiera implementacji Spring, Kafka,
   HTTP, persistence lub innego transportu.
 - **`api`** — publiczna fasada kontraktów i konfiguracji kompozycyjnej. Eksportuje
-  własne `common` i pobiera własne `core` przez `implementation` lub `api`.
+  klasy własnego `common` w swoim JAR i pobiera `core` przez `implementation` lub `api`.
 - **`core`** — implementacja i adaptery techniczne. Zależy od własnego `common`
-  przez `implementation` lub `api`. Zależności produkcyjne od obcych API
+  przez `compileOnly`. Klasy common dostarcza w czasie wykonania API. Zależności od obcych API
   są przechodnie w czasie wykonania. Obce moduły `core` są używane w testach.
+
+Moduły `lib:*:common` nie mają własnej publikacji ani wpisu w BOM. Ich źródła
+są kompilowane w module API przez konfigurację w [lib](../../../lib/build.gradle.kts).
 
 Gdy publiczne klasy dziedziczą po typach z `core`, moduł fasady używa
 `api(core)`. Dotyczy to Data i Event. Pozostałe fasady używają

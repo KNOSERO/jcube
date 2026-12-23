@@ -3,11 +3,14 @@
 ## Publikacja
 
 [BOM JCube](../../../bom/build.gradle.kts) obejmuje wszystkie publikowane
-moduły `lib` i `test`. Wersja pochodzi z `releaseVersion`, tej samej właściwości,
+moduły `lib` i `test`. Źródła `lib:*:common` są częścią API,
+a moduł `test:common` pozostaje osobną biblioteką testową. Wersja pochodzi z `releaseVersion`, tej samej właściwości,
 której używa [publikacja GitHub Packages](../../../.github/workflows/github-packages.yml).
 Klient importuje `com.ravcube.jcube:bom` raz i dodaje artefakty bibliotek
 bez wersji. Przykłady Gradle i Maven są w
 [instrukcji instalacji](../../../docs/getting-started/index.md).
+
+[README](../../../README.md) zawiera odznakę publikacji Maven Central oraz odnośnik do BOM w Maven Repository.
 
 ## Wersje Springa
 

@@ -5,9 +5,7 @@ plugins {
 val springBootVersion = providers.gradleProperty("springBootVersion").orElse(libs.versions.spring.boot)
 
 dependencies {
-    api(project(":lib:event:common"))
     api(project(":lib:event:core"))
-    implementation(project(":lib:outbox:common"))
     implementation(project(":lib:logger:api"))
     api(libs.spring.context)
     implementation(libs.spring.kafka)

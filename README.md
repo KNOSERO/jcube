@@ -8,9 +8,9 @@ Cache, dane, zdarzenia, wyszukiwanie i SSE w jednym zestawie bibliotek.
 
 [**Dokumentacja**](docs/index.md) · [Pierwsze kroki](docs/getting-started/index.md) · [Biblioteki](docs/getting-started/project-map.md) · [Tagi](https://github.com/KNOSERO/jcube/tags)
 
-[![CI](https://github.com/KNOSERO/jcube/actions/workflows/ci.yml/badge.svg)](https://github.com/KNOSERO/jcube/actions/workflows/ci.yml)
-[![Tag wydania](https://github.com/KNOSERO/jcube/actions/workflows/release.yml/badge.svg)](https://github.com/KNOSERO/jcube/actions/workflows/release.yml)
+[![Maven](https://badges.mvnrepository.com/badge/com.ravcube.jcube/bom/badge.svg?label=Maven&color=green)](https://mvnrepository.com/artifact/com.ravcube.jcube/bom)
 [![Licencja PolyForm Noncommercial](https://img.shields.io/badge/licencja-PolyForm%20Noncommercial-blue.svg)](LICENSE)
+[![Maven Central release](https://github.com/KNOSERO/jcube/actions/workflows/maven-central.yml/badge.svg)](https://github.com/KNOSERO/jcube/actions/workflows/maven-central.yml)
 
 </div>
 

@@ -1,5 +1,6 @@
 import org.gradle.api.GradleException
 import org.gradle.api.artifacts.ProjectDependency
+import org.gradle.api.tasks.SourceSetContainer
 
 val verifyLibraryStructure by tasks.registering {
     group = "verification"
@@ -32,6 +33,12 @@ val verifyLibraryStructure by tasks.registering {
         }
         val violations = mutableListOf<String>()
 
+        libraryProjects.filter { it.name == "common" }.forEach { common ->
+            if (common.pluginManager.hasPlugin("maven-publish")) {
+                violations += "${common.path} must be bundled in api and must not be published"
+            }
+        }
+
         val structuredFamilies = libraryPaths
             .mapNotNull { path ->
                 val layer = path.substringAfterLast(":")
@@ -51,8 +58,10 @@ val verifyLibraryStructure by tasks.registering {
             val common = "$family:common"
             val core = "$family:core"
 
-            if (common !in dependenciesByProject.getValue(api)) {
-                violations += "$api must depend on $common"
+            val apiSources = project(api).extensions.getByType(SourceSetContainer::class.java)
+                .named("main").get().java.srcDirs
+            if (project(common).file("src/main/java") !in apiSources) {
+                violations += "$api must include the sources of $common"
             }
             if (api in dependenciesByProject.getValue(core) &&
                 core in dependenciesByProject.getValue(api)
@@ -93,7 +102,16 @@ val verifyLibraryStructure by tasks.registering {
         }
         libraryPaths.filter { it.endsWith(":core") }.forEach { core ->
             val common = "${core.substringBeforeLast(":")}:common"
-            if (common in libraryPaths) requirePublishedDependency(core, common)
+            if (common in libraryPaths && common !in declaredProjects(core, "compileOnly")) {
+                violations += "$core must compile against $common through compileOnly"
+            }
+        }
+
+        libraryPaths.filterNot { it.endsWith(":common") }.forEach { source ->
+            listOf("api", "implementation", "runtimeOnly", "compileOnlyApi").forEach { configuration ->
+                declaredProjects(source, configuration).filter { it.endsWith(":common") }
+                    .forEach { violations += "$source must not publish $it through $configuration" }
+            }
         }
 
         dependenciesByProject

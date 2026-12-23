@@ -11,19 +11,44 @@ repo="$(pwd)/build/compatibility-repository"
 
 python3 - "$repo" <<'PY'
 from pathlib import Path
+import re
 import sys
 import xml.etree.ElementTree as ET
+import zipfile
 
 repo = Path(sys.argv[1])
 ns = {"m": "http://maven.apache.org/POM/4.0.0"}
 poms = list((repo / "com/ravcube/jcube").rglob("*.pom"))
 assert poms, "Brak opublikowanych POM"
 for pom in poms:
+    if "com/ravcube/jcube/lib/" in pom.as_posix() and pom.name == "common-1.2.3.pom":
+        continue
     for dependency in ET.parse(pom).getroot().findall(".//m:dependency", ns):
         assert dependency.findtext("m:version", namespaces=ns), f"Brak wersji w {pom}"
+        group = dependency.findtext("m:groupId", namespaces=ns) or ""
+        artifact = dependency.findtext("m:artifactId", namespaces=ns)
+        assert not (group.startswith("com.ravcube.jcube.lib.") and artifact == "common"), \
+            f"Nieopublikowana zależność common w {pom}"
 bom = ET.parse(repo / "com/ravcube/jcube/bom/1.2.3/bom-1.2.3.pom").getroot()
 dependencies = bom.findall("m:dependencyManagement/m:dependencies/m:dependency", ns)
 assert dependencies, "Pusty BOM"
+assert not any(
+    (dep.findtext("m:groupId", namespaces=ns) or "").startswith("com.ravcube.jcube.lib.")
+    and dep.findtext("m:artifactId", namespaces=ns) == "common"
+    for dep in dependencies
+), "BOM zawiera osobny moduł common"
+for common in Path("lib").glob("*/common/src/main"):
+    family = common.parts[1]
+    jar = repo / f"com/ravcube/jcube/lib/{family}/api/1.2.3/api-1.2.3.jar"
+    with zipfile.ZipFile(jar) as archive:
+        entries = set(archive.namelist())
+        for source in common.rglob("*"):
+            if source.suffix not in {".java", ".kt"}:
+                continue
+            package = re.search(r"^package\s+([\w.]+)", source.read_text(encoding="utf-8"), re.M)
+            assert package, f"Brak pakietu: {source}"
+            entry = package[1].replace(".", "/") + "/" + source.stem + ".class"
+            assert entry in entries, f"Brak {entry} w {jar}"
 test_modules = {"awaitility", "common", "elasticsearch", "eureka", "kafka",
                 "keycloak", "postgresql", "redis"}
 managed_tests = {

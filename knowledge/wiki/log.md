@@ -444,3 +444,18 @@ są publikowane przechodnio. Data i Event eksportują core przez `api` ze wzglę
 na publiczne typy. Kontrakt EntityViewExecutor znajduje się w Data core pod
 dotychczasową nazwą pakietu. Zaktualizowano przewodniki instalacji i kontrolę
 struktury modułów.
+
+## [2026-12-23] publikacja | Kontrakty common w artefaktach API
+
+Źródła modułów `lib:*:common` są kompilowane w API. Moduły te pominięto
+w publikacji i BOM. EventOutboxWriter należy do źródeł Event common.
+Moduł `test:common` pozostaje publikowany jako infrastruktura testowa.
+
+## [2026-12-23] dokumentacja | Odznaka Maven
+
+Dodano do [README](../../README.md) odznakę Maven prowadzącą do BOM
+w Maven Repository.
+
+## [2026-12-23] dokumentacja | Odznaka publikacji Maven Central
+
+README pokazuje stan workflow publikacji Maven Central.

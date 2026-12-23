@@ -43,9 +43,11 @@ W rodzinie trójmodułowej:
   własnego `core` ani `api` i nie zawiera implementacji Spring, Kafka, HTTP,
   persistence ani transportu.
 - `api` jest publiczną fasadą kompozycyjną; eksportuje własne `common` przez
-  `api(...)` i pobiera własne `core` przez `implementation(...)`.
+  źródła w swoim JAR i pobiera własne `core` przez `implementation(...)` lub `api(...)`.
 - `core` zawiera implementację i adaptery; pobiera własne `common` przez
-  `implementation(...)` lub `api(...)`. Unikaj cykli zależności.
+  `compileOnly(...)`. Klasy common dostarcza API. Unikaj cykli zależności.
+- Modułów `lib:*:common` nie publikujemy osobno. Konfiguracja w `lib` dołącza
+  ich źródła do API, a BOM pomija te moduły.
 
 Używaj `implementation(...)` dla zależności produkcyjnych, również obcych API
 i bibliotek zewnętrznych. Gdy typ zależności jest częścią publicznej sygnatury
@@ -143,7 +145,7 @@ Springa, chyba że biblioteka jest wprost integracją Spring.
 
 ## Logowanie
 
-Biblioteki reusable zależą od `lib:logger:common`; backend należy do
+Biblioteki reusable korzystają z kontraktów `lib:logger:common` podczas kompilacji; backend należy do
 `lib:logger:core`, który eksportuje kontrakt Logger. Moduł Logger API pobiera domyślny backend przechodnio. Nie importuj bezpośrednio SLF4J,
 Logback ani Commons Logging do kodu domenowego, aplikacyjnego, Stream lub Event.
 Loguj kontekst techniczny i błędy; nie loguj payloadów biznesowych, tokenów,

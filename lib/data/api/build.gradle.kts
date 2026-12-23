@@ -3,7 +3,6 @@ plugins {
 }
 
 dependencies {
-    api(project(":lib:data:common"))
     api(project(":lib:data:core"))
 
     api(libs.spring.data.jpa)

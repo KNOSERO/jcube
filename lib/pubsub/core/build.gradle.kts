@@ -3,7 +3,8 @@ plugins {
 }
 
 dependencies {
-    implementation(project(":lib:pubsub:common"))
+    testImplementation(project(":lib:pubsub:common"))
+    compileOnly(project(":lib:pubsub:common"))
     implementation(libs.spring.data.redis.module)
     implementation(libs.spring.context)
 }
