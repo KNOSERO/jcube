@@ -12,7 +12,7 @@ bezpośrednio na aktualnym kodzie i dokumentacji; strony o wzorcu cytują
 - [Pytania projektowe do rozstrzygnięcia](synthesis/design-questions.md) —
   wybory zależne od tematu, źródeł, skali i preferowanego nadzoru.
 - [Przegląd repozytorium](synthesis/repository-overview.md) — cel projektu,
-  obszary odpowiedzialności i wejścia do dokumentacji.
+  obszary odpowiedzialności, licencja i wejścia do dokumentacji.
 
 ## Pojęcia i procesy
 
@@ -31,23 +31,23 @@ bezpośrednio na aktualnym kodzie i dokumentacji; strony o wzorcu cytują
 - [Możliwości bibliotek](concepts/library-capabilities.md) — zakres każdej
   rodziny oraz odnośniki do jej przewodnika.
 - [Konfiguracja bibliotek](concepts/library-configuration.md) — zachowanie,
-  ustawienia i szczegóły integracji.
+  ustawienia i szczegóły integracji, w tym kolizje transakcji Redis.
 - [Szczegóły Event](concepts/event-reference.md) i
   [Stream](concepts/stream-reference.md) — przepływy, konfiguracja i
   [przewodnik komunikacji Event](../../docs/libraries/event/communication.md).
 - [Konfiguracja modułów testowych](concepts/test-module-reference.md) — profile
   i kontenery.
 - [Granice i zależności modułów](concepts/module-boundaries.md) — kontrakty w
-  `common`/`api`, implementacje w `core` i kierunek zależności.
+  `common`/`api`, pakowanie common w API i implementacje w `core`.
 - [Zasady rozwoju repozytorium](concepts/repository-engineering-rules.md) —
   szczegółowe reguły inżynieryjne przeniesione z głównego `AGENTS.md`.
 - [Testowanie i test-support](concepts/testing-strategy.md) — granice i
   równoległość testów, Testcontainers, integracje Redis/SSE oraz moduły `test:*`.
 - [Rozwój i dokumentacja](concepts/development-workflow.md) — języki, Gradle,
-  limity workerów, tagowanie `release/*`, GitHub Packages, artefakty do ręcznej
-  publikacji Maven Central oraz Pages z prefiksem.
+  limity workerów, tagowanie `release/*` oraz ręczne workflow dokumentacji,
+  GitHub Packages i Maven Central.
 - [BOM i zgodność ze Springiem](concepts/spring-compatibility.md) — publikacja
-  wersji JCube, docelowy Boot 4.2, wsparcie Boot 3.5 i integracja Hibernate.
+  wersji JCube, odznaka Maven, zgodność Boot, Hibernate i integracje.
 - [Granica Stream, Redis i SSE](concepts/stream-event-boundary.md) — refresh
   między instancjami, Redis Pub/Sub i dostarczanie SSE.
 - [Trwała publikacja Event](concepts/event-outbox.md) — transakcyjny outbox

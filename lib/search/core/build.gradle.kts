@@ -3,7 +3,8 @@ plugins {
 }
 
 dependencies {
-    implementation(project(":lib:search:common"))
+    testImplementation(project(":lib:search:common"))
+    compileOnly(project(":lib:search:common"))
     implementation(libs.spring.data.elasticsearch)
 
     testImplementation(project(":lib:search:api"))

@@ -18,41 +18,39 @@ Przepływ z perspektywy klienta pokazuje [przewodnik komunikacji](../../../docs/
 
 | Moduł | Odpowiedzialność | Zależności techniczne |
 | --- | --- | --- |
-| lib:event:common | DomainEvent, @Topic i EventPublisher, czyli neutralne kontrakty zdarzeń. | Brak Springa i Kafka. |
-| lib:event:api | Fasada Event oraz publiczne klasy `Default...Publisher` i `Default...Listener`. | event:common, event:core i outbox:common. |
-| lib:event:core | Routing, adaptery i abstrakcyjne bazy publisherów, z których dziedziczy API. | event:common, outbox:common, Spring i Kafka. |
-| lib:outbox:common | Kontrakt writer’a outbox bez zależności od Springa. | event:common. |
-| lib:outbox:api | Konfiguracja fasady PostgreSQL outbox. | outbox:common, outbox:core i event:api. |
-| lib:outbox:core | Encje i repozytoria JPA, zapis outbox oraz recovery; Debezium publikuje CDC do Kafka. | outbox:common, lib:data, Spring transactions. |
+| lib:event:common | Wewnętrzne źródła kontraktów zdarzeń i EventOutboxWriter. | Klasy są dołączane do event:api. |
+| lib:event:api | Fasada i publiczne klasy publisherów oraz listenerów. | Eksportuje event:core. |
+| lib:event:core | Routing, adaptery i abstrakcyjne bazy publisherów. | Kompiluje się z event:common, Spring i Kafka. |
+| lib:outbox:api | Konfiguracja fasady PostgreSQL outbox. | Eksportuje event:api i pobiera outbox:core. |
+| lib:outbox:core | Encje i repozytoria JPA, zapis outbox oraz recovery. | Korzysta z event:api, Data i Spring transactions. |
 
 ~~~mermaid
 flowchart BT
     api["event:api"] --> core["event:core"]
-    api --> common["event:common"]
-    core --> common
-    api --> outboxCommon["outbox:common"]
+    api -. "źródła common" .-> common["event:common"]
+    core -. "kompilacja" .-> common
     outboxApi["outbox:api"] --> outboxCore["outbox:core"]
     outboxApi --> api
-    outboxApi --> outboxCommon["outbox:common"]
-    outboxCore --> outboxCommon
-    outboxCore --> data["lib:data"]
+    outboxCore --> api
+    outboxCore --> data["data:api"]
 ~~~
 
-Moduł domenowy, który jedynie definiuje zdarzenie, używa event:common:
+Moduł domenowy definiujący zdarzenie deklaruje event:api. Klasy common są
+częścią opublikowanego JAR-a API.
 
 ~~~kotlin
 dependencies {
-    api(project(":lib:event:common"))
+    api(project(":lib:event:api"))
 }
 ~~~
 
-Kod aplikacyjny, który publikuje zdarzenia, używa event:api. Moduł API
-łączy neutralne kontrakty z implementacją core:
+Kod aplikacyjny korzysta z event:api. Konfiguracja loggera jest dostępna
+przez jego API.
 
 ~~~kotlin
 dependencies {
     implementation(project(":lib:event:api"))
-    implementation(project(":lib:logger:core"))
+    implementation(project(":lib:logger:api"))
 }
 ~~~
 

@@ -1,5 +1,6 @@
 import org.gradle.api.GradleException
 import org.gradle.api.artifacts.ProjectDependency
+import org.gradle.api.tasks.SourceSetContainer
 
 val verifyLibraryStructure by tasks.registering {
     group = "verification"
@@ -32,6 +33,12 @@ val verifyLibraryStructure by tasks.registering {
         }
         val violations = mutableListOf<String>()
 
+        libraryProjects.filter { it.name == "common" }.forEach { common ->
+            if (common.pluginManager.hasPlugin("maven-publish")) {
+                violations += "${common.path} must be bundled in api and must not be published"
+            }
+        }
+
         val structuredFamilies = libraryPaths
             .mapNotNull { path ->
                 val layer = path.substringAfterLast(":")
@@ -51,29 +58,59 @@ val verifyLibraryStructure by tasks.registering {
             val common = "$family:common"
             val core = "$family:core"
 
-            if (common !in dependenciesByProject.getValue(api)) {
-                violations += "$api must depend on $common"
+            val apiSources = project(api).extensions.getByType(SourceSetContainer::class.java)
+                .named("main").get().java.srcDirs
+            if (project(common).file("src/main/java") !in apiSources) {
+                violations += "$api must include the sources of $common"
             }
-            if (api in dependenciesByProject.getValue(core)) {
-                violations += "$core must not depend on its api facade $api"
+            if (api in dependenciesByProject.getValue(core) &&
+                core in dependenciesByProject.getValue(api)
+            ) {
+                violations += "$core and $api must not depend on each other"
             }
             if (common !in dependenciesByProject.getValue(core)) {
                 violations += "$core must depend on $common"
-            }
-            val apiImplementationDependencies = project(api)
-                .configurations
-                .findByName("implementation")
-                ?.dependencies
-                ?.withType(ProjectDependency::class.java)
-                ?.map(ProjectDependency::getPath)
-                .orEmpty()
-            if (core !in apiImplementationDependencies) {
-                violations += "$api must depend on $core through implementation"
             }
             if (api in dependenciesByProject.getValue(common)
                 || core in dependenciesByProject.getValue(common)
             ) {
                 violations += "$common must not depend on its api or core module"
+            }
+        }
+
+        fun declaredProjects(path: String, configuration: String): Set<String> =
+            project(path).configurations.findByName(configuration)
+                ?.dependencies?.withType(ProjectDependency::class.java)
+                ?.map(ProjectDependency::getPath)?.toSet().orEmpty()
+
+        fun requirePublishedDependency(source: String, target: String) {
+            if (target !in declaredProjects(source, "implementation") &&
+                target !in declaredProjects(source, "api")
+            ) {
+                violations += "$source must depend on $target through implementation or api"
+            }
+            listOf("compileOnly", "runtimeOnly", "compileOnlyApi")
+                .filter { target in declaredProjects(source, it) }
+                .forEach { violations += "$source must not declare $target through $it" }
+        }
+
+        libraryPaths.filter { it.endsWith(":api") }.forEach { api ->
+            val core = "${api.substringBeforeLast(":")}:core"
+            if (core in libraryPaths && api !in dependenciesByProject.getValue(core)) {
+                requirePublishedDependency(api, core)
+            }
+        }
+        libraryPaths.filter { it.endsWith(":core") }.forEach { core ->
+            val common = "${core.substringBeforeLast(":")}:common"
+            if (common in libraryPaths && common !in declaredProjects(core, "compileOnly")) {
+                violations += "$core must compile against $common through compileOnly"
+            }
+        }
+
+        libraryPaths.filterNot { it.endsWith(":common") }.forEach { source ->
+            listOf("api", "implementation", "runtimeOnly", "compileOnlyApi").forEach { configuration ->
+                declaredProjects(source, configuration).filter { it.endsWith(":common") }
+                    .forEach { violations += "$source must not publish $it through $configuration" }
             }
         }
 
@@ -122,6 +159,16 @@ val verifyLibraryStructure by tasks.registering {
                         violations += "$source must not depend on implementation module $target"
                     }
             }
+
+        libraryPaths.filter { it.endsWith(":api") || it.endsWith(":core") }.forEach { source ->
+            val family = source.substringBeforeLast(":")
+            dependenciesByProject.getValue(source)
+                .filter { it.endsWith(":api") && it.substringBeforeLast(":") != family }
+                .forEach { requirePublishedDependency(source, it) }
+            dependenciesByProject.getValue(source)
+                .filter { it.endsWith(":core") && it.substringBeforeLast(":") != family }
+                .forEach { violations += "$source may use $it only in tests" }
+        }
 
         val visiting = linkedSetOf<String>()
         val visited = mutableSetOf<String>()

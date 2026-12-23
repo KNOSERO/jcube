@@ -1,0 +1,11 @@
+publishing.publications.withType(MavenPublication).configureEach {
+    pom {
+        licenses {
+            license {
+                name = 'PolyForm Noncommercial License 1.0.0'
+                url = 'https://polyformproject.org/licenses/noncommercial/1.0.0'
+                distribution = 'repo'
+            }
+        }
+    }
+}

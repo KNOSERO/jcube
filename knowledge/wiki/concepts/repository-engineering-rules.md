@@ -42,14 +42,21 @@ W rodzinie trójmodułowej:
 - `common` zawiera publiczne kontrakty neutralne transportowo; nie zależy od
   własnego `core` ani `api` i nie zawiera implementacji Spring, Kafka, HTTP,
   persistence ani transportu.
-- `api` jest publiczną fasadą kompozycyjną; zależy od własnego `common` przez
-  `api(...)` i od własnego `core` przez `implementation(...)`.
-- `core` zawiera implementację i adaptery; zależy od własnego `common` przez
-  `implementation(...)`, nigdy od własnego `api` ani `core` innej biblioteki.
+- `api` jest publiczną fasadą kompozycyjną; eksportuje własne `common` przez
+  źródła w swoim JAR i pobiera własne `core` przez `implementation(...)` lub `api(...)`.
+- `core` zawiera implementację i adaptery; pobiera własne `common` przez
+  `compileOnly(...)`. Klasy common dostarcza API. Unikaj cykli zależności.
+- Modułów `lib:*:common` nie publikujemy osobno. Konfiguracja w `lib` dołącza
+  ich źródła do API, a BOM pomija te moduły.
 
-Kierunek zależności: `api -> core`, `api -> common`, `core -> common`.
-Integracje między rodzinami używają `implementation(project(":lib:<rodzina>:api"))`.
-Konsument dodaje moduł `api`, aby otrzymać fasadę i runtime implementacji. Biblioteki
+Używaj `implementation(...)` dla zależności produkcyjnych, również obcych API
+i bibliotek zewnętrznych. Gdy typ zależności jest częścią publicznej sygnatury
+lub publicznej hierarchii klas, stosuj `api(...)`. Data i Event eksportują
+własne core ze względu na publiczne typy. Obce moduły core dodawaj w testach.
+Konsument deklaruje API używanych rodzin. Implementacje są pobierane
+przechodnio.
+
+Biblioteki
 jednomodułowe są właściwe, gdy podział tworzyłby puste warstwy. Istniejące
 biblioteki dwumodułowe zachowują obecny kontrakt do dedykowanej migracji. Jeśli
 dwa moduły mogą posiadać zmianę, wybierz ten bliższy stabilnemu kontraktowi.
@@ -63,7 +70,7 @@ dwa moduły mogą posiadać zmianę, wybierz ten bliższy stabilnemu kontraktowi
    publicznym punktem rozszerzeń.
 4. Zmień zależności Gradle przed kodem produkcyjnym.
 5. Dodaj lub zaktualizuj test granicy konsumenta przez moduł `api`, którego
-   używa aplikacja. Moduł `api` zależy od własnego `core` przez `implementation`.
+   używa aplikacja. Sprawdź również zależności opublikowane w POM i metadanych Gradle.
 6. Uruchom `./gradlew :lib:verifyLibraryStructure` przed testami modułów.
    Zadanie jest też częścią `check` bibliotek.
 7. Uruchom najwęższe testy, następnie pełny `check`; nie uznawaj zmiany za
@@ -138,9 +145,8 @@ Springa, chyba że biblioteka jest wprost integracją Spring.
 
 ## Logowanie
 
-Biblioteki reusable zależą od `lib:logger:common`; backend należy do
-`lib:logger:core`, który eksportuje kontrakt Logger. Aplikacja dodaje `core`,
-gdy potrzebuje domyślnego backendu. Nie importuj bezpośrednio SLF4J,
+Biblioteki reusable korzystają z kontraktów `lib:logger:common` podczas kompilacji; backend należy do
+`lib:logger:core`, który eksportuje kontrakt Logger. Moduł Logger API pobiera domyślny backend przechodnio. Nie importuj bezpośrednio SLF4J,
 Logback ani Commons Logging do kodu domenowego, aplikacyjnego, Stream lub Event.
 Loguj kontekst techniczny i błędy; nie loguj payloadów biznesowych, tokenów,
 nagłówków autoryzacyjnych ani pełnych obiektów zdarzeń. Zmiana zachowania
@@ -152,7 +158,7 @@ operacyjnego logów wymaga aktualizacji odpowiedniej dokumentacji.
 - `stream:core` odpowiada za subskrypcje, routing, limity, cleanup i
   serializację SSE oraz integrację z portem Pub/Sub.
 - `pubsub:core` zawiera adapter Redis; Stream używa `pubsub:api`.
-- `stream:api` jest fasadą konsumencką, która dołącza `stream:core`.
+- `stream:api` jest fasadą konsumencką. Pobiera `stream:core` przechodnio.
 - Refresh między instancjami korzysta z Redis Pub/Sub; `CacheStore` pozostaje
   magazynem klucz-wartość, a Event osobnym mechanizmem zdarzeń.
 - Refresh niesie nazwę zasobu, ID i wersję źródłową, bez payloadu biznesowego.

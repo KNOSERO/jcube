@@ -3,7 +3,7 @@ plugins {
 }
 
 dependencies {
-    api(project(":lib:outbox:common"))
+    testImplementation(project(":lib:outbox:core"))
     api(project(":lib:event:api"))
     implementation(project(":lib:outbox:core"))
     api(libs.spring.context)

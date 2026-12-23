@@ -32,10 +32,12 @@ def version(tag):
 
 
 def next_tag(branch, tags):
-    major = branch_major(branch)
-    versions = [v for tag in tags if (v := version(tag)) and v[0] == major]
-    minor = max(v[1] for v in versions) + 1 if versions else 0
-    return f"v{major}.{minor}.0"
+    match = BRANCH.fullmatch(branch)
+    if not match:
+        raise ValueError(f"Invalid release branch: {branch}")
+    major, minor, patch = map(int, match.groups())
+    patches = [v[2] for tag in tags if (v := version(tag)) and v[:2] == (major, minor)]
+    return f"v{major}.{minor}.{max([patch, *patches]) + 1}"
 
 
 def tag_at_commit(branch, commit):

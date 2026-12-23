@@ -53,6 +53,9 @@ istnieją również moduły jedno- i dwuwarstwowe. Szczegóły opisuje
 
 ## Powiązane strony
 
+- [Licencja JCube](../../../LICENSE) — PolyForm Noncommercial 1.0.0 dla nowych
+  wydań. Wcześniejsze wydania MIT zachowują swoje warunki. Metadane publikacji
+  ustala [skrypt Gradle](../../../gradle/publication-license.gradle).
 - [Katalog modułów](../concepts/module-catalog.md)
 - [Granice modułów](../concepts/module-boundaries.md)
 - [Strategia testów](../concepts/testing-strategy.md)

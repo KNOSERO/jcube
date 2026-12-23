@@ -3,11 +3,14 @@
 ## Publikacja
 
 [BOM JCube](../../../bom/build.gradle.kts) obejmuje wszystkie publikowane
-moduły `lib` i `test`. Wersja pochodzi z `releaseVersion`, tej samej właściwości,
-której używa [publikacja wydania](../../../.github/workflows/release.yml).
+moduły `lib` i `test`. Źródła `lib:*:common` są częścią API,
+a moduł `test:common` pozostaje osobną biblioteką testową. Wersja pochodzi z `releaseVersion`, tej samej właściwości,
+której używa [publikacja GitHub Packages](../../../.github/workflows/github-packages.yml).
 Klient importuje `com.ravcube.jcube:bom` raz i dodaje artefakty bibliotek
 bez wersji. Przykłady Gradle i Maven są w
 [instrukcji instalacji](../../../docs/getting-started/index.md).
+
+[README](../../../README.md) zawiera odznakę publikacji Maven Central oraz odnośnik do BOM w Maven Repository.
 
 ## Wersje Springa
 
@@ -25,6 +28,32 @@ Wersję Spring Boot wybiera aplikacja. Spring Cloud należy dobrać według
 Zwykły Gradle `platform` dopuszcza rozstrzyganie konfliktów wersji przez Gradle;
 aplikacja może użyć `enforcedPlatform`, jeżeli wymaga dokładnego wyboru BOM.
 
+## Opcjonalne integracje
+
+[Cache](../../../lib/cache/core/build.gradle.kts) i
+[Pub/Sub](../../../lib/pubsub/core/build.gradle.kts) pobierają Spring Data Redis,
+a [Event](../../../lib/event/core/build.gradle.kts) i jego API pobierają Spring
+Kafka przez `implementation`. Serwer Redis, broker Kafka i konfigurację połączeń
+zapewnia aplikacja. W Boot 4 autokonfiguracja Kafka wymaga modułu Boot opisanego
+poniżej.
+
+Historyczny pomiar `runtimeClasspath` przed przejściem na `implementation`
+porównał ówczesny graf z grafem
+po przywróceniu poprzednich deklaracji Redis i Kafka w skrypcie Gradle.
+Liczby obejmują zewnętrzne artefakty osobno dla każdego modułu.
+
+| Moduł | JAR przed | JAR po | MiB po |
+| --- | --- | --- | --- |
+| Cache API | 49 | 0 | 0,0 |
+| Pub/Sub API | 49 | 0 | 0,0 |
+| Event API | 22 | 15 | 9,5 |
+| Stream API | 71 | 44 | 23,3 |
+| Idempotency Core | 71 | 43 | 19,1 |
+
+Wyniki pomijają artefakty JCube oraz zależności dodane przez aplikację.
+Wartości w tabeli dotyczą poprzedniej konfiguracji. Obecne zależności
+przechodnie zwiększają graf klienta, również przy nieaktywnych profilach.
+
 ## Weryfikacja
 
 [CI](../../../.github/workflows/ci.yml) uruchamia `check` dla par
@@ -36,7 +65,7 @@ Kotlin kompiluje kod z poziomem języka i API 2.1. Testy RestAssured używają
 Jacksona 2, a testy Elasticsearch wybierają obraz dla wersji Boot.
 
 Integracja Blaze z Hibernate zależy od wersji Hibernate. [Data core](../../../lib/data/core/build.gradle.kts)
-wybiera w testach integrację 6.2 dla Boot 3 i 7.2 dla Boot 4. Domyślna
+wybiera integrację 6.2 dla Boot 3 i 7.2 dla Boot 4 przy budowaniu projektu. Domyślna
 publikacja Boot 4.2 zawiera integrację 7.2. Klient Boot 3 musi wykluczyć
 `com.blazebit:blaze-persistence-integration-hibernate-7.2` ze wszystkich
 ścieżek zależności i dodać `com.blazebit:blaze-persistence-integration-hibernate-6.2`
