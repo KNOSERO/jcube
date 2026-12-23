@@ -29,10 +29,9 @@ instalację i pierwsze użycie.
 ## Wybór modułu
 
 `common` służy do współdzielenia neutralnych kontraktów, a `api` udostępnia
-kontrakty i punkty rozszerzeń bez implementacji. Aplikacja wybiera moduł `core`,
-który implementuje i eksportuje warstwy tej samej biblioteki. Nie dodawaj
-`core` innej biblioteki jako skrótu do jej konfiguracji. Zawsze potwierdź
-dokładną zależność w przewodniku danej rodziny.
+kontrakty i punkty rozszerzeń. Deklaracja API pobiera potrzebne `core`
+przechodnio. Gdy aplikacja importuje typy innej biblioteki, dodaj jej API.
+Szczegóły konfiguracji znajdziesz w przewodniku danej rodziny.
 
 ## Źródła
 

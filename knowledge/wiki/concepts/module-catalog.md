@@ -18,7 +18,7 @@ się różnią, potwierdź stan w kodzie builda oraz module.
 | --- | --- |
 | `lib:cache:common` | Neutralny kontrakt przechowywania w cache. |
 | `lib:cache:api` | Kontrakty Cache bez implementacji. |
-| `lib:cache:core` | Implementacje pamięciowe i Redis; eksportuje API i common. |
+| `lib:cache:core` | Implementacje pamięciowe i Redis; korzysta z common. |
 | `lib:pubsub:common` | Neutralne kontrakty publishera i handlera wiadomości. |
 | `lib:pubsub:api` | Fasada Pub/Sub dołączająca implementację Redis. |
 | `lib:pubsub:core` | Adapter Redis Pub/Sub dla publikacji i subskrypcji. |
@@ -27,7 +27,7 @@ się różnią, potwierdź stan w kodzie builda oraz module.
 | `lib:data:api` | Repozytoria, serwis bazowy i konfiguracja Blaze dla aplikacji. |
 | `lib:data:core` | Fabryka repozytoriów i obsługa zapytań Blaze. |
 | `lib:search:api` | Publiczne kontrakty zapytań i repozytorium wyszukiwania. |
-| `lib:search:core` | Implementacja repozytorium Elasticsearch i konfiguracja Spring; eksportuje API. |
+| `lib:search:core` | Implementacja repozytorium Elasticsearch i konfiguracja Spring. |
 | `lib:event:common` | Neutralne kontrakty zdarzeń. |
 | `lib:event:api` | Fasada oraz publiczne klasy `Default...Publisher` i `Default...Listener`. |
 | `lib:event:core` | Routing, adaptery i abstrakcyjne bazy publisherów używane przez API. |
@@ -38,21 +38,20 @@ się różnią, potwierdź stan w kodzie builda oraz module.
 | `lib:stream:api` | Fasada Stream dołączająca implementację. |
 | `lib:stream:core` | SSE, HTTP, Redis Pub/Sub i subskrypcje. |
 | `lib:security:api` | Kontrakt klienta Keycloak. |
-| `lib:security:core` | SecurityContext i integracja Spring Security/Keycloak; eksportuje API. |
+| `lib:security:core` | SecurityContext i integracja Spring Security/Keycloak. |
 | `lib:eureka:api` | Publiczne kontrakty i typy klienta Eureka. |
-| `lib:eureka:core` | Integracja Eureka; eksportuje API. |
+| `lib:eureka:core` | Integracja Eureka. |
 | `lib:fault-tolerance:core` | Domyślna konfiguracja CircuitBreaker/Resilience4j. |
 | `lib:logger:common` | Neutralne kontrakty `Logger` i `LoggerFactory`. |
 | `lib:logger:api` | Kontrakty Logger bez implementacji. |
-| `lib:logger:core` | Implementacja Spring Commons Logging; eksportuje API i common. |
+| `lib:logger:core` | Implementacja Spring Commons Logging; korzysta z common. |
 
-`cache`, `pubsub`, `event`, `logger` i `stream` mają neutralne kontrakty w `common`,
-fasadę `api` zależną przez `implementation` od własnego `core` oraz implementację
-w `core` zależną od `common`. `search`, `security` i
-`eureka` mają dwa moduły API/core, gdzie `core` eksportuje API. `idempotency:core`, `fault-tolerance:core`,
-`data` ma warstwy `api/common/core`, a `common` jest modułem skupionym. `outbox` jest osobną rodziną
-`api/common/core` obok `event`. Dla każdej rodziny sprawdź jej
-przewodnik, bo same nazwy modułów nie określają dokładnego sposobu konfiguracji.
+`cache`, `pubsub`, `event`, `logger`, `stream`, `data` i `outbox` mają warstwy
+`api/common/core`. Fasady pobierają własne core przechodnio. Data i Event
+eksportują core także na ścieżkę kompilacji ze względu na publiczne typy.
+`search`, `security` i `eureka` mają dwa moduły API/core. `idempotency:core`
+i `fault-tolerance:core` są jednomodułowe. Szczegóły konfiguracji znajdziesz
+w przewodniku danej rodziny.
 
 ## Współdzielone moduły testowe
 
