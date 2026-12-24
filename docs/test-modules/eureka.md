@@ -23,7 +23,7 @@ dependencies {
 
 </details>
 
-Wersję ustala [BOM JCube](../getting-started/index.md).
+Wersję ustala [BOM JCube](../index.md).
 
 ## Profil i test
 

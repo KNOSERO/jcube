@@ -10,7 +10,7 @@ dependencies {
 }
 ~~~
 
-Wersję ustala [BOM JCube](../getting-started/index.md). W Maven użyj podanych współrzędnych jako `groupId` i `artifactId`.
+Wersję ustala [BOM JCube](../index.md). W Maven użyj podanych współrzędnych jako `groupId` i `artifactId`.
 
 <details>
 <summary>Maven</summary>

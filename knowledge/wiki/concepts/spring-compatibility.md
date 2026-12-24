@@ -8,7 +8,7 @@ a moduł `test:common` pozostaje osobną biblioteką testową. Wersja pochodzi z
 której używa [publikacja GitHub Packages](../../../.github/workflows/github-packages.yml).
 Klient importuje `com.ravcube.jcube:bom` raz i dodaje artefakty bibliotek
 bez wersji. Przykłady Gradle i Maven są w
-[instrukcji instalacji](../../../docs/getting-started/index.md).
+[instrukcji instalacji](../../../docs/index.md).
 
 [README](../../../README.md) zawiera odznakę publikacji Maven Central oraz odnośnik do BOM w Maven Repository.
 

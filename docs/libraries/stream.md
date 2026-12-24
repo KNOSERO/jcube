@@ -11,7 +11,7 @@ dependencies {
 }
 ~~~
 
-Wersje ustala [BOM JCube](../getting-started/index.md).
+Wersje ustala [BOM JCube](../index.md).
 
 <details>
 <summary>Maven</summary>

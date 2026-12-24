@@ -1,12 +1,12 @@
 # Moduły testowe
 
-Moduły JCube Test uruchamiają usługi w Testcontainers i przekazują adresy do Spring Boot. Są publikowane wraz z bibliotekami produkcyjnymi. Dostęp do repozytorium opisuje [instalacja JCube](../getting-started/index.md).
+Moduły JCube Test uruchamiają usługi w Testcontainers i przekazują adresy do Spring Boot. Są publikowane wraz z bibliotekami produkcyjnymi. Dostęp do repozytorium opisuje [instalacja JCube](../index.md).
 
 Do testów Spring Boot dodaj także §spring-boot-starter-test§ w zakresie testowym. Wersję startera ustala BOM Spring Boot aplikacji.
 
 ## Instalacja
 
-Skonfiguruj repozytorium i BOM jak w [instalacji JCube](../getting-started/index.md). Dodaj potrzebny moduł tylko do testów.
+Skonfiguruj repozytorium i BOM jak w [instalacji JCube](../index.md). Dodaj potrzebny moduł tylko do testów.
 
 ~~~kotlin
 dependencies {

@@ -9,12 +9,11 @@ const topic = (label, id, children = []) => children.length
 
 module.exports = {
   docs: [
-    'index',
     {
       type: 'category',
       label: 'Pierwsze kroki',
+      link: {type: 'doc', id: 'index'},
       items: [
-        'getting-started/index',
         'getting-started/configuration',
         'getting-started/versions',
         'getting-started/project-map',

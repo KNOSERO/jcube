@@ -171,5 +171,5 @@ operacyjnego logów wymaga aktualizacji odpowiedniej dokumentacji.
 - [Strategia testów](testing-strategy.md)
 - [Proces rozwoju](development-workflow.md)
 - [Granica Event i Stream](stream-event-boundary.md)
-- [Getting Started](../../../docs/getting-started/index.md)
+- [Getting Started](../../../docs/index.md)
 - [Dokumentacja bibliotek](../../../docs/index.md)

@@ -37,7 +37,7 @@ Maven przeszły dla Spring Boot 3.5.6.
 
 ## [2026-12-17] Dokumentacja | Maven Central i dostęp do pakietów
 
-Zaktualizowano [instalację](../../docs/getting-started/index.md) o konfigurację
+Zaktualizowano [instalację](../../docs/index.md) o konfigurację
 Maven Central bez tokena. Zachowano instrukcję GitHub Packages dla wydań
 publikowanych przez obecny workflow.
 
@@ -475,3 +475,11 @@ README pokazuje stan workflow publikacji Maven Central.
 Workflow wdraża dokumentację w środowisku `github-pages` pod adresem
 [jcube.ravcube.com](https://jcube.ravcube.com). Zachowano branch `documentation`.
 Konfiguracja domeny w ustawieniach Pages i DNS jest wymagana w GitHub.
+
+## [2026-12-23] dokumentacja | Pierwsze kroki jako strona startowa
+
+[Instalacja i pierwsze użycie](../../docs/index.md) otwierają dokumentację. Usunięto stronę pośrednią i zaktualizowano odnośniki oraz menu.
+
+## [2026-12-23] dokumentacja | Pakiety bibliotek w pierwszych krokach
+
+[Strona startowa](../../docs/index.md) zawiera tabelę współrzędnych Maven i Gradle wszystkich bibliotek z odnośnikami do przewodników.

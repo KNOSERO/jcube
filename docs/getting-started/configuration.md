@@ -1,6 +1,6 @@
 # Konfiguracja aplikacji
 
-Dodaj zależności z [instalacji](index.md). Następnie zaimportuj konfiguracje bibliotek, których używasz. Spring zarejestruje ich beany w kontekście aplikacji.
+Dodaj zależności z [instalacji](../index.md). Następnie zaimportuj konfiguracje bibliotek, których używasz. Spring zarejestruje ich beany w kontekście aplikacji.
 
 ~~~java
 import com.ravcube.jcube.lib.cache.config.CacheApiConfiguration;
