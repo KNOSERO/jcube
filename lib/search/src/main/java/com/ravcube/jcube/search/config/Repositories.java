@@ -8,7 +8,7 @@ import org.springframework.data.elasticsearch.repository.config.EnableElasticsea
 @Profile("elasticsearch")
 @EnableElasticsearchRepositories(
         basePackages = "${ravcube.search.base-packages:com.ravcube.jcube}",
-        repositoryFactoryBeanClass = SearchRepositoryFactoryBean.class
+        repositoryFactoryBeanClass = RepositoryFactoryBean.class
 )
-class ElasticsearchRepositoryConfig {
+class Repositories {
 }

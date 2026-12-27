@@ -1,7 +1,7 @@
 package com.ravcube.jcube.search.test;
 
 import com.ravcube.jcube.search.document.SearchTestDocument;
-import com.ravcube.jcube.search.query.SearchQuery;
+import com.ravcube.jcube.search.query.Query;
 import org.junit.jupiter.api.Test;
 
 import java.time.Duration;
@@ -38,8 +38,8 @@ class SearchServiceCrudContainerTest extends AbstractSearchServiceContainerTest 
         ));
 
         // when
-        waitUntilCount(SearchQuery::matchAll, 2, Duration.ofSeconds(5));
-        List<SearchTestDocument> result = service.findAll(SearchQuery::matchAll);
+        waitUntilCount(Query::matchAll, 2, Duration.ofSeconds(5));
+        List<SearchTestDocument> result = service.findAll(Query::matchAll);
 
         // then
         assertEquals(2, result.size());

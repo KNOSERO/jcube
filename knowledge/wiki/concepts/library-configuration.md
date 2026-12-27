@@ -45,7 +45,7 @@ potrzebny jest współdzielony magazyn.
 Widoki można przekazać jako klasę wyniku do `findAll`.
 
 [Search](../../../lib/search) udostępnia `SearchService`, repozytoria i DSL
-`SearchQuery`. Profil `elasticsearch` włącza konfigurację repozytoriów.
+`Query`. Profil `elasticsearch` włącza konfigurację repozytoriów.
 Ustaw `ravcube.search.uris`, dane dostępu oraz opcjonalnie
 `ravcube.search.connection-timeout`, `ravcube.search.socket-timeout` i
 `ravcube.search.base-packages`. Predykaty obsługują m.in. term, match, zakresy

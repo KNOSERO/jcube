@@ -10,12 +10,12 @@ import org.springframework.data.repository.core.RepositoryMetadata;
 import org.springframework.data.repository.core.support.RepositoryFactorySupport;
 import java.io.Serializable;
 
-class SearchRepositoryFactoryBean<R extends Repository<T, I>, T, I extends Serializable>
+class RepositoryFactoryBean<R extends Repository<T, I>, T, I extends Serializable>
         extends ElasticsearchRepositoryFactoryBean<R, T, I> {
 
     private ElasticsearchOperations operations;
 
-    public SearchRepositoryFactoryBean(Class<? extends R> repositoryInterface) {
+    public RepositoryFactoryBean(Class<? extends R> repositoryInterface) {
         super(repositoryInterface);
     }
 
@@ -28,26 +28,26 @@ class SearchRepositoryFactoryBean<R extends Repository<T, I>, T, I extends Seria
 
     @Override
     protected RepositoryFactorySupport createRepositoryFactory() {
-        return new SearchRepositoryFactory(operations);
+        return new Factory(operations);
     }
 
-    private static class SearchRepositoryFactory extends ElasticsearchRepositoryFactory {
+    private static class Factory extends ElasticsearchRepositoryFactory {
 
         private final ElasticsearchOperations operations;
 
-        SearchRepositoryFactory(ElasticsearchOperations operations) {
+        Factory(ElasticsearchOperations operations) {
             super(operations);
             this.operations = operations;
         }
 
         @Override
         protected Class<?> getRepositoryBaseClass(RepositoryMetadata metadata) {
-            return GenericSearchRepositoryImpl.class;
+            return RepositoryImpl.class;
         }
 
         @Override
         protected Object getTargetRepository(RepositoryInformation information) {
-            return new GenericSearchRepositoryImpl<>(
+            return new RepositoryImpl<>(
                     getEntityInformation(information.getDomainType()),
                     operations
             );

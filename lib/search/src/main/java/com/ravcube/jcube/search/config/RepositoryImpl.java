@@ -2,11 +2,11 @@ package com.ravcube.jcube.search.config;
 
 import co.elastic.clients.elasticsearch._types.FieldValue;
 import co.elastic.clients.elasticsearch._types.query_dsl.Query;
-import com.ravcube.jcube.search.query.SearchPage;
-import com.ravcube.jcube.search.query.SearchPageRequest;
-import com.ravcube.jcube.search.query.SearchPredicate.Boolean;
-import com.ravcube.jcube.search.query.SearchPredicate;
-import com.ravcube.jcube.search.repository.SearchQueryExecutor;
+import com.ravcube.jcube.search.query.PageResult;
+import com.ravcube.jcube.search.query.PageSpec;
+import com.ravcube.jcube.search.query.Predicate.Boolean;
+import com.ravcube.jcube.search.query.Predicate;
+import com.ravcube.jcube.search.repository.QueryExecutor;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.elasticsearch.client.elc.NativeQuery;
@@ -19,14 +19,14 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
-class GenericSearchRepositoryImpl<T, ID> extends SimpleElasticsearchRepository<T, ID>
-        implements SearchQueryExecutor<T> {
+class RepositoryImpl<T, ID> extends SimpleElasticsearchRepository<T, ID>
+        implements QueryExecutor<T> {
 
     private final ElasticsearchOperations operations;
     private final Class<T> entityClass;
-    private final ElasticsearchQueryCompiler queryCompiler = new ElasticsearchQueryCompiler();
+    private final QueryCompiler queryCompiler = new QueryCompiler();
 
-    public GenericSearchRepositoryImpl(ElasticsearchEntityInformation<T, ID> metadata,
+    public RepositoryImpl(ElasticsearchEntityInformation<T, ID> metadata,
                                        ElasticsearchOperations operations) {
         super(metadata, operations);
         this.operations = Objects.requireNonNull(operations, "operations must not be null");
@@ -34,7 +34,7 @@ class GenericSearchRepositoryImpl<T, ID> extends SimpleElasticsearchRepository<T
     }
 
     @Override
-    public Optional<T> findOne(SearchPredicate predicate) {
+    public Optional<T> findOne(Predicate predicate) {
         final SearchHits<T> searchHits = operations.search(buildQuery(predicate), entityClass);
         if (!searchHits.hasSearchHits()) {
             return Optional.empty();
@@ -43,7 +43,7 @@ class GenericSearchRepositoryImpl<T, ID> extends SimpleElasticsearchRepository<T
     }
 
     @Override
-    public List<T> findAll(SearchPredicate predicate) {
+    public List<T> findAll(Predicate predicate) {
         return operations.search(buildQuery(predicate), entityClass)
                 .getSearchHits()
                 .stream()
@@ -52,8 +52,8 @@ class GenericSearchRepositoryImpl<T, ID> extends SimpleElasticsearchRepository<T
     }
 
     @Override
-    public SearchPage<T> findPage(SearchPredicate predicate, SearchPageRequest request) {
-        SearchPageRequest pageRequest = Objects.requireNonNull(request, "request must not be null");
+    public PageResult<T> findPage(Predicate predicate, PageSpec request) {
+        PageSpec pageRequest = Objects.requireNonNull(request, "request must not be null");
         final Pageable page = PageRequest.of(pageRequest.getPage(), pageRequest.getSize());
         final SearchHits<T> searchHits = operations.search(buildQuery(predicate, page), entityClass);
         final List<T> content = searchHits.getSearchHits()
@@ -61,87 +61,87 @@ class GenericSearchRepositoryImpl<T, ID> extends SimpleElasticsearchRepository<T
                 .map(SearchHit::getContent)
                 .toList();
 
-        return new SearchPage<>(content, searchHits.getTotalHits(), pageRequest);
+        return new PageResult<>(content, searchHits.getTotalHits(), pageRequest);
     }
 
     @Override
-    public long count(SearchPredicate predicate) {
+    public long count(Predicate predicate) {
         return operations.count(buildQuery(predicate), entityClass);
     }
 
     @Override
-    public boolean exists(SearchPredicate predicate) {
+    public boolean exists(Predicate predicate) {
         return count(predicate) > 0;
     }
 
-    private NativeQuery buildQuery(SearchPredicate predicate) {
+    private NativeQuery buildQuery(Predicate predicate) {
         return buildQuery(predicate, null);
     }
 
-    private NativeQuery buildQuery(SearchPredicate predicate,
+    private NativeQuery buildQuery(Predicate predicate,
                                    Pageable pageable) {
-        SearchPredicate queryPredicate = Objects.requireNonNull(predicate, "predicate must not be null");
+        Predicate queryPredicate = Objects.requireNonNull(predicate, "predicate must not be null");
         return NativeQuery.builder()
                 .withQuery(queryCompiler.compile(queryPredicate))
                 .withPageable(pageable)
                 .build();
     }
 
-    private static final class ElasticsearchQueryCompiler {
+    private static final class QueryCompiler {
 
-        public Query compile(SearchPredicate predicate) {
-            if (predicate instanceof SearchPredicate.MatchAll) {
+        public Query compile(Predicate predicate) {
+            if (predicate instanceof Predicate.MatchAll) {
                 return Query.of(query -> query.matchAll(matchAll -> matchAll));
             }
-            if (predicate instanceof SearchPredicate.Term term) {
+            if (predicate instanceof Predicate.Term term) {
                 return Query.of(query -> query.term(termQuery -> termQuery
                         .field(term.getField())
                         .value(FieldValue.of(term.getValue()))));
             }
-            if (predicate instanceof SearchPredicate.Terms terms) {
+            if (predicate instanceof Predicate.Terms terms) {
                 List<FieldValue> values = terms.getValues().stream().map(FieldValue::of).toList();
                 return Query.of(query -> query.terms(termsQuery -> termsQuery
                         .field(terms.getField())
                         .terms(value -> value.value(values))));
             }
-            if (predicate instanceof SearchPredicate.Match match) {
+            if (predicate instanceof Predicate.Match match) {
                 return Query.of(query -> query.match(matchQuery -> matchQuery
                         .field(match.getField())
                         .query(FieldValue.of(match.getValue()))));
             }
-            if (predicate instanceof SearchPredicate.MatchPhrase matchPhrase) {
+            if (predicate instanceof Predicate.MatchPhrase matchPhrase) {
                 return Query.of(query -> query.matchPhrase(matchQuery -> matchQuery
                         .field(matchPhrase.getField())
                         .query(matchPhrase.getPhrase())));
             }
-            if (predicate instanceof SearchPredicate.Prefix prefix) {
+            if (predicate instanceof Predicate.Prefix prefix) {
                 return Query.of(query -> query.prefix(prefixQuery -> prefixQuery
                         .field(prefix.getField())
                         .value(prefix.getValue())
                         .caseInsensitive(true)));
             }
-            if (predicate instanceof SearchPredicate.Wildcard wildcard) {
+            if (predicate instanceof Predicate.Wildcard wildcard) {
                 return Query.of(query -> query.wildcard(wildcardQuery -> wildcardQuery
                         .field(wildcard.getField())
                         .value(wildcard.getPattern())
                         .caseInsensitive(true)));
             }
-            if (predicate instanceof SearchPredicate.Exists exists) {
+            if (predicate instanceof Predicate.Exists exists) {
                 return Query.of(query -> query.exists(existsQuery -> existsQuery.field(exists.getField())));
             }
-            if (predicate instanceof SearchPredicate.Range range) {
+            if (predicate instanceof Predicate.Range range) {
                 return compileRange(range);
             }
-            if (predicate instanceof SearchPredicate.Fuzzy fuzzy) {
+            if (predicate instanceof Predicate.Fuzzy fuzzy) {
                 return Query.of(query -> query.fuzzy(fuzzyQuery -> fuzzyQuery
                         .field(fuzzy.getField())
                         .value(fuzzy.getValue())));
             }
-            if (predicate instanceof SearchPredicate.QueryString queryString) {
+            if (predicate instanceof Predicate.QueryString queryString) {
                 return Query.of(query -> query.queryString(queryStringQuery ->
                         queryStringQuery.query(queryString.getExpression())));
             }
-            if (predicate instanceof SearchPredicate.Nested nested) {
+            if (predicate instanceof Predicate.Nested nested) {
                 Query nestedQuery = compile(nested.getPredicate());
                 return Query.of(query -> query.nested(nestedQueryBuilder -> nestedQueryBuilder
                         .path(nested.getPath())
@@ -167,7 +167,7 @@ class GenericSearchRepositoryImpl<T, ID> extends SimpleElasticsearchRepository<T
             throw new IllegalArgumentException("Unsupported search predicate: " + predicate.getClass().getName());
         }
 
-        private Query compileRange(SearchPredicate.Range range) {
+        private Query compileRange(Predicate.Range range) {
             String field = range.getField();
             double value = range.getValue();
             return switch (range.getOperator()) {
@@ -188,7 +188,7 @@ class GenericSearchRepositoryImpl<T, ID> extends SimpleElasticsearchRepository<T
             };
         }
 
-        private List<Query> compileAll(List<SearchPredicate> predicates) {
+        private List<Query> compileAll(List<Predicate> predicates) {
             return predicates.stream().map(this::compile).toList();
         }
     }

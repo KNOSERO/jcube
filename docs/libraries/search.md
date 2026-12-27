@@ -28,13 +28,13 @@ Wersję ustala [BOM JCube](../index.md). W Maven użyj podanych współrzędnych
 ## Konfiguracja
 
 ~~~java
-import com.ravcube.jcube.search.config.SearchApiConfiguration;
+import com.ravcube.jcube.search.config.SearchConfiguration;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
 
 @Configuration
-@Import(SearchApiConfiguration.class)
-class SearchConfiguration {}
+@Import(SearchConfiguration.class)
+class ApplicationSearchConfiguration {}
 ~~~
 
 Włącz profil `elasticsearch` i wskaż pakiet repozytoriów.
@@ -52,9 +52,9 @@ ravcube:
 ## Repozytorium
 
 ~~~java
-import com.ravcube.jcube.search.repository.GenericSearchRepository;
+import com.ravcube.jcube.search.repository.SearchRepository;
 
-interface OrderSearchRepository extends GenericSearchRepository<OrderDocument, String> {}
+interface OrderSearchRepository extends SearchRepository<OrderDocument, String> {}
 ~~~
 
 `OrderDocument` to dokument aplikacji oznaczony adnotacjami Spring Data Elasticsearch.

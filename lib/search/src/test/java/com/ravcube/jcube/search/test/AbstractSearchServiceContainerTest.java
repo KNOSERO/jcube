@@ -3,8 +3,8 @@ package com.ravcube.jcube.search.test;
 import com.ravcube.jcube.search.document.SearchTestDocument;
 import com.ravcube.jcube.search.document.SearchTestRelation;
 import com.ravcube.jcube.search.document.SearchTestRelationDetail;
-import com.ravcube.jcube.search.query.SearchPredicate;
-import com.ravcube.jcube.search.query.SearchQuery;
+import com.ravcube.jcube.search.query.Predicate;
+import com.ravcube.jcube.search.query.Query;
 import com.ravcube.jcube.search.repo.SearchTestRepository;
 import com.ravcube.jcube.search.service.SearchTestService;
 import org.junit.jupiter.api.BeforeEach;
@@ -68,7 +68,7 @@ abstract class AbstractSearchServiceContainerTest {
         return new SearchTestRelationDetail(key, value);
     }
 
-    protected void waitUntilCount(Function<SearchQuery, SearchPredicate> params, long expectedCount, Duration timeout) {
+    protected void waitUntilCount(Function<Query, Predicate> params, long expectedCount, Duration timeout) {
         waitUntil(() -> service.count(params) == expectedCount, timeout);
     }
 

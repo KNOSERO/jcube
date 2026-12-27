@@ -27,10 +27,10 @@ bezpośrednio na aktualnym kodzie i dokumentacji; strony o wzorcu cytują
   strony, spójność i luki badawcze.
 - [Nawigacja i narzędzia](concepts/navigation-and-tools.md) — indeks, dziennik,
   Obsidian, wyszukiwanie i opcjonalne formaty wyjściowe.
-- [Katalog modułów](concepts/module-catalog.md) — moduły produkcyjne i testowe
+- [Katalog modułów](concepts/module-catalog.md) — publikowane biblioteki i wewnętrzne moduły testowe
   na podstawie Gradle oraz pakietów `com.ravcube.jcube.<nazwa>`.
 - [Możliwości bibliotek](concepts/library-capabilities.md) — zakres każdej
-  rodziny oraz odnośniki do jej przewodnika.
+  rodziny, nazwy API Search oraz odnośniki do przewodników.
 - [Konfiguracja bibliotek](concepts/library-configuration.md) — zachowanie,
   ustawienia JWT, idempotencji, odporności i kolizje transakcji Redis.
 - [Szczegóły Event](concepts/event-reference.md) i

@@ -48,7 +48,7 @@ W środowisku produkcyjnym możesz ustawić `SPRING_PROFILES_ACTIVE` i zmienne p
 | [Data](../libraries/data.md) | `BlazeConfig` | bez wymaganego profilu |
 | [Cache](../libraries/cache.md) | `CacheApiConfiguration` | `redis` dla Redis |
 | [Event](../libraries/event.md) | `EventConfiguration` | `kafka` dla Kafka |
-| [Search](../libraries/search.md) | `SearchApiConfiguration` | `elasticsearch` |
+| [Search](../libraries/search.md) | `SearchConfiguration` | `elasticsearch` |
 | [Stream](../libraries/stream.md) | `StreamConfiguration`, `LoggerConfiguration` | `stream,redis` |
 | [Logger](../libraries/logger.md) | `LoggerConfiguration` | bez wymaganego profilu |
 | [Security](../libraries/security.md) | `SecurityConfiguration` | bez wymaganego profilu |

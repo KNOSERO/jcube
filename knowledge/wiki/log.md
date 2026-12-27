@@ -737,3 +737,13 @@ profil `fault-tolerance` i ustawienia idempotencji.
 Usunięto segment `.lib` z pakietów bibliotek. Zaktualizowano importy,
 metadane Spring, konfigurację testową Kafka i przewodniki. Współrzędne
 Maven pozostają bez zmian.
+
+## [2026-03-19] build | Publikacja tylko bibliotek produkcyjnych
+
+Wyłączono publikację modułów testowych i usunięto je z BOM. Pozostają
+dostępne jako zależności projektowe w testach repozytorium.
+
+## [2026-03-19] refaktoryzacja | Nazwy Search
+
+Uproszczono nazwy konfiguracji, repozytorium i modeli zapytań Search.
+Zaktualizowano importy, testy i dokumentację.
