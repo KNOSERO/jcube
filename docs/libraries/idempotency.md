@@ -2,11 +2,13 @@
 
 Chroni operacje HTTP przed ponownym wykonaniem z tym samym kluczem.
 
+Pakiet biblioteki [Security](security.md).
+
 ## Instalacja
 
 ~~~kotlin
 dependencies {
-    implementation("com.ravcube.jcube.lib.idempotency:core")
+    implementation("com.ravcube.jcube:security")
 }
 ~~~
 
@@ -17,8 +19,8 @@ Wersję ustala [BOM JCube](../index.md). W Maven użyj podanych współrzędnych
 
 ~~~xml
 <dependency>
-  <groupId>com.ravcube.jcube.lib.idempotency</groupId>
-  <artifactId>core</artifactId>
+  <groupId>com.ravcube.jcube</groupId>
+  <artifactId>security</artifactId>
 </dependency>
 ~~~
 
@@ -40,4 +42,4 @@ PaymentResponse create(@RequestBody PaymentRequest request) {
 }
 ~~~
 
-Klient przekazuje nagłówek `Idempotency-Key`. Ponowienie z tym samym kluczem i treścią może zwrócić zapisaną odpowiedź. Bez `CacheStore` dane są lokalne. Aby użyć `CacheStore`, dodaj `com.ravcube.jcube.lib.cache:api` zgodnie z [Cache](cache.md). Dla wielu instancji skonfiguruj Redis.
+Klient przekazuje nagłówek `Idempotency-Key`. Ponowienie z tym samym kluczem i treścią może zwrócić zapisaną odpowiedź. Bez beana `CacheStore` dane są lokalne. Aby go użyć, skonfiguruj [Cache](cache.md) i dodaj jego artefakt do zależności aplikacji. Dla wielu instancji skonfiguruj Redis.

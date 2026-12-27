@@ -1,12 +1,14 @@
 # Odporność
 
-Konfiguruje circuit breaker dla wywołań OpenFeign.
+Konfiguruje circuit breaker dla wywołań OpenFeign. Klienta OpenFeign dodaj osobno przez starter Spring Cloud OpenFeign.
+
+Pakiet biblioteki [Security](security.md).
 
 ## Instalacja
 
 ~~~kotlin
 dependencies {
-    implementation("com.ravcube.jcube.lib.fault-tolerance:core")
+    implementation("com.ravcube.jcube:security")
 }
 ~~~
 
@@ -17,8 +19,8 @@ Wersję ustala [BOM JCube](../index.md). W Maven użyj podanych współrzędnych
 
 ~~~xml
 <dependency>
-  <groupId>com.ravcube.jcube.lib.fault-tolerance</groupId>
-  <artifactId>core</artifactId>
+  <groupId>com.ravcube.jcube</groupId>
+  <artifactId>security</artifactId>
 </dependency>
 ~~~
 

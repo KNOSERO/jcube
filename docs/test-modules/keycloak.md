@@ -1,6 +1,6 @@
 # Keycloak
 
-Uruchamia usługę Keycloak na potrzeby testów integracyjnych. Użyj z biblioteką Security.
+Uruchamia usługę Keycloak na potrzeby testów integracyjnych. Możesz go użyć w testach aplikacji korzystającej z OIDC.
 
 ## Instalacja
 
@@ -33,13 +33,13 @@ import org.springframework.test.context.ActiveProfiles;
 import static com.ravcube.jcube.test.keycloak.KeycloakTestProfiles.TEST_KEYCLOAK_PROFILE;
 
 @SpringBootTest
-@ActiveProfiles({"keycloak", TEST_KEYCLOAK_PROFILE})
+@ActiveProfiles(TEST_KEYCLOAK_PROFILE)
 class IntegrationTest {
     // Wstrzyknij serwis aplikacji i sprawdź jego zachowanie.
 }
 ~~~
 
-Profil `keycloak` wybiera konfigurację biblioteki. Stała aktywuje profil testowy, który uruchamia kontener i ustawia połączenie. Wymagany jest Docker lub zgodne środowisko.
+Profil testowy uruchamia kontener i ustawia `ravcube.keycloak.issuer-uri`. Wymagany jest Docker lub zgodne środowisko. Aby użyć go z Spring Security, ustaw `spring.security.oauth2.resourceserver.jwt.issuer-uri` na `${ravcube.keycloak.issuer-uri}` w konfiguracji testowej aplikacji.
 
 ## Ustawienia
 
