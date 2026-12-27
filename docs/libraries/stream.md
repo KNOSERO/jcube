@@ -6,12 +6,12 @@ Wysyła sygnały odświeżenia zasobów przez SSE. Redis Pub/Sub przekazuje sygn
 
 ~~~kotlin
 dependencies {
-    implementation("com.ravcube.jcube.lib.stream:api")
-    implementation("com.ravcube.jcube.lib.logger:api")
+    implementation("com.ravcube.jcube:stream")
+    implementation("com.ravcube.jcube:logger")
 }
 ~~~
 
-Wersje ustala [BOM JCube](../getting-started/index.md).
+Wersje ustala [BOM JCube](../index.md).
 
 <details>
 <summary>Maven</summary>
@@ -19,32 +19,32 @@ Wersje ustala [BOM JCube](../getting-started/index.md).
 ~~~xml
 
 <dependency>
-  <groupId>com.ravcube.jcube.lib.stream</groupId>
-  <artifactId>api</artifactId>
+  <groupId>com.ravcube.jcube</groupId>
+  <artifactId>stream</artifactId>
 </dependency>
 
 
 <dependency>
-  <groupId>com.ravcube.jcube.lib.logger</groupId>
-  <artifactId>api</artifactId>
+  <groupId>com.ravcube.jcube</groupId>
+  <artifactId>logger</artifactId>
 </dependency>
 ~~~
 
 </details>
 
-API Pub/Sub i jego implementacja są pobierane przechodnio. Deklaracja Logger API pozwala importować `LoggerConfiguration` w przykładzie.
+Pakiet Pub/Sub jest częścią artefaktu Stream. Deklaracja Logger API pozwala importować `LoggerConfiguration` w przykładzie.
 
 ## Konfiguracja
 
 ~~~java
-import com.ravcube.jcube.lib.stream.config.StreamApiConfiguration;
-import com.ravcube.jcube.lib.logger.LoggerConfiguration;
+import com.ravcube.jcube.stream.StreamConfiguration;
+import com.ravcube.jcube.logger.LoggerConfiguration;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
 
 @Configuration
-@Import({StreamApiConfiguration.class, LoggerConfiguration.class})
-class StreamConfiguration {}
+@Import({StreamConfiguration.class, LoggerConfiguration.class})
+class ApplicationStreamConfiguration {}
 ~~~
 
 Włącz profile `stream` i `redis`. Nazwę aplikacji i połączenie Redis ustaw zgodnie z [przykładem konfiguracji](stream/refresh.md).
@@ -77,11 +77,11 @@ Wszystkie instancje tej samej usługi muszą używać tego samego Redis i nazwy 
 
 ## `RefreshNotifier.publish(...)` — zgłoszenie odświeżenia
 
-Metoda `RefreshNotifier.publish(RefreshMessage)` zgłasza zmianę zasobu. Wstrzyknij `RefreshNotifier` do serwisu i wywołaj metodę na tej instancji w aktywnej transakcji.
+Metoda `RefreshNotifier.publish(Refresh)` zgłasza zmianę zasobu. Wstrzyknij `RefreshNotifier` do serwisu i wywołaj metodę na tej instancji w aktywnej transakcji.
 
 ~~~java
-import com.ravcube.jcube.lib.stream.common.pubsub.RefreshMessage;
-import com.ravcube.jcube.lib.stream.common.pubsub.RefreshNotifier;
+import com.ravcube.jcube.stream.Refresh;
+import com.ravcube.jcube.stream.RefreshNotifier;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -96,7 +96,7 @@ class OrderUpdates {
     @Transactional
     public void update(String id, long version) {
         // Zapis zmiany
-        refreshNotifier.publish(new RefreshMessage("orders", id, version));
+        refreshNotifier.publish(new Refresh("orders", id, version));
     }
 }
 ~~~

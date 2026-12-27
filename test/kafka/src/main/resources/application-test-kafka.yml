@@ -5,7 +5,7 @@ ravcube:
     consumer:
       group-id: event-core-kafka-test
       auto-offset-reset: earliest
-      trusted-packages: com.ravcube.jcube.lib.*
+      trusted-packages: com.ravcube.jcube.event,com.ravcube.jcube.event.*,com.ravcube.jcube.outbox,com.ravcube.jcube.outbox.*
   testcontainers:
     kafka:
       enabled: true

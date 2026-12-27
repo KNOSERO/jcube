@@ -6,7 +6,7 @@
 
 Cache, dane, zdarzenia, wyszukiwanie i SSE w jednym zestawie bibliotek.
 
-[**Dokumentacja**](https://jcube.ravcube.com) · [Pierwsze kroki](docs/getting-started/index.md) · [Biblioteki](docs/getting-started/project-map.md) · [Tagi](https://github.com/KNOSERO/jcube/tags)
+[**Dokumentacja**](https://jcube.ravcube.com) · [Pierwsze kroki](docs/index.md) · [Biblioteki](docs/getting-started/project-map.md) · [Tagi](https://github.com/KNOSERO/jcube/tags)
 
 [![Maven](https://badges.mvnrepository.com/badge/com.ravcube.jcube/bom/badge.svg?label=Maven&color=green)](https://mvnrepository.com/artifact/com.ravcube.jcube/bom)
 [![Licencja PolyForm Noncommercial](https://img.shields.io/badge/licencja-PolyForm%20Noncommercial-blue.svg)](LICENSE)
@@ -21,16 +21,16 @@ JCube wymaga JDK 21. Dodaj BOM i wybraną bibliotekę do aplikacji Spring Boot.
 ~~~kotlin
 dependencies {
     implementation(platform("com.ravcube.jcube:bom:1.2.3"))
-    implementation("com.ravcube.jcube.lib.cache:api")
+    implementation("com.ravcube.jcube:cache")
 }
 ~~~
 
-Zastąp `1.2.3` wersją wydania JCube. Publikacja do GitHub Packages i Maven Central wymaga ręcznego uruchomienia workflow. Konfigurację dostępu znajdziesz w [instrukcji instalacji](docs/getting-started/index.md).
+Zastąp `1.2.3` wersją wydania JCube. Publikacja do GitHub Packages i Maven Central wymaga ręcznego uruchomienia workflow. Konfigurację dostępu znajdziesz w [instrukcji instalacji](docs/index.md).
 
 Następnie zaimportuj konfigurację biblioteki w Spring.
 
 ~~~java
-import com.ravcube.jcube.lib.cache.config.CacheApiConfiguration;
+import com.ravcube.jcube.cache.config.CacheApiConfiguration;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
 
@@ -91,7 +91,7 @@ Wynik budowy dokumentacji znajdziesz w `docs-site/build/`.
 
 - [lib](lib) — biblioteki produkcyjne.
 - [bom](bom) — wspólne wersje artefaktów JCube.
-- [test](test) — publikowane moduły testowe.
+- [test](test) — wewnętrzne moduły testowe.
 - [docs](docs) — źródła dokumentacji publicznej.
 - [knowledge](knowledge/wiki/index.md) — szczegóły techniczne i decyzje projektowe.
 

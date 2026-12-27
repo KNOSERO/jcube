@@ -8,37 +8,23 @@ tags: [architecture, modules, dependencies]
 
 # Granice i zależności modułów
 
-## Właścicielstwo warstw
+## Biblioteki i publikacja
 
-- **`common`** — stabilne, neutralne kontrakty publiczne. W obrębie biblioteki
-  nie zależy od `core` ani `api`; nie zawiera implementacji Spring, Kafka,
-  HTTP, persistence lub innego transportu.
-- **`api`** — publiczna fasada kontraktów i konfiguracji kompozycyjnej. Eksportuje
-  klasy własnego `common` w swoim JAR i pobiera `core` przez `implementation` lub `api`.
-- **`core`** — implementacja i adaptery techniczne. Zależy od własnego `common`
-  przez `compileOnly`. Klasy common dostarcza w czasie wykonania API. Zależności od obcych API
-  są przechodnie w czasie wykonania. Obce moduły `core` są używane w testach.
+Każda biblioteka w `lib/` jest jednym projektem Gradle i publikuje jeden JAR
+pod współrzędnymi `com.ravcube.jcube:<nazwa>`. Źródła i testy znajdują się
+w standardowych katalogach `src/main` i `src/test`. Organizuj pakiety według
+odpowiedzialności. Nie ma obowiązkowego podziału na moduły api, core i common.
 
-Moduły `lib:*:common` nie mają własnej publikacji ani wpisu w BOM. Ich źródła
-są kompilowane w module API przez konfigurację w [lib](../../../lib/build.gradle.kts).
+Deklaruj zależności między bibliotekami przez `implementation(project(":lib:nazwa"))`.
+Użyj `api(...)`, gdy typ zależności występuje w publicznej sygnaturze lub
+hierarchii klas. Klient importuje [BOM](../../../bom/build.gradle.kts) i dodaje
+potrzebne biblioteki. Publiczne kontrakty i konfiguracje Spring pozostają
+dostępne. Implementacje powinny mieć widoczność pakietową.
+Umieszczaj je w tym samym pakiecie Java co klasy, które ich używają.
 
-Gdy publiczne klasy dziedziczą po typach z `core`, moduł fasady używa
-`api(core)`. Dotyczy to Data i Event. Pozostałe fasady używają
-`implementation(core)`. Aplikacja deklaruje moduł `api` używanej rodziny
-i dodatkowe API, których typy bezpośrednio importuje. Zależności zewnętrzne
-są publikowane zgodnie z deklaracjami Gradle.
-
-## Zasady przy zmianie biblioteki
-
-1. Zapisz krótko role `common`, `core`, `api` dla zmienianej rodziny (albo
-   zaznacz, że dana rodzina nie ma wszystkich warstw).
-2. Przed przeniesieniem typu publicznego wyszukaj importy produkcyjne i testowe.
-3. Rozstrzygnij, czy typ jest kontraktem, implementacją, konfiguracją czy
-   publicznym punktem rozszerzeń.
-4. Zaktualizuj zależności Gradle przed kodem produkcyjnym; `api` zależy od
-   własnego `core` przez `implementation` lub `api`. Unikaj cykli między modułami.
-5. Dodaj test granicy konsumenta w `api`, zależny tylko od modułu publicznego.
-6. Uruchom `:lib:verifyLibraryStructure` przed testami modułów.
+Przed zmianą publicznego typu sprawdź jego użycia i testy konsumenckie.
+Po zmianie zależności uruchom `:lib:verifyLibraryStructure`, testy biblioteki
+i sprawdź opublikowane POM oraz metadane Gradle.
 
 ## Rozdzielenie dziedziny i infrastruktury
 
@@ -47,14 +33,13 @@ Eureka do adapterów. Kontroler i adapter tłumaczą wejście, a następnie
 delegują. Biblioteki mają małe publiczne API; unikaj dublowania współdzielonych
 kontraktów i przenikania frameworków do warstw neutralnych.
 
-## Logging jako przykład granicy
+## Logowanie
 
-Współdzielone biblioteki korzystają z `lib:logger:common`; implementacja należy
-do `lib:logger:core`. API pobiera core przez `implementation`.
-Nie importuj
-bezpośrednio SLF4J, Logback ani Commons Logging do kodu domenowego i bibliotek
-reusable. Loguj kontekst techniczny i błędy, bez payloadów, tokenów i nagłówków
-autoryzacyjnych.
+Biblioteki korzystają z kontraktów `Logger` i `LoggerFactory` biblioteki
+[Logger](../../../lib/logger). Backend rejestruje `LoggerConfiguration`.
+Nie importuj bezpośrednio SLF4J, Logback ani Commons Logging do kodu domenowego,
+aplikacyjnego, Stream lub Event. Loguj kontekst techniczny i błędy bez payloadów
+biznesowych, tokenów i nagłówków autoryzacyjnych.
 
 ## Źródła
 
@@ -62,3 +47,7 @@ autoryzacyjnych.
 - [Mapa projektu](../../../docs/getting-started/project-map.md)
 - [Event](../../../docs/libraries/event.md)
 - [Przegląd repozytorium](../synthesis/repository-overview.md)
+
+## Klasy zagnieżdżone
+
+Prywatne klasy pomocnicze używane przez jednego właściciela umieszczaj w nim jako `private static`, jeśli nie wymagają niezależnej rejestracji, refleksji lub stabilnej nazwy typu. Zachowaj osobne pliki dla kontraktów i typów używanych przez frameworki.

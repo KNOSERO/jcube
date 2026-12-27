@@ -38,7 +38,7 @@ module.exports = {
     navbar: {
       title: 'JCube',
       items: [
-        {to: '/', label: 'Start', position: 'left'},
+        {to: '/', label: 'Pierwsze kroki', position: 'left'},
         {to: '/getting-started/project-map', label: 'Biblioteki', position: 'left'},
         {to: '/test-modules', label: 'Testy', position: 'left'},
       ],

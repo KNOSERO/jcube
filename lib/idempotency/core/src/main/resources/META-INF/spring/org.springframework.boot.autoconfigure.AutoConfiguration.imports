@@ -1,2 +1,0 @@
-com.ravcube.jcube.lib.idempotency.config.CacheStoreIdempotencyAutoConfiguration
-com.ravcube.jcube.lib.idempotency.config.InMemoryIdempotencyAutoConfiguration

@@ -1,37 +1,29 @@
 # Commit i rollback
 
-Wstrzyknij `EventPublisher` i publikuj zdarzenia w transakcji. Router wybiera publisher zarejestrowany dla typu zdarzenia. Gdy nie ma publishera dla danego typu, zdarzenie jest pomijane.
-
-## Obsługa po commit
-
-Dla zdarzenia `OrderCreated` z [Event](../event.md) zarejestruj listener.
+Publikuj przez `EventPublisher` w aktywnej transakcji. Faza należy do typu zdarzenia.
 
 ~~~java
-import com.ravcube.jcube.lib.event.listener.DefaultCommitListener;
+import com.ravcube.jcube.event.DomainEvent;
+import com.ravcube.jcube.event.Event;
+import com.ravcube.jcube.event.EventPhase;
+
+@Event(topic = "orders.failed", phase = EventPhase.ROLLBACK)
+public record OrderFailed(String id) implements DomainEvent {}
+~~~
+
+~~~java
+import com.ravcube.jcube.event.EventListener;
 import org.springframework.stereotype.Component;
 
 @Component
-class OrderCreatedListener extends DefaultCommitListener<OrderCreated> {
-    @Override public void on(OrderCreated event) {
-        // Wykonaj obsługę po zatwierdzeniu
-    }
-}
-~~~
-
-## Obsługa po rollback
-
-Utwórz osobny typ zdarzenia oraz publisher i listener. Dodaj je tylko wtedy, gdy potrzebujesz powiadomienia o wycofaniu.
-
-~~~java
-@Component
-class OrderFailedPublisher extends DefaultRollbackPublisher<OrderFailed> {}
-
-@Component
-class OrderFailedListener extends DefaultRollbackListener<OrderFailed> {
+class OrderFailedListener implements EventListener<OrderFailed> {
     @Override public void on(OrderFailed event) {
-        // Obsłuż wycofanie
+        // Obsługa po rollback
     }
 }
 ~~~
 
-Publikację `OrderFailed` zarejestruj przez `EventPublisher` w transakcji. Obsługa nastąpi po rollback.
+Domyślna faza `COMMIT` uruchamia lokalny listener po zatwierdzeniu.
+Po zakończeniu transakcji rozpocznij osobną transakcję, jeśli listener musi
+zapisać dane. Dla Outbox z fazą rollback biblioteka utrwala próbę w niezależnej
+transakcji i wykorzystuje recovery.

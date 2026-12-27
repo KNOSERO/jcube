@@ -1,10 +1,10 @@
 package example;
 
 import com.querydsl.core.types.EntityPath;
-import com.ravcube.jcube.lib.data.config.BlazeConfig;
-import com.ravcube.jcube.lib.data.entity.EntityClass;
-import com.ravcube.jcube.lib.data.repository.GenericRepository;
-import com.ravcube.jcube.lib.data.service.GenericService;
+import com.ravcube.jcube.data.config.BlazeConfig;
+import com.ravcube.jcube.data.entity.EntityClass;
+import com.ravcube.jcube.data.repository.GenericRepository;
+import com.ravcube.jcube.data.service.GenericService;
 
 interface DataConsumer<T extends EntityClass<Long>> extends GenericRepository<T, Long> {
     Class<?> CONFIGURATION = BlazeConfig.class;

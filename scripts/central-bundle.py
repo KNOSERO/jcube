@@ -22,6 +22,8 @@ def prepare(repository, version, output):
     poms = sorted(repository.rglob(f"*-{version}.pom"))
     if not poms or not any(p.name == f"bom-{version}.pom" for p in poms):
         raise ValueError("Missing Maven publications or BOM")
+    if any(pom.is_relative_to(repository / "com/ravcube/jcube/test") for pom in poms):
+        raise ValueError("Test modules cannot be published")
     files = []
     for pom in poms:
         stem = pom.name.removesuffix(".pom")

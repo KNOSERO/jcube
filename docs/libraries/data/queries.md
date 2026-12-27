@@ -3,7 +3,7 @@
 `GenericService` łączy repozytorium z predykatami QueryDSL. Wygeneruj klasy Q dla encji w swoim projekcie.
 
 ~~~java
-import com.ravcube.jcube.lib.data.service.GenericService;
+import com.ravcube.jcube.data.service.GenericService;
 import org.springframework.stereotype.Service;
 
 @Service

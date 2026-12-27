@@ -6,11 +6,11 @@ Udostępnia repozytoria Elasticsearch oraz predykaty wyszukiwania.
 
 ~~~kotlin
 dependencies {
-    implementation("com.ravcube.jcube.lib.search:api")
+    implementation("com.ravcube.jcube:search")
 }
 ~~~
 
-Wersję ustala [BOM JCube](../getting-started/index.md). W Maven użyj podanych współrzędnych jako `groupId` i `artifactId`.
+Wersję ustala [BOM JCube](../index.md). W Maven użyj podanych współrzędnych jako `groupId` i `artifactId`.
 
 <details>
 <summary>Maven</summary>
@@ -18,8 +18,8 @@ Wersję ustala [BOM JCube](../getting-started/index.md). W Maven użyj podanych 
 ~~~xml
 
 <dependency>
-  <groupId>com.ravcube.jcube.lib.search</groupId>
-  <artifactId>api</artifactId>
+  <groupId>com.ravcube.jcube</groupId>
+  <artifactId>search</artifactId>
 </dependency>
 ~~~
 
@@ -28,13 +28,13 @@ Wersję ustala [BOM JCube](../getting-started/index.md). W Maven użyj podanych 
 ## Konfiguracja
 
 ~~~java
-import com.ravcube.jcube.lib.search.config.SearchApiConfiguration;
+import com.ravcube.jcube.search.config.SearchConfiguration;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
 
 @Configuration
-@Import(SearchApiConfiguration.class)
-class SearchConfiguration {}
+@Import(SearchConfiguration.class)
+class ApplicationSearchConfiguration {}
 ~~~
 
 Włącz profil `elasticsearch` i wskaż pakiet repozytoriów.
@@ -52,9 +52,9 @@ ravcube:
 ## Repozytorium
 
 ~~~java
-import com.ravcube.jcube.lib.search.repository.GenericSearchRepository;
+import com.ravcube.jcube.search.repository.SearchRepository;
 
-interface OrderSearchRepository extends GenericSearchRepository<OrderDocument, String> {}
+interface OrderSearchRepository extends SearchRepository<OrderDocument, String> {}
 ~~~
 
 `OrderDocument` to dokument aplikacji oznaczony adnotacjami Spring Data Elasticsearch.

@@ -13,6 +13,7 @@ bezpośrednio na aktualnym kodzie i dokumentacji; strony o wzorcu cytują
   wybory zależne od tematu, źródeł, skali i preferowanego nadzoru.
 - [Przegląd repozytorium](synthesis/repository-overview.md) — cel projektu,
   obszary odpowiedzialności, licencja i wejścia do dokumentacji.
+- [Pierwsze kroki JCube](../../docs/index.md) — instalacja, BOM i pakiety bibliotek.
 
 ## Pojęcia i procesy
 
@@ -26,18 +27,20 @@ bezpośrednio na aktualnym kodzie i dokumentacji; strony o wzorcu cytują
   strony, spójność i luki badawcze.
 - [Nawigacja i narzędzia](concepts/navigation-and-tools.md) — indeks, dziennik,
   Obsidian, wyszukiwanie i opcjonalne formaty wyjściowe.
-- [Katalog modułów](concepts/module-catalog.md) — moduły produkcyjne i testowe
-  na podstawie konfiguracji Gradle, w tym warstwy Data.
+- [Katalog modułów](concepts/module-catalog.md) — publikowane biblioteki i wewnętrzne moduły testowe
+  na podstawie Gradle oraz pakietów `com.ravcube.jcube.<nazwa>`.
 - [Możliwości bibliotek](concepts/library-capabilities.md) — zakres każdej
-  rodziny oraz odnośniki do jej przewodnika.
+  rodziny, nazwy API Search oraz odnośniki do przewodników.
 - [Konfiguracja bibliotek](concepts/library-configuration.md) — zachowanie,
-  ustawienia i szczegóły integracji, w tym kolizje transakcji Redis.
+  ustawienia JWT, idempotencji, odporności i kolizje transakcji Redis.
 - [Szczegóły Event](concepts/event-reference.md) i
-  [Stream](concepts/stream-reference.md) — przepływy, konfiguracja i
+  [Stream](concepts/stream-reference.md) — pakiety Stream i Pub/Sub, rejestr SSE i konfiguracja Redis, definicje i trasy Kotlin, fazy transakcji i
   [przewodnik komunikacji Event](../../docs/libraries/event/communication.md).
 - [Konfiguracja modułów testowych](concepts/test-module-reference.md) — profile
   i kontenery.
-- [Granice i zależności modułów](concepts/module-boundaries.md) — kontrakty w
+- [Strategia testowania](concepts/testing-strategy.md) — równoległość i
+  izolacja tematów Kafka w testach Event.
+- [Granice i zależności bibliotek](concepts/module-boundaries.md) — kontrakty w
   `common`/`api`, pakowanie common w API i implementacje w `core`.
 - [Zasady rozwoju repozytorium](concepts/repository-engineering-rules.md) —
   szczegółowe reguły inżynieryjne przeniesione z głównego `AGENTS.md`.
@@ -51,7 +54,7 @@ bezpośrednio na aktualnym kodzie i dokumentacji; strony o wzorcu cytują
 - [Granica Stream, Redis i SSE](concepts/stream-event-boundary.md) — refresh
   między instancjami, Redis Pub/Sub i dostarczanie SSE.
 - [Trwała publikacja Event](concepts/event-outbox.md) — transakcyjny outbox
-  PostgreSQL, rejestracja Debezium, testy przepływu Kafka, recovery i dostarczanie.
+  PostgreSQL, konfiguracja nazw JPA, rejestracja Debezium i recovery.
 
 ## Źródło wzorca LLM
 

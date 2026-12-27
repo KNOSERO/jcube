@@ -37,7 +37,7 @@ Maven przeszły dla Spring Boot 3.5.6.
 
 ## [2026-12-17] Dokumentacja | Maven Central i dostęp do pakietów
 
-Zaktualizowano [instalację](../../docs/getting-started/index.md) o konfigurację
+Zaktualizowano [instalację](../../docs/index.md) o konfigurację
 Maven Central bez tokena. Zachowano instrukcję GitHub Packages dla wydań
 publikowanych przez obecny workflow.
 
@@ -475,3 +475,287 @@ README pokazuje stan workflow publikacji Maven Central.
 Workflow wdraża dokumentację w środowisku `github-pages` pod adresem
 [jcube.ravcube.com](https://jcube.ravcube.com). Zachowano branch `documentation`.
 Konfiguracja domeny w ustawieniach Pages i DNS jest wymagana w GitHub.
+
+## [2026-12-23] dokumentacja | Pierwsze kroki jako strona startowa
+
+[Instalacja i pierwsze użycie](../../docs/index.md) otwierają dokumentację. Usunięto stronę pośrednią i zaktualizowano odnośniki oraz menu.
+
+## [2026-12-23] dokumentacja | Pakiety bibliotek w pierwszych krokach
+
+[Strona startowa](../../docs/index.md) zawiera tabelę współrzędnych Maven i Gradle wszystkich bibliotek z odnośnikami do przewodników.
+
+## [2026-12-24] refaktoryzacja | Jedna biblioteka na projekt Gradle
+
+Scalono źródła i testy dawnych modułów api, core i common. Biblioteki publikują artefakty com.ravcube.jcube:<nazwa>. Zaktualizowano BOM, weryfikację publikacji i [zasady granic](concepts/module-boundaries.md). Implementacje ukryto w pakietach Java tam, gdzie pozwalają na to zależności.
+
+## [2026-12-24] refaktoryzacja | Hermetyzacja implementacji
+
+Połączono sześć klas pomocniczych z właścicielami w postaci prywatnych klas zagnieżdżonych. Zachowano osobne klasy wymagane przez konfigurację Spring i publiczne kontrakty. Zaktualizowano testy widoczności i [zasady granic](concepts/module-boundaries.md).
+
+## [2026-12-24] refaktoryzacja | Hermetyzacja Event
+
+Połączono implementacje routingu i listenerów Kafka z konfiguracjami Spring.
+Usunięto osobne rejestry routingu, a testy zachowania skierowano na publiczne
+kontrakty. Zaktualizowano [opis Event](concepts/event-reference.md).
+
+## [2026-12-24] refaktoryzacja | Publikacja transakcyjna Event
+
+Połączono wewnętrzne klasy publikacji Spring w TransactionPublisher. Zachowano
+pakiety publicznych klas rozszerzeń. Testy Spring i kompilacja klienta spoza
+pakietu potwierdziły dostępność dotychczasowych metod.
+
+## [2026-12-24] refaktoryzacja | Event z adnotacją
+
+Zastąpiono rodziny klas bazowych jednym EventListener i adnotacją Event.
+Fabryka wybiera transport DEFAULT, KAFKA lub OUTBOX. Zachowano trwałe próby
+rollbacku w Outbox. Zaktualizowano [opis Event](concepts/event-reference.md)
+i [Outbox](concepts/event-outbox.md).
+
+## [2026-12-24] refaktoryzacja | Konfiguracja Event w Kotlinie
+
+Przeniesiono routing, fabrykę transportów i konsumenta Kafka do prywatnych klas zagnieżdżonych w EventConfiguration.kt. Zachowano publiczne kontrakty Java. Testy Event, publikacji transakcyjnej i widoczności Outbox przeszły. Zaktualizowano odnośniki w [opisie Event](concepts/event-reference.md) i [Outbox](concepts/event-outbox.md).
+
+## [2026-12-24] refaktoryzacja | Podział konfiguracji Event
+
+Przywrócono konfigurację Spring i obsługę cyklu życia Kafka w Javie. Routing i fabryka transportów pozostają w Kotlinie. Zaktualizowano [opis Event](concepts/event-reference.md).
+
+## [2026-12-24] styl | Jawne typy w Event
+
+Usunięto `var` z konfiguracji i testów Event. Zapisano preferencję w [zasadach rozwoju](concepts/repository-engineering-rules.md).
+
+## [2026-12-24] refaktoryzacja | Zachowanie enumów Event
+
+Przeniesiono wybór transportu do EventType oraz mapowanie fazy i statusu transakcji do EventPhase. Zaktualizowano [opis Event](concepts/event-reference.md).
+
+## [2026-12-24] refaktoryzacja | Uproszczenie Kotlin Event
+
+Połączono obsługę Kafka z fabryką transportów i przeniesiono odczyt adnotacji do routingu. Testy Event potwierdziły zachowanie publikacji i odbioru.
+
+## [2026-12-24] refaktoryzacja | Model Event w Kotlinie
+
+Przeniesiono definicję zdarzenia, typ i fazę do Kotlinu. Routing Spring,
+transakcje i transporty działają w Javie. Zaktualizowano
+[opis Event](concepts/event-reference.md).
+
+## [2026-12-24] refaktoryzacja | Kontrakty Event w Javie
+
+Przywrócono publiczne enumy, interfejsy i adnotację w Javie. Wewnętrzna
+definicja zdarzenia pozostaje w Kotlinie.
+
+## [2026-12-24] refaktoryzacja | Trasy Event i źródła
+
+Przeniesiono EventRuntime do EventConfiguration. Kotlin sprawdza definicje,
+konflikty tematów i typ odebranego zdarzenia. EventSource udostępnia fazę
+i rozpoznaje źródła Kafka, z czego korzysta zapis Outbox.
+Zaktualizowano [opis Event](concepts/event-reference.md).
+
+## [2026-12-24] refaktoryzacja | Fazy transakcji Event
+
+EventPhase dopasowuje status zakończenia transakcji. Konfiguracja rejestruje
+synchronizację Spring i uruchamia akcję dla pasującej fazy.
+
+## [2026-12-24] refaktoryzacja | Wybór publikacji Event
+
+EventType wybiera operację publikacji. EventFactory wykonuje operacje Spring,
+Kafka i Outbox. Zaktualizowano [opis Event](concepts/event-reference.md).
+
+## [2026-12-24] refaktoryzacja | Inicjalizacja routingu Event
+
+Routing korzysta z SingletonSupplier Springa. Synchronizacja startu i zatrzymania
+konsumenta Kafka chroni zmianę stanu cyklu życia.
+
+## [2026-12-24] refaktoryzacja | Rejestracja listenerów Event
+
+Wydzielono rozpoznawanie typu listenera do metody resolveEventType.
+Tworzenie routingu zachowuje kolejność listenerów i walidację tematów.
+
+## [2026-12-24] refaktoryzacja | Publikacja Kafka Event
+
+Rozdzielono budowanie rekordu Kafka, wybór loggera i wysyłkę w EventConfiguration.
+Testy Event potwierdziły zachowanie publikacji.
+
+## [2026-12-24] refaktoryzacja | Cykl życia KafkaConsumer
+
+KafkaConsumer deleguje start, stop i stan do kontenera Spring Kafka.
+Bez zarejestrowanych tematów zgłasza stan zatrzymany.
+
+## [2026-12-24] refaktoryzacja | Konfiguracja Event
+
+EventRoutes przechowuje i wywołuje listenery. EventConfiguration rozpoznaje
+typy listenerów w Springu i deleguje routing. Usunięto pomocniczy rekord Routing.
+Zaktualizowano [opis Event](concepts/event-reference.md).
+
+## [2026-12-24] refaktoryzacja | Outbox w Event
+
+Przeniesiono implementację i test widoczności Outbox do projektu Event.
+Usunięto projekt i artefakt outbox z BOM. Zaktualizowano przewodniki,
+[katalog modułów](concepts/module-catalog.md) i [opis Outbox](concepts/event-outbox.md).
+Publikacja JAR i kompilacja klienta przeszły. Testy integracyjne wymagają
+działającego środowiska Docker lub Podman.
+
+## [2026-12-24] refaktoryzacja | Konfiguracja i recovery Outbox
+
+Połączono konfiguracje Outbox i bezpośrednio zaimportowano BlazeConfig.
+Usunięto podwójne przetwarzanie zaufanych pakietów. Zapis rollbacku i recovery
+korzystają z danych zapisanej próby. Testy Event i publikacja klienta przeszły.
+Pełna weryfikacja transakcji Outbox wymaga środowiska kontenerowego.
+
+## [2026-12-24] refaktoryzacja | Model domenowy Outbox
+
+Wydzielono niezmienny model wiadomości i walidację zaufanych pakietów do Kotlinu.
+Encja próby pilnuje przejścia do COMMITTED. Testy jednostkowe Event i kontrola
+struktury bibliotek przeszły. Testy transakcyjne wymagają środowiska kontenerowego.
+
+## [2026-12-24] refaktoryzacja | Adaptery w konfiguracji Outbox
+
+Przeniesiono zapis, recovery, rejestrację Debezium i integrację JPA do klas
+zagnieżdżonych w EventOutboxConfiguration. Modele Kotlin, encje i repozytoria
+pozostały osobno. Testy Event i kontrola struktury bibliotek przeszły.
+
+## [2026-12-24] refaktoryzacja | Harmonogram i ustawienia Outbox
+
+Harmonogram recovery działa w writerze. Nazwy tabel mają wspólne źródło
+konfiguracji, a budowanie ustawień Debezium i blokowanie prób wydzielono do metod.
+
+## [2026-12-24] refaktoryzacja | Fabryka wiadomości Outbox
+
+Model Kotlin wyznacza temat, klucz i typ zdarzenia. Adapter Java wykonuje
+serializację JSON i przekazuje wynik do fabryki.
+
+## [2026-12-24] refaktoryzacja | Przejścia prób Outbox
+
+Wspólna reguła w enumie Status chroni wszystkie stany końcowe przed zmianą.
+Encja deleguje zakończenie próby do enuma.
+
+## [2026-12-24] refaktoryzacja | Helper przejść Outbox
+
+Regułę zakończenia próby przeniesiono do Kotlinowego `OutboxAttemptTransitions`.
+Enum statusu i encja JPA pozostają w Javie.
+
+## [2026-12-24] refaktoryzacja | Spłaszczenie pakietu Outbox
+
+Encje, repozytoria i regułę przejść przeniesiono do wspólnego pakietu
+`com.ravcube.jcube.lib.event.outbox`. Encje i repozytoria mają widoczność pakietową.
+
+## [2026-12-24] refaktoryzacja | Podział konfiguracji Outbox
+
+Writer, rejestracja Debezium i integracja JPA działają w osobnych klasach
+pakietowych. Ustawienia tabel i Kafka Connect walidują własne rekordy.
+
+## [2026-12-24] refaktoryzacja | Pakiety Event i Outbox
+
+Przeniesiono implementację Outbox do `com.ravcube.jcube.lib.outbox` w module
+`lib:event`. Dokumentacja pokazuje Event i Outbox równolegle.
+
+## [2026-03-19] refaktoryzacja | Przejścia stanu encji Outbox
+
+Regułę zakończenia próby umieszczono w prywatnej metodzie `OutboxAttemptEntity`.
+Usunięto osobny plik `OutboxAttemptTransitions.kt`. Testy wybranych klas Event
+i weryfikacja struktury biblioteki przeszły. Pełny `check` zatrzymał się na testach
+Cache z brakującą klasą `DefaultCacheStore` i niedostępnym Dockerem.
+
+## [2026-03-19] refaktoryzacja | Lombok w encji próby Outbox
+
+Gettery i chroniony konstruktor bezargumentowy `OutboxAttemptEntity` generuje
+Lombok. Zachowano widoczność metod i reguły przejść. Wybrane testy Event,
+struktura biblioteki i metadane przeszły. Pełny `check` zatrzymał się na testach Cache.
+
+## [2026-03-19] refaktoryzacja | Rejestrator Kafka Connect
+
+W `OutboxConnectorRegistrar` wydzielono obsługę próby rejestracji i uproszczono
+sprawdzanie odpowiedzi HTTP. Zachowano rejestrację w tle i ponawianie prób.
+Lombok generuje też dostęp do identyfikatora `OutboxEventEntity` i jej chroniony
+konstruktor bezargumentowy. Wybrane testy Event i weryfikacja struktury przeszły.
+Pełny `check` zatrzymał się na testach Cache.
+
+## [2026-03-19] refaktoryzacja | Konfiguracja JPA Outbox
+
+Strategia nazw korzysta bezpośrednio z `OutboxTables` i mapuje nazwy tabel przez
+`switch`. Test mapowania przeszedł na Boot 3.5.6 i 4.2.0. Pełny `check` zatrzymał
+się na testach Cache.
+
+## [2026-03-19] refaktoryzacja | Płaski pakiet EventPublisher
+
+Przeniesiono `EventPublisher` do `com.ravcube.jcube.lib.event` i zaktualizowano
+importy w kodzie, testach, dokumentacji i przykładach konsumenta. Wybrane testy
+Event i weryfikacja struktury przeszły. Pełny `check` zatrzymał się na testach
+Cache. Budowa dokumentacji wymaga niedostępnego runtime Docker lub Podman.
+
+## [2026-03-19] refaktoryzacja | Płaski pakiet Stream
+
+Klasy produkcyjne Stream przeniesiono do `com.ravcube.jcube.lib.stream`.
+Zaktualizowano importy, testy widoczności i dokumentację. Testy jednostkowe oraz
+weryfikacja struktury przeszły. Testy integracyjne wymagają działającego Dockera
+lub Podmana z Redis. Pełny `check` zatrzymał się na testach Cache.
+
+## [2026-03-19] refaktoryzacja | Uproszczenie StreamRegistry
+
+Usunięto powielający wiadomość model `Refresh`. Uproszczono zarządzanie
+wykonawcą i sprzątanie po błędzie inicjalizacji SSE. Testy jednostkowe Stream
+przeszły. Pełny `check` zatrzymał się na testach Cache.
+
+## [2026-03-19] refaktoryzacja | Nazwy Stream
+
+Skrócono nazwy konfiguracji, wiadomości, adaptera i wyjątku limitu.
+Zaktualizowano importy, testy i dokumentację. Testy jednostkowe Stream oraz
+weryfikacja struktury przeszły. Pełny `check` zatrzymał się na testach Cache.
+
+## [2026-03-19] refaktoryzacja | Struktura testów Stream
+
+Testy i ich pomocnicze klasy umieszczono w pakiecie Stream. Skrócono nazwy
+testów integracyjnych i aplikacji testowej. Testy jednostkowe przeszły.
+Integracyjne wymagają działającego runtime kontenerowego, a pełny `check`
+zatrzymał się na testach Cache.
+
+## [2026-03-19] refaktoryzacja | Pub/Sub w module Stream
+
+Przeniesiono kontrakty i adapter Redis do pakietu `com.ravcube.jcube.lib.pubsub`
+w artefakcie Stream. Usunięto osobny projekt Gradle Pub/Sub i jego zależności
+u konsumentów. Sprawdzono JAR, POM, BOM i testy jednostkowe Stream. Pełny
+`check` zatrzymał się na testach Cache.
+
+## [2026-03-19] refaktoryzacja | Uproszczenie Pub/Sub
+
+Kontrakty mają nazwy `Publisher` i `MessageHandler`, a implementacja Redis
+nosi nazwę `RedisPublisher`. Konfiguracja rejestruje listener bez dodatkowej
+klasy konfiguracyjnej. Testy jednostkowe Stream i struktura bibliotek przeszły.
+Pełny `check` zatrzymał się na testach Cache.
+## [2026-03-19] refaktoryzacja | Security bez Keycloak
+
+Usunięto klienta Feign, endpointy logowania i konfigurację Keycloak
+z biblioteki Security. Pozostawiono JWT Spring Security i kontekst żądania.
+Testy Security i weryfikacja publikacji przeszły.
+
+## [2026-03-19] refaktoryzacja | Security, Idempotency i odporność
+
+Połączono Idempotency i Fault Tolerance z artefaktem Security. Kod idempotencji znajduje się w pakiecie `idempotency`, a ustawienia
+odporności w profilu Spring. Zachowano
+profil `fault-tolerance` i ustawienia idempotencji.
+
+## [2026-03-19] refaktoryzacja | Przestrzeń nazw bibliotek
+
+Usunięto segment `.lib` z pakietów bibliotek. Zaktualizowano importy,
+metadane Spring, konfigurację testową Kafka i przewodniki. Współrzędne
+Maven pozostają bez zmian.
+
+## [2026-03-19] build | Publikacja tylko bibliotek produkcyjnych
+
+Wyłączono publikację modułów testowych i usunięto je z BOM. Pozostają
+dostępne jako zależności projektowe w testach repozytorium.
+
+## [2026-03-19] refaktoryzacja | Nazwy Search
+
+Uproszczono nazwy konfiguracji, repozytorium i modeli zapytań Search.
+Zaktualizowano importy, testy i dokumentację.
+
+## [2026-03-19] testy | Izolacja tematów Event i Outbox
+
+Rozdzielono tematy testowe Kafka i Outbox. Test odrzucenia zdarzenia bez
+`@Event` sprawdza wyjątek i brak wpisu Outbox. Testy integracyjne wymagają
+działającego Dockera.
+
+## [2026-03-19] testy | Czytelność testów Outbox
+
+Uproszczono testy publikacji commit i rollback, wydzielono sprawdzanie
+wiadomości i konfigurację integracji. Recovery i blokady sprawdza osobna klasa
+w pakiecie Outbox. Pełny zestaw Event przeszedł 56 testów.

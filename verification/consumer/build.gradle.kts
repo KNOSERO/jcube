@@ -39,18 +39,14 @@ dependencies {
     implementation(enforcedPlatform("org.springframework.boot:spring-boot-dependencies:$boot"))
     implementation(enforcedPlatform("org.springframework.cloud:spring-cloud-dependencies:$cloud"))
     implementation(platform("com.ravcube.jcube:bom:1.2.3"))
-    implementation("com.ravcube.jcube.lib.cache:api")
-    implementation("com.ravcube.jcube.lib.data:api")
-    implementation("com.ravcube.jcube.lib.event:api")
-    implementation("com.ravcube.jcube.lib.logger:api")
-    implementation("com.ravcube.jcube.lib.outbox:api")
-    implementation("com.ravcube.jcube.lib.pubsub:api")
-    implementation("com.ravcube.jcube.lib.stream:api")
-    implementation("com.ravcube.jcube.lib.eureka:api")
-    implementation("com.ravcube.jcube.lib.search:api")
-    implementation("com.ravcube.jcube.lib.security:api")
-    testImplementation("com.ravcube.jcube.test:redis")
-    testImplementation("com.ravcube.jcube.test:postgresql")
+    implementation("com.ravcube.jcube:cache")
+    implementation("com.ravcube.jcube:data")
+    implementation("com.ravcube.jcube:event")
+    implementation("com.ravcube.jcube:logger")
+    implementation("com.ravcube.jcube:stream")
+    implementation("com.ravcube.jcube:eureka")
+    implementation("com.ravcube.jcube:search")
+    implementation("com.ravcube.jcube:security")
     add(expectedSpring.name, platform("org.springframework.boot:spring-boot-dependencies:$boot"))
     add(expectedSpring.name, "org.springframework:spring-context")
 }
@@ -68,17 +64,17 @@ tasks.register("verifySpringSelection") {
             .allComponents.mapNotNull { it.moduleVersion }
             .map { "${it.group}:${it.name}" }.toSet()
         val expectedModules = setOf(
-            "com.ravcube.jcube.lib.cache:core",
-            "com.ravcube.jcube.lib.data:core",
-            "com.ravcube.jcube.lib.event:core",
-            "com.ravcube.jcube.lib.eureka:core",
-            "com.ravcube.jcube.lib.search:core",
-            "com.ravcube.jcube.lib.security:core",
+            "com.ravcube.jcube:cache",
+            "com.ravcube.jcube:data",
+            "com.ravcube.jcube:event",
+            "com.ravcube.jcube:eureka",
+            "com.ravcube.jcube:search",
+            "com.ravcube.jcube:security",
             "org.springframework.data:spring-data-redis",
             "org.springframework.kafka:spring-kafka"
         )
         check(runtimeModules.containsAll(expectedModules)) {
-            "Missing transitive runtime modules: ${expectedModules - runtimeModules}"
+            "Missing runtime modules: ${expectedModules - runtimeModules}"
         }
         println("JCube consumer resolved spring-context $actual for Boot $boot")
     }

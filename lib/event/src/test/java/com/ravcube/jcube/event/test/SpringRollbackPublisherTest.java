@@ -1,0 +1,69 @@
+package com.ravcube.jcube.event.test;
+
+import org.junit.jupiter.api.parallel.ResourceLock;
+
+import com.ravcube.jcube.event.EventPublisher;
+import com.ravcube.jcube.event.config.TestApplication;
+import com.ravcube.jcube.event.domain.SpringRollbackDomainEvent;
+import com.ravcube.jcube.event.listener.SpringCommitListener;
+import com.ravcube.jcube.event.listener.SpringRollbackListener;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.transaction.support.TransactionTemplate;
+
+import java.util.UUID;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+@SpringBootTest(classes = TestApplication.class)
+@ResourceLock("event-integration-state")
+class SpringRollbackPublisherTest {
+
+    @Autowired
+    private TransactionTemplate transactionTemplate;
+
+    @Autowired
+    private EventPublisher publisher;
+
+    @BeforeEach
+    void beforeEach() {
+        SpringCommitListener.reset();
+        SpringRollbackListener.reset();
+    }
+
+    @Test
+    void eventIsHandledAfterRollback() {
+        SpringRollbackDomainEvent event = new SpringRollbackDomainEvent(UUID.randomUUID(), "rollback");
+
+        transactionTemplate.executeWithoutResult(status -> {
+            publisher.publish(event);
+            status.setRollbackOnly();
+        });
+
+        assertEquals(1, SpringRollbackListener.invocations(event.id()));
+    }
+
+    @Test
+    void eventIsNotHandledAfterCommit() {
+        SpringRollbackDomainEvent event = new SpringRollbackDomainEvent(UUID.randomUUID(), "commit");
+
+        transactionTemplate.executeWithoutResult(status -> publisher.publish(event));
+
+        assertEquals(0, SpringRollbackListener.invocations(event.id()));
+    }
+
+    @Test
+    void eventIsHandledAfterTransactionCompletes() {
+        SpringRollbackDomainEvent event = new SpringRollbackDomainEvent(UUID.randomUUID(), "in-progress");
+
+        transactionTemplate.executeWithoutResult(status -> {
+            publisher.publish(event);
+
+            assertEquals(0, SpringRollbackListener.invocations(event.id()));
+            assertEquals(0, SpringCommitListener.invocations(event.id()));
+        });
+    }
+}

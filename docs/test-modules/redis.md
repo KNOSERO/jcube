@@ -6,24 +6,9 @@ Uruchamia usługę Redis na potrzeby testów integracyjnych. Użyj z biblioteką
 
 ~~~kotlin
 dependencies {
-    testImplementation("com.ravcube.jcube.test:redis")
+    testImplementation(project(":test:redis"))
 }
 ~~~
-
-<details>
-<summary>Maven</summary>
-
-~~~xml
-<dependency>
-  <groupId>com.ravcube.jcube.test</groupId>
-  <artifactId>redis</artifactId>
-  <scope>test</scope>
-</dependency>
-~~~
-
-</details>
-
-Wersję ustala [BOM JCube](../getting-started/index.md).
 
 ## Profil i test
 
@@ -44,7 +29,7 @@ Profil `redis` wybiera konfigurację biblioteki. Stała aktywuje profil testowy,
 Po zaimportowaniu konfiguracji Cache w aplikacji test może sprawdzić zapis i odczyt.
 
 ~~~java
-import com.ravcube.jcube.lib.cache.CacheStore;
+import com.ravcube.jcube.cache.CacheStore;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 

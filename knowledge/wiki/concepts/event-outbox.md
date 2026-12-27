@@ -8,8 +8,9 @@ tags: [event, Kafka, PostgreSQL, Debezium, outbox]
 
 # Trwała publikacja Event przez PostgreSQL outbox
 
-Opcjonalna, samodzielna rodzina `lib:outbox` udostępnia implementację writer’a,
-a publiczni publisherzy `AbstractEventPublisher` znajdują się w `event:api`.
+Biblioteka `lib:event` udostępnia implementację `EventOutboxWriter` w pakiecie
+`com.ravcube.jcube.outbox`, równoległym do `com.ravcube.jcube.event`, po imporcie
+[EventOutboxConfiguration](../../../lib/event/src/main/java/com/ravcube/jcube/outbox/EventOutboxConfiguration.java). Konfiguracja rejestruje adaptery zapisu, connectora i integracji JPA. Writer obsługuje również harmonogram recovery. Event wybiera ją dla zdarzeń z `@Event(topic = "...", type = EventType.OUTBOX)`.
 Aplikacja publikuje przez istniejący `EventPublisher`. Zdarzenia commitowe
 zapisują się w outboxie w transakcji biznesowej. Kafka Connect z Debezium Outbox
 Event Router SMT czyta zatwierdzone inserty z PostgreSQL WAL i publikuje je do
@@ -17,16 +18,26 @@ Kafka.
 
 ## Przebieg i gwarancje
 
-- `EventPublisher` ignoruje typ, dla którego nie ma zarejestrowanego publishera;
-  taki typ nie tworzy wpisu outbox.
+Wewnętrzny model `OutboxMessage` przechowuje temat, klucz, typ, treść i źródło
+wiadomości. Fabryka Kotlin wyznacza temat i typ zdarzenia oraz sprawdza klucz.
+`TrustedEventPackages` sprawdza typ zdarzenia przed serializacją JSON w adapterze Java.
+Prywatna metoda `finish` w `OutboxAttemptEntity` pozwala zakończyć próbę tylko ze stanu
+`PENDING`. Metody encji wybierają wartości enuma Java
+`COMMITTED`, `ROLLED_BACK` i `ABORTED`. Kolejna zmiana stanu jest odrzucana.
+Lombok generuje gettery oraz chronione konstruktory bezargumentowe encji.
+W `OutboxEventEntity` generuje również setter identyfikatora.
+Zależność jest używana podczas kompilacji modułu `lib:event`.
+
+- Zdarzenie wymaga adnotacji `@Event` i aktywnej transakcji. Fabryka wybiera
+  adapter Outbox na podstawie typu zdarzenia.
 - Publisher commitowy zapisuje wiadomość w tej samej transakcji co zmiana
   biznesowa. Rollback tej transakcji usuwa oba zapisy.
 - Publisher rollbackowy utrwala osobną próbę przed końcem bieżącej transakcji.
   Commit zamyka próbę bez wysyłki; rollback tworzy w nowej transakcji wpis do
   outbox. Recovery obsługuje awarię procesu przed callbackiem rollbacku.
   Niezależna transakcja wymaga dodatkowego połączenia w puli.
-- Wiele zdarzeń można przekazać przez `EventPublisher.publish(List)`; każdy
-  zarejestrowany publisher decyduje o fazie dla swojego typu.
+- Wiele zdarzeń można przekazać przez `EventPublisher.publish(List)`;
+  adnotacja każdego typu określa jego fazę.
 - Dostarczanie Kafka jest co najmniej raz. Konsument deduplikuje po nagłówku
   `id`; Connector może wznowić od zapisanego offsetu po awarii.
 
@@ -35,6 +46,11 @@ wysyłanie przez `KafkaTemplate`. Wymaga jednak Kafka Connect, PostgreSQL logica
 decoding, slotu replikacji i monitorowania zatrzymywanego przez slot WAL.
 Outbox rejestruje konfigurację Connectora przez REST Kafka Connect po starcie
 Spring Boot. Istniejącą zgodną konfigurację pozostawia bez zmian.
+Rejestracja działa w osobnym zadaniu i ponawia próbę co 30 sekund po błędzie.
+[Konfiguracja JPA](../../../lib/event/src/main/java/com/ravcube/jcube/outbox/OutboxJpaConfiguration.java)
+ustawia strategię nazw raz podczas tworzenia procesora beanów. Strategia odczytuje
+schemat i nazwy tabel z `OutboxTables`; pozostałe nazwy obsługuje Hibernate.
+Rejestrator pakietu encji rozpoznaje wariant Spring Boot 3 lub 4.
 
 Tabela outbox i terminalne próby wymagają retencji operacyjnej. Stare wpisy
 można usuwać po okresie retencji dopasowanym do przestoju Connectora i jego
@@ -42,10 +58,10 @@ offsetów.
 
 ## Integracja
 
-Dodaj `implementation(project(":lib:outbox:api"))`, zaimportuj
+Dodaj `implementation(project(":lib:event"))`, zaimportuj
 `EventOutboxConfiguration` i skonfiguruj jawne
 `ravcube.event.outbox.trusted-event-packages`. Encje JPA outboxa są skanowane
-przez konfigurację biblioteki, a repozytoria używają `lib:data:api`. Skonfiguruj
+przez konfigurację biblioteki, a repozytoria używają `lib:data`. Skonfiguruj
 `ravcube.event.outbox.schema`, `event-table` i `attempt-table`, jeśli chcesz
 zmienić domyślne `public.ravcube_event_outbox` i
 `public.ravcube_event_outbox_attempt`. Ustawienia nazw są identyfikatorami
@@ -86,19 +102,20 @@ outboxa. PostgreSQL i Kafka
 startują przez standardowe profile `test-postgresql` i `test-kafka`, wraz z profilami
 aplikacji `postgresql` i `kafka`. Aplikacja testowa uruchamia jedynie usługę Connect.
 
-Nowe typy rejestrują się przez `DefaultKafkaOutboxCommitPublisher` albo
-`DefaultKafkaOutboxRollbackPublisher` z `event:api`. Stare `DefaultKafkaPublisher` i
-`DefaultKafkaRollbackPublisher` nadal działają, ale pozostają deprecated i
-wysyłają bez trwałego zapisu.
+Zdarzenia deklarują `@Event(topic = "...", type = EventType.OUTBOX)` z fazą `COMMIT` lub
+`ROLLBACK`. Odbiorcy rejestrują beany `EventListener<E>`.
 
 ## Źródła
 
 - [Przewodnik Event](../../../docs/libraries/event.md)
-- [Writer outbox](../../../lib/outbox/core/src/main/java/com/ravcube/jcube/lib/event/outbox/JpaEventOutboxWriter.java)
-- [Rejestracja connectora](../../../lib/outbox/core/src/main/java/com/ravcube/jcube/lib/event/outbox/OutboxConnectorRegistrar.java)
-- [Encje outbox](../../../lib/outbox/core/src/main/java/com/ravcube/jcube/lib/event/outbox/entity/OutboxEventEntity.java)
-- [Publisher commitowy](../../../lib/event/api/src/main/java/com/ravcube/jcube/lib/event/outbox/DefaultKafkaOutboxCommitPublisher.java)
-- [Publisher rollbackowy](../../../lib/event/api/src/main/java/com/ravcube/jcube/lib/event/outbox/DefaultKafkaOutboxRollbackPublisher.java)
-- [Abstrakcyjna baza publishera](../../../lib/event/core/src/main/java/com/ravcube/jcube/lib/event/publisher/AbstractKafkaOutboxPublisher.java)
+- [Konfiguracja Event](../../../lib/event/src/main/java/com/ravcube/jcube/event/EventConfiguration.java)
+- [Konfiguracja i adaptery Outbox](../../../lib/event/src/main/java/com/ravcube/jcube/outbox/EventOutboxConfiguration.java)
+- [Writer](../../../lib/event/src/main/java/com/ravcube/jcube/outbox/JpaEventOutboxWriter.java)
+- [Rejestracja Debezium](../../../lib/event/src/main/java/com/ravcube/jcube/outbox/OutboxConnectorRegistrar.java)
+- [Integracja JPA](../../../lib/event/src/main/java/com/ravcube/jcube/outbox/OutboxJpaConfiguration.java)
+- [Model wiadomości](../../../lib/event/src/main/kotlin/com/ravcube/jcube/outbox/OutboxMessage.kt)
+- [Zaufane pakiety](../../../lib/event/src/main/kotlin/com/ravcube/jcube/outbox/TrustedEventPackages.kt)
+- [Encja próby](../../../lib/event/src/main/java/com/ravcube/jcube/outbox/OutboxAttemptEntity.java)
+- [Encja zdarzenia](../../../lib/event/src/main/java/com/ravcube/jcube/outbox/OutboxEventEntity.java)
 - [Debezium Outbox Event Router](https://debezium.io/documentation/reference/transformations/outbox-event-router.html)
 - [Debezium PostgreSQL Connector](https://debezium.io/documentation/reference/stable/connectors/postgresql.html)
