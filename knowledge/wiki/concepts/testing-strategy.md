@@ -68,6 +68,20 @@ Aktywuj profil produkcyjny wraz ze stałą profilu testowego modułu. Nie kopiuj
 konfiguracji kontenera do każdego testu. Nie uruchamiaj kontenera, jeśli
 zachowanie da się udowodnić bez zewnętrznej usługi.
 
+## Izolacja tematów Event
+
+[Testy Event i Outbox](../../../lib/event/src/test/java/com/ravcube/jcube/event/test/KafkaOutboxCommitPublisherTest.java)
+używają osobnych tematów dla bezpośredniej publikacji Kafka i Outbox.
+Wspólny broker zachowuje rekordy między kontekstami Spring, więc osobna grupa
+konsumentów nie izoluje typów zdarzeń. Publikacja bez poprawnej adnotacji
+`@Event` jest odrzucana i nie tworzy wpisu Outbox.
+
+Testy publikacji commit i rollback współdzielą konfigurację
+[OutboxIntegrationTest](../../../lib/event/src/test/java/com/ravcube/jcube/event/test/OutboxIntegrationTest.java)
+oraz pomocnik sprawdzający zapis i wiadomość Kafka. Scenariusze odzyskiwania
+i blokad pozostają w [KafkaOutboxRecoveryTest](../../../lib/event/src/test/java/com/ravcube/jcube/outbox/KafkaOutboxRecoveryTest.java)
+w pakiecie implementacji repozytorium.
+
 ## Profile PostgreSQL i Kafka
 
 Przy wspólnym teście PostgreSQL i Kafka aktywuj profile `postgresql`, `kafka`

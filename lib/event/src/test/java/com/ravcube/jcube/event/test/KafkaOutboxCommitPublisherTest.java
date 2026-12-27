@@ -1,61 +1,33 @@
 package com.ravcube.jcube.event.test;
 
-import org.junit.jupiter.api.parallel.ResourceLock;
-
-import static com.ravcube.jcube.test.kafka.KafkaTestProfiles.TEST_KAFKA_PROFILE;
-import static com.ravcube.jcube.test.postgresql.PostgresqlTestProfiles.TEST_POSTGRESQL_PROFILE;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
 import com.ravcube.jcube.event.DomainEvent;
 import com.ravcube.jcube.event.EventPublisher;
-import com.ravcube.jcube.event.config.OutboxTestApplication;
 import com.ravcube.jcube.event.domain.OutboxCommitDomainEvent;
-import com.ravcube.jcube.test.kafka.KafkaTestMessages;
 import java.util.List;
-import java.util.Map;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.annotation.DirtiesContext;
-import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.ContextConfiguration;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.transaction.support.TransactionTemplate;
-import org.apache.kafka.clients.consumer.ConsumerRecord;
 
-@ActiveProfiles({"kafka", "postgresql", TEST_KAFKA_PROFILE, TEST_POSTGRESQL_PROFILE})
-@ContextConfiguration(initializers = OutboxTestApplication.class)
-@SpringBootTest(classes = OutboxTestApplication.class, properties = {
-        "ravcube.event.outbox.trusted-event-packages=com.ravcube.jcube.event.domain",
-        "ravcube.event.outbox.schema=outbox_it",
-        "ravcube.event.outbox.event-table=test_event_outbox",
-        "ravcube.event.outbox.attempt-table=test_event_outbox_attempt",
-        "ravcube.event.outbox.recovery-interval-ms=200",
-        "ravcube.event.outbox.recovery-stale-after-seconds=120",
-        "spring.sql.init.mode=always",
-        "spring.jpa.hibernate.ddl-auto=create-drop"
-})
-@DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS)
-@ResourceLock("event-integration-state")
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+@OutboxIntegrationTest
 class KafkaOutboxCommitPublisherTest {
-
-    private static final String EVENTS = "outbox_it.test_event_outbox";
-    private static final String ATTEMPTS = "outbox_it.test_event_outbox_attempt";
 
     @Autowired private EventPublisher publisher;
     @Autowired private TransactionTemplate transactions;
     @Autowired private JdbcTemplate jdbc;
     @Value("${spring.kafka.bootstrap-servers}") private String bootstrapServers;
+    private OutboxTestProbe outbox;
 
     @BeforeEach
     void beforeEach() {
-        jdbc.update("delete from " + EVENTS);
-        jdbc.update("delete from " + ATTEMPTS);
+        outbox = new OutboxTestProbe(jdbc, bootstrapServers);
+        outbox.clear();
     }
 
     @Test
@@ -67,11 +39,9 @@ class KafkaOutboxCommitPublisherTest {
             publisher.publish(event);
         });
 
-        assertEquals(1, businessChangeCount(event));
-        assertEquals(1, eventCount(event));
-        assertOutboxTopic(event, "kafka.event.commit", "KAFKA_AFTER_COMMIT");
-        ConsumerRecord<String, String> record = awaitKafkaEvent(event, "kafka.event.commit");
-        assertTrue(record.value().contains(event.message()));
+        assertEquals(1, businessChangeCount(event.id()));
+        assertEquals(1, outbox.eventCount(event.id()));
+        outbox.assertPublished(event, event.id(), event.message(), "outbox.event.commit", "KAFKA_AFTER_COMMIT");
     }
 
     @Test
@@ -84,10 +54,9 @@ class KafkaOutboxCommitPublisherTest {
             status.setRollbackOnly();
         });
 
-        assertEquals(0, businessChangeCount(event));
-        assertEquals(0, eventCount(event));
-        assertEquals(0, jdbc.queryForObject("select count(*) from " + ATTEMPTS + " where rollback_payload like ?",
-                Integer.class, "%" + event.id() + "%"));
+        assertEquals(0, businessChangeCount(event.id()));
+        assertEquals(0, outbox.eventCount(event.id()));
+        assertEquals(0, outbox.attemptCount(event.id()));
     }
 
     @Test
@@ -96,10 +65,10 @@ class KafkaOutboxCommitPublisherTest {
 
         transactions.executeWithoutResult(status -> {
             publisher.publish(event);
-            assertEquals(0, eventCount(event));
+            assertEquals(0, outbox.eventCount(event.id()));
         });
 
-        assertEquals(1, eventCount(event));
+        assertEquals(1, outbox.eventCount(event.id()));
     }
 
     @Test
@@ -109,50 +78,25 @@ class KafkaOutboxCommitPublisherTest {
 
         transactions.executeWithoutResult(status -> publisher.publish(List.of(first, second)));
 
-        assertEquals(1, eventCount(first));
-        assertEquals(1, eventCount(second));
-        assertOutboxTopic(first, "kafka.event.commit", "KAFKA_AFTER_COMMIT");
-        assertOutboxTopic(second, "kafka.event.commit", "KAFKA_AFTER_COMMIT");
-        assertTrue(awaitKafkaEvent(first, "kafka.event.commit").value().contains(first.message()));
-        assertTrue(awaitKafkaEvent(second, "kafka.event.commit").value().contains(second.message()));
+        assertEquals(1, outbox.eventCount(first.id()));
+        assertEquals(1, outbox.eventCount(second.id()));
+        outbox.assertPublished(first, first.id(), first.message(), "outbox.event.commit", "KAFKA_AFTER_COMMIT");
+        outbox.assertPublished(second, second.id(), second.message(), "outbox.event.commit", "KAFKA_AFTER_COMMIT");
     }
 
     @Test
-    void unregisteredEventDoesNotCreateOutboxRows() {
-        DomainEvent event = new UnregisteredEvent(UUID.randomUUID());
+    void unannotatedEventIsRejectedWithoutCreatingOutboxRows() {
+        UnregisteredEvent event = new UnregisteredEvent(UUID.randomUUID());
 
-        transactions.executeWithoutResult(status -> publisher.publish(event));
+        assertThrows(IllegalArgumentException.class, () ->
+                transactions.executeWithoutResult(status -> publisher.publish(event)));
 
-        assertEquals(0, jdbc.queryForObject("select count(*) from " + EVENTS, Integer.class));
+        assertEquals(0, jdbc.queryForObject("select count(*) from " + OutboxTestProbe.EVENTS, Integer.class));
     }
 
-    private void assertOutboxTopic(OutboxCommitDomainEvent event, String topic, String source) {
-        Map<String, Object> row = jdbc.queryForMap("select id, aggregatetype, aggregateid, type, payload::text as payload, source from "
-                + EVENTS + " where payload::text like ?", "%" + event.id() + "%");
-        assertNotNull(row.get("id"));
-        assertEquals(topic, row.get("aggregatetype"));
-        assertEquals("", row.get("aggregateid"));
-        assertEquals(OutboxCommitDomainEvent.class.getName(), row.get("type"));
-        assertTrue(row.get("payload").toString().contains(event.message()));
-        assertEquals(source, row.get("source"));
-    }
-
-    private int businessChangeCount(OutboxCommitDomainEvent event) {
+    private int businessChangeCount(UUID id) {
         return jdbc.queryForObject("select count(*) from outbox_it.business_change where id = ?",
-                Integer.class, event.id());
-    }
-
-    private int eventCount(OutboxCommitDomainEvent event) {
-        return jdbc.queryForObject("select count(*) from " + EVENTS + " where payload::text like ?",
-                Integer.class, "%" + event.id() + "%");
-    }
-
-    private ConsumerRecord<String, String> awaitKafkaEvent(OutboxCommitDomainEvent event, String topic) {
-        ConsumerRecord<String, String> record = KafkaTestMessages.await(bootstrapServers, topic, item -> item.value().contains(event.id().toString()));
-        assertEquals(event.getKey(), record.key());
-        assertEquals(OutboxCommitDomainEvent.class.getName(), KafkaTestMessages.header(record, "__TypeId__"));
-        assertEquals("KAFKA_AFTER_COMMIT", KafkaTestMessages.header(record, "source"));
-        return record;
+                Integer.class, id);
     }
 
     private record UnregisteredEvent(UUID id) implements DomainEvent {

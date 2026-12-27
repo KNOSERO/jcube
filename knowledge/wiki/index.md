@@ -38,6 +38,8 @@ bezpośrednio na aktualnym kodzie i dokumentacji; strony o wzorcu cytują
   [przewodnik komunikacji Event](../../docs/libraries/event/communication.md).
 - [Konfiguracja modułów testowych](concepts/test-module-reference.md) — profile
   i kontenery.
+- [Strategia testowania](concepts/testing-strategy.md) — równoległość i
+  izolacja tematów Kafka w testach Event.
 - [Granice i zależności bibliotek](concepts/module-boundaries.md) — kontrakty w
   `common`/`api`, pakowanie common w API i implementacje w `core`.
 - [Zasady rozwoju repozytorium](concepts/repository-engineering-rules.md) —

@@ -747,3 +747,15 @@ dostępne jako zależności projektowe w testach repozytorium.
 
 Uproszczono nazwy konfiguracji, repozytorium i modeli zapytań Search.
 Zaktualizowano importy, testy i dokumentację.
+
+## [2026-03-19] testy | Izolacja tematów Event i Outbox
+
+Rozdzielono tematy testowe Kafka i Outbox. Test odrzucenia zdarzenia bez
+`@Event` sprawdza wyjątek i brak wpisu Outbox. Testy integracyjne wymagają
+działającego Dockera.
+
+## [2026-03-19] testy | Czytelność testów Outbox
+
+Uproszczono testy publikacji commit i rollback, wydzielono sprawdzanie
+wiadomości i konfigurację integracji. Recovery i blokady sprawdza osobna klasa
+w pakiecie Outbox. Pełny zestaw Event przeszedł 56 testów.

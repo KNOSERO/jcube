@@ -7,6 +7,6 @@ import com.ravcube.jcube.event.EventType;
 
 import java.util.UUID;
 
-@Event(topic = "kafka.event", type = EventType.OUTBOX, phase = EventPhase.COMMIT)
+@Event(topic = "outbox.event", type = EventType.OUTBOX, phase = EventPhase.COMMIT)
 public record OutboxCommitDomainEvent(UUID id, String message) implements DomainEvent {
 }
