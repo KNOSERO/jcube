@@ -759,3 +759,8 @@ działającego Dockera.
 Uproszczono testy publikacji commit i rollback, wydzielono sprawdzanie
 wiadomości i konfigurację integracji. Recovery i blokady sprawdza osobna klasa
 w pakiecie Outbox. Pełny zestaw Event przeszedł 56 testów.
+
+## [2026-03-19] ci | Tagowanie po scaleniu do release
+
+Workflow uwzględnia gałąź docelową release, zachowując obsługę PR z release.
+Dodano test warunku i wyboru nazwy gałęzi wydania.
