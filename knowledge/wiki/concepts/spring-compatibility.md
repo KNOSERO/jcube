@@ -2,8 +2,8 @@
 
 ## Publikacja
 
-[BOM JCube](../../../bom/build.gradle.kts) obejmuje wszystkie publikowane
-moduły `lib` i `test`. Moduł `test:common` pozostaje osobną biblioteką testową. Wersja pochodzi z `releaseVersion`, tej samej właściwości,
+[BOM JCube](../../../bom/build.gradle.kts) obejmuje publikowane
+moduły `lib`. Moduły `test` pozostają wewnętrzne. Wersja pochodzi z `releaseVersion`, tej samej właściwości,
 której używa [publikacja GitHub Packages](../../../.github/workflows/github-packages.yml).
 Klient importuje `com.ravcube.jcube:bom` raz i dodaje artefakty bibliotek
 bez wersji. Przykłady Gradle i Maven są w

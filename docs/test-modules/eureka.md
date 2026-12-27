@@ -6,24 +6,9 @@ Uruchamia usługę Eureka na potrzeby testów integracyjnych. Użyj z bibliotek�
 
 ~~~kotlin
 dependencies {
-    testImplementation("com.ravcube.jcube.test:eureka")
+    testImplementation(project(":test:eureka"))
 }
 ~~~
-
-<details>
-<summary>Maven</summary>
-
-~~~xml
-<dependency>
-  <groupId>com.ravcube.jcube.test</groupId>
-  <artifactId>eureka</artifactId>
-  <scope>test</scope>
-</dependency>
-~~~
-
-</details>
-
-Wersję ustala [BOM JCube](../index.md).
 
 ## Profil i test
 

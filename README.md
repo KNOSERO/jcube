@@ -91,7 +91,7 @@ Wynik budowy dokumentacji znajdziesz w `docs-site/build/`.
 
 - [lib](lib) — biblioteki produkcyjne.
 - [bom](bom) — wspólne wersje artefaktów JCube.
-- [test](test) — publikowane moduły testowe.
+- [test](test) — wewnętrzne moduły testowe.
 - [docs](docs) — źródła dokumentacji publicznej.
 - [knowledge](knowledge/wiki/index.md) — szczegóły techniczne i decyzje projektowe.
 

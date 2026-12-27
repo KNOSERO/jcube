@@ -42,6 +42,18 @@ class CentralBundleTest(unittest.TestCase):
                 self.assertEqual(b"signature", bundle.read(name + ".asc"))
                 self.assertEqual(hashlib.sha1(b".jar").hexdigest().encode(), bundle.read(name + ".sha1"))
 
+    def test_rejects_test_publications(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            bom = root / "com/ravcube/jcube/bom/3.0.0/bom-3.0.0.pom"
+            bom.parent.mkdir(parents=True)
+            bom.touch()
+            test = root / "com/ravcube/jcube/test/redis/3.0.0/redis-3.0.0.pom"
+            test.parent.mkdir(parents=True)
+            test.touch()
+            with self.assertRaisesRegex(ValueError, "Test modules cannot be published"):
+                central.prepare(root, "3.0.0", root / "output.zip")
+
     def test_rejects_missing_sources(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

@@ -47,8 +47,6 @@ dependencies {
     implementation("com.ravcube.jcube:eureka")
     implementation("com.ravcube.jcube:search")
     implementation("com.ravcube.jcube:security")
-    testImplementation("com.ravcube.jcube.test:redis")
-    testImplementation("com.ravcube.jcube.test:postgresql")
     add(expectedSpring.name, platform("org.springframework.boot:spring-boot-dependencies:$boot"))
     add(expectedSpring.name, "org.springframework:spring-context")
 }

@@ -6,24 +6,9 @@ Uruchamia usługę Keycloak na potrzeby testów integracyjnych. Możesz go uży�
 
 ~~~kotlin
 dependencies {
-    testImplementation("com.ravcube.jcube.test:keycloak")
+    testImplementation(project(":test:keycloak"))
 }
 ~~~
-
-<details>
-<summary>Maven</summary>
-
-~~~xml
-<dependency>
-  <groupId>com.ravcube.jcube.test</groupId>
-  <artifactId>keycloak</artifactId>
-  <scope>test</scope>
-</dependency>
-~~~
-
-</details>
-
-Wersję ustala [BOM JCube](../index.md).
 
 ## Profil i test
 

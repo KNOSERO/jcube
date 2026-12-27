@@ -6,24 +6,9 @@ Uruchamia usługę Redis na potrzeby testów integracyjnych. Użyj z biblioteką
 
 ~~~kotlin
 dependencies {
-    testImplementation("com.ravcube.jcube.test:redis")
+    testImplementation(project(":test:redis"))
 }
 ~~~
-
-<details>
-<summary>Maven</summary>
-
-~~~xml
-<dependency>
-  <groupId>com.ravcube.jcube.test</groupId>
-  <artifactId>redis</artifactId>
-  <scope>test</scope>
-</dependency>
-~~~
-
-</details>
-
-Wersję ustala [BOM JCube](../index.md).
 
 ## Profil i test
 

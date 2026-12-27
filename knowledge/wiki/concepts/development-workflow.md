@@ -35,7 +35,8 @@ modułów jest dostępna jako `:lib:verifyLibraryStructure` i jest również cz�
 [`lib/build.gradle.kts`](../../../lib/build.gradle.kts) ustawia wspólne
 parametry i testy bibliotek. [Kontrola struktury](../../../gradle/library-structure.gradle.kts)
 oraz [publikacja Maven](../../../gradle/library-publishing.gradle.kts) mają
-osobne skrypty. Skrypt publikacji jest stosowany do modułów `java-library`.
+osobne skrypty. Skrypt publikacji jest stosowany do bibliotek produkcyjnych. Moduły `test:*`
+nie są publikowane.
 
 ## Dokumentacja publiczna
 

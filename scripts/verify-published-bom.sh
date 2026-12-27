@@ -46,18 +46,10 @@ for build in Path("lib").glob("*/build.gradle.kts"):
             entry = source.relative_to(sources).with_suffix(".class").as_posix()
             assert entry in entries, f"Brak {entry} w {jar}"
 
-test_modules = {"awaitility", "common", "elasticsearch", "eureka", "kafka",
-                "keycloak", "postgresql", "redis"}
-managed_tests = {
-    dep.findtext("m:artifactId", namespaces=ns)
+assert not any(
+    dep.findtext("m:groupId", namespaces=ns) == "com.ravcube.jcube.test"
     for dep in dependencies
-    if dep.findtext("m:groupId", namespaces=ns) == "com.ravcube.jcube.test"
-}
-assert test_modules <= managed_tests, f"Brak modułów testowych w BOM: {test_modules - managed_tests}"
-for module in test_modules:
-    directory = repo / f"com/ravcube/jcube/test/{module}/1.2.3"
-    assert (directory / f"{module}-1.2.3.pom").is_file(), f"Brak POM: {module}"
-    assert (directory / f"{module}-1.2.3.jar").is_file(), f"Brak JAR: {module}"
+), "BOM nie może zawierać modułów testowych"
 print(f"Sprawdzono {len(poms)} POM")
 PY
 
