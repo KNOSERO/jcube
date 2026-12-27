@@ -30,8 +30,8 @@ pól, metod, kolekcji ani przypadkowej liczby wywołań współpracowników.
   `HttpClient`, który obsługuje otwarte strumienie odpowiedzi.
 - **Adapter zewnętrzny** — moduł `test:*` i Testcontainers, gdy zachowanie
   usługi ma znaczenie: serializacja, połączenie, transakcja, retry lub routing.
-- **Stream** — `stream:core` pokrywa routing, limity i współbieżność rejestru;
-  `stream:api` sprawdza realny przepływ HTTP → `RefreshNotifier` → commit
+- **Stream** — testy jednostkowe pokrywają routing, limity i współbieżność rejestru;
+  test integracyjny sprawdza realny przepływ HTTP → `RefreshNotifier` → commit
   transakcji → Redis Pub/Sub → listener → SSE, także między dwiema instancjami.
 
 Mocki nie są domyślną metodą w testach API, HTTP, SSE, event, messaging,
@@ -83,5 +83,5 @@ a moduł outbox sam rejestruje connector.
 - [Test common](../../../docs/test-modules/common.md)
 - [Awaitility](../../../docs/test-modules/awaitility.md)
 - [Stream](../../../docs/libraries/stream.md)
-- [Integracja HTTP Idempotency](../../../lib/idempotency/core/src/test/java/com/ravcube/jcube/lib/idempotency/IdempotencyWebIntegrationTest.java)
-- [Integracja HTTP Security](../../../lib/security/core/src/test/java/com/ravcube/jcube/lib/security/test/SecurityApiContainerIntegrationTest.java)
+- [Integracja HTTP Idempotency](../../../lib/security/src/test/java/com/ravcube/jcube/lib/idempotency/IdempotencyWebIntegrationTest.java)
+- [Integracja HTTP Security](../../../lib/security/src/test/java/com/ravcube/jcube/lib/security/test/SecurityApiContainerIntegrationTest.java)

@@ -12,21 +12,14 @@ Stream rozsyła lekkie sygnały o zmianie zasobu przez Redis Pub/Sub. Każda
 instancja subskrybuje wspólny kanał usługi i przekazuje sygnał do własnych
 połączeń SSE. Redis służy tu jako transport wiadomości, nie magazyn `CacheStore`.
 
-## Właścicielstwo modułów
+## Odpowiedzialność pakietów
 
-- `stream:common` — neutralny kontrakt odświeżenia i port
-  `RefreshNotifier`.
-- `stream:api` — fasada konsumencka, która dołącza własny `stream:core`.
-- `stream:core` — HTTP/SSE, subskrypcje, routing, podstawowe limity, cleanup i
-  obsługa refreshu przez port Pub/Sub.
-- `pubsub:common` — kontrakty publikowania i obsługi wiadomości.
-- `pubsub:api` — fasada kompozycyjna Pub/Sub.
-- `pubsub:core` — Redis publisher i listener container.
-- `cache:common` — kontrakt przechowywania wartości `CacheStore`.
-- `cache:core` — implementacje magazynu pamięciowego i Redis.
-- `event:*` — osobny mechanizm zdarzeń; Stream nie używa go do refreshy SSE.
+- Stream — kontrakty odświeżenia, HTTP/SSE, subskrypcje, routing i limity.
+- Pakiet `com.ravcube.jcube.lib.pubsub` w module Stream — kontrakty publikowania i obsługi wiadomości oraz adapter Redis.
+- Cache — kontrakt `CacheStore` i implementacje pamięciowa oraz Redis.
+- Event — osobny mechanizm zdarzeń. Stream nie używa go do refreshy SSE.
 
-Aplikacja importuje `StreamApiConfiguration` i `LoggerConfiguration`.
+Aplikacja importuje `StreamConfiguration` i `LoggerConfiguration`.
 Stream nie używa Event do transportu refreshy SSE.
 
 ## Przepływ od zmiany do klienta
@@ -35,7 +28,7 @@ Stream nie używa Event do transportu refreshy SSE.
 sequenceDiagram
   participant HTTP as HTTP/API
   participant TX as Transakcja Spring
-  participant B as PubSubPublisher
+  participant B as Publisher
   participant R as Redis Pub/Sub
   participant P as Pod serwisu
   participant SSE as Lokalny registry SSE
@@ -59,10 +52,10 @@ przez REST po reconnect.
 - Wiadomość jest tylko wskazówką do pobrania aktualnego stanu, nie historią zmian.
 - Wszystkie pody usługi używają kanału `ravcube:stream:refresh:<service-name>`.
 - Publikacja po commit jest best-effort; po reconnect klient odczytuje REST.
-- Test API obejmuje HTTP, prawdziwą granicę transakcji, Redis Testcontainer,
-  listener i klienta SSE; testy `stream:core` nie obejmują tych adapterów.
+- Test integracyjny obejmuje HTTP, prawdziwą granicę transakcji, Redis Testcontainer,
+  listener i klienta SSE; testy jednostkowe nie obejmują tych adapterów.
 
-W `stream:core` kod jest podzielony tematycznie na `domain` (modele Kotlin),
+Kod Stream jest podzielony tematycznie na `domain` (modele Kotlin),
 `web` (HTTP) oraz pakiety `config`, `pubsub` i `sse`. Nie ma osobnych warstw
 `infrastructure` ani `application`: kontroler i adapter Pub/Sub delegują
 bezpośrednio do registry, bo nie ma przypadku użycia wymagającego orkiestracji.

@@ -3,8 +3,7 @@
 ## Publikacja
 
 [BOM JCube](../../../bom/build.gradle.kts) obejmuje wszystkie publikowane
-moduły `lib` i `test`. Źródła `lib:*:common` są częścią API,
-a moduł `test:common` pozostaje osobną biblioteką testową. Wersja pochodzi z `releaseVersion`, tej samej właściwości,
+moduły `lib` i `test`. Moduł `test:common` pozostaje osobną biblioteką testową. Wersja pochodzi z `releaseVersion`, tej samej właściwości,
 której używa [publikacja GitHub Packages](../../../.github/workflows/github-packages.yml).
 Klient importuje `com.ravcube.jcube:bom` raz i dodaje artefakty bibliotek
 bez wersji. Przykłady Gradle i Maven są w
@@ -30,9 +29,9 @@ aplikacja może użyć `enforcedPlatform`, jeżeli wymaga dokładnego wyboru BOM
 
 ## Opcjonalne integracje
 
-[Cache](../../../lib/cache/core/build.gradle.kts) i
-[Pub/Sub](../../../lib/pubsub/core/build.gradle.kts) pobierają Spring Data Redis,
-a [Event](../../../lib/event/core/build.gradle.kts) i jego API pobierają Spring
+[Cache](../../../lib/cache/build.gradle.kts) i
+[Stream](../../../lib/stream/build.gradle.kts) pobierają Spring Data Redis,
+a [Event](../../../lib/event/build.gradle.kts) pobiera Spring
 Kafka przez `implementation`. Serwer Redis, broker Kafka i konfigurację połączeń
 zapewnia aplikacja. W Boot 4 autokonfiguracja Kafka wymaga modułu Boot opisanego
 poniżej.
@@ -64,7 +63,7 @@ Konfiguracja kontenerów działa przez listener zdarzenia przygotowania
 Kotlin kompiluje kod z poziomem języka i API 2.1. Testy RestAssured używają
 Jacksona 2, a testy Elasticsearch wybierają obraz dla wersji Boot.
 
-Integracja Blaze z Hibernate zależy od wersji Hibernate. [Data core](../../../lib/data/core/build.gradle.kts)
+Integracja Blaze z Hibernate zależy od wersji Hibernate. [Data core](../../../lib/data/build.gradle.kts)
 wybiera integrację 6.2 dla Boot 3 i 7.2 dla Boot 4 przy budowaniu projektu. Domyślna
 publikacja Boot 4.2 zawiera integrację 7.2. Klient Boot 3 musi wykluczyć
 `com.blazebit:blaze-persistence-integration-hibernate-7.2` ze wszystkich

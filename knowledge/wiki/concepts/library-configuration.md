@@ -20,18 +20,18 @@ Redis serializuje wartości przez mechanizm JDK, a replace sprawdza poprzednią
 wartość w transakcji Redis. Odrzucona transakcja `WATCH`/`EXEC` zwraca `false`,
 więc wywołujący może ponowić zmianę po odczytaniu aktualnej wartości. TTL jest
 przekazywany jako `Duration`.
-[Test kolizji](../../../lib/cache/core/src/test/java/com/ravcube/jcube/lib/cache/RedisCacheStoreTest.java)
+[Test kolizji](../../../lib/cache/src/test/java/com/ravcube/jcube/lib/cache/RedisCacheStoreTest.java)
 sprawdza zmianę klucza podczas transakcji.
 Konfiguracja połączenia korzysta z `spring.data.redis.*` i ustawień
 `ravcube.redis.*`.
 
-[Pub/Sub](../../../lib/pubsub) przekazuje tekst aktywnym subskrybentom.
-`PubSubMessageHandler.channel()` wskazuje kanał, a `onMessage` odbiera tekst.
+[Pub/Sub](../../../lib/stream/src/main/java/com/ravcube/jcube/lib/pubsub) przekazuje tekst aktywnym subskrybentom.
+`MessageHandler.channel()` wskazuje kanał, a `onMessage` odbiera tekst.
 Redis nie przechowuje wiadomości dla rozłączonych odbiorców.
 
 ## Idempotency
 
-[Idempotency](../../../lib/idempotency) wybiera magazyn oparty na `CacheStore`,
+[Idempotency](../../../lib/security/src/main/java/com/ravcube/jcube/lib/idempotency) wybiera magazyn oparty na `CacheStore`,
 gdy bean jest dostępny. W przeciwnym razie używa magazynu w pamięci.
 `ravcube.idempotency.key-prefix` zmienia prefiks kluczy. Powtórzenie z inną
 treścią jest odrzucane na podstawie odcisku żądania. Dla wielu instancji
@@ -53,11 +53,10 @@ oraz zagnieżdżone pola.
 
 ## Security i Eureka
 
-[Security](../../../lib/security) w profilu `keycloak` ustawia filtr JWT,
-który kopiuje role i atrybuty do `SecurityContext` na czas żądania.
-Adres realm i klienta ustawiają `ravcube.keycloak.issuer-uri` i
-`ravcube.keycloak.client-id`. Ścieżkę operacji logowania zmienia
-`ravcube.security.auth.path`.
+[Security](../../../lib/security) udostępnia po imporcie `SecurityConfiguration`
+łańcuch JWT i kontekst żądania. Adres wystawcy ustawia aplikacja przez
+`spring.security.oauth2.resourceserver.jwt.issuer-uri`. Biblioteka nie udostępnia
+endpointów logowania ani klienta dostawcy tożsamości.
 
 [Eureka](../../../lib/eureka) mapuje `ravcube.eureka.default-zones`,
 `ravcube.eureka.app-name` oraz ustawienia odświeżania rejestru i dzierżawy
@@ -65,13 +64,12 @@ na konfigurację klienta Spring Cloud. Profil `eureka` aktywuje ustawienia.
 
 ## Odporność i logowanie
 
-[Odporność](../../../lib/fault-tolerance) ustawia wartości domyślne
+[Odporność](../../../lib/security/src/main/resources/application-fault-tolerance.yml) ustawia wartości domyślne
 Resilience4j i integrację OpenFeign. Profil `fault-tolerance` udostępnia progi
 pod `ravcube.fault-tolerance.circuitbreaker.*`, m.in. rozmiar okna,
 minimalną liczbę wywołań, próg błędów i czas otwarcia.
 
-[Logger](../../../lib/logger) udostępnia `LoggerFactory` i `Logger` w
-`common`. `LoggerConfiguration` rejestruje adapter Spring Commons Logging.
+[Logger](../../../lib/logger) udostępnia `LoggerFactory` i `Logger`. `LoggerConfiguration` rejestruje adapter Spring Commons Logging.
 Moduły korzystające z kontraktu nie muszą wybierać adaptera.
 
 Przepływ transakcji, ustawienia Kafka Connect, odzyskiwanie prób i ograniczenia
