@@ -27,4 +27,4 @@ ravcube:
 
 Konfiguracja encji dostarcza mapowanie tabel. Zapewnij tabele i schemat w bazie przed uruchomieniem produkcji. Nie używaj `ddl-auto=create-drop` na produkcji.
 
-Dla rollback zarejestruj publisher rozszerzający `DefaultKafkaOutboxRollbackPublisher`. Mechanizm odzyskiwania sprawdza niedokończone próby po upływie ustawionego czasu.
+Dla rollback ustaw `phase = EventPhase.ROLLBACK` w adnotacji `@Event` z typem `OUTBOX`. Mechanizm odzyskiwania sprawdza niedokończone próby po upływie ustawionego czasu.

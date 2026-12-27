@@ -4,22 +4,9 @@ Moduł udostępnia `Eventually` do sprawdzania wyników operacji asynchronicznyc
 
 ~~~kotlin
 dependencies {
-    testImplementation("com.ravcube.jcube.test:awaitility")
+    testImplementation(project(":test:awaitility"))
 }
 ~~~
-
-<details>
-<summary>Maven</summary>
-
-~~~xml
-<dependency>
-  <groupId>com.ravcube.jcube.test</groupId>
-  <artifactId>awaitility</artifactId>
-  <scope>test</scope>
-</dependency>
-~~~
-
-</details>
 
 ~~~java
 import com.ravcube.jcube.test.awaitility.Eventually;

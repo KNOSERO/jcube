@@ -3,7 +3,6 @@ name: Tag merged release
 on:
   pull_request:
     types: [closed]
-    branches: [master]
 
 permissions:
   contents: write
@@ -26,9 +25,30 @@ jobs:
           fetch-depth: 0
 
       - name: Create release tag
+        id: tag
         env:
           RELEASE_BRANCH: ${{ github.event.pull_request.head.ref }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          python3 scripts/release-version.py create "$RELEASE_BRANCH"
+          tag=$(python3 scripts/release-version.py create "$RELEASE_BRANCH")
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ steps.tag.outputs.tag }}
+          TARGET_BRANCH: ${{ github.event.pull_request.base.ref }}
+        run: |
+          if prerelease=$(gh release view "$RELEASE_TAG" --json isPrerelease --jq .isPrerelease 2>/dev/null); then
+            if [[ "$TARGET_BRANCH" == "master" && "$prerelease" == "true" ]]; then
+              gh release edit "$RELEASE_TAG" --prerelease=false --latest
+            else
+              echo "GitHub release $RELEASE_TAG already exists."
+            fi
+          elif [[ "$TARGET_BRANCH" == "master" ]]; then
+            gh release create "$RELEASE_TAG" --verify-tag --title "$RELEASE_TAG" --generate-notes --latest
+          else
+            gh release create "$RELEASE_TAG" --verify-tag --title "$RELEASE_TAG" --generate-notes --prerelease --latest=false
+          fi

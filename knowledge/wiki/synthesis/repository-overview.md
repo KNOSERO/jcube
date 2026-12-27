@@ -35,21 +35,12 @@ modułów potwierdzaj w [`settings.gradle.kts`](../../../settings.gradle.kts).
 Szczegóły implementacji oraz zachowania sprawdzaj w kodzie i testach danego
 modułu.
 
-## Granice warstw
+## Granice bibliotek
 
-`common` utrzymuje neutralne, stabilne kontrakty, `core` implementuje
-zachowanie i adaptery techniczne, a `api` składa warstwy dla aplikacji
-korzystającej z biblioteki. Nie każda biblioteka ma wszystkie trzy warstwy;
-istnieją również moduły jedno- i dwuwarstwowe. Szczegóły opisuje
-[polityka granic](../concepts/module-boundaries.md).
-
-## Ważne obserwacje
-
-- Cache, Event, Logger i Stream rozdzielają neutralne kontrakty (`common`),
-  publiczne kontrakty (`api`) i implementacje (`core`). Moduły `core` eksportują
-  kontrakty; `api` nie zależy od `core`.
-- Search umieszcza publiczne kontrakty zależne od Elasticsearch w `api`, a
-  repozytorium i konfigurację w `core`, które eksportuje API.
+Każda biblioteka jest pojedynczym projektem Gradle i publikuje jeden JAR pod
+`com.ravcube.jcube:<nazwa>`. Kontrakty, konfiguracje Spring i implementacje
+znajdują się w standardowym katalogu źródeł. Szczegóły zależności opisują
+[granice bibliotek](../concepts/module-boundaries.md).
 
 ## Powiązane strony
 

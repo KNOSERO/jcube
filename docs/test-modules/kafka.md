@@ -6,24 +6,9 @@ Uruchamia usługę Kafka na potrzeby testów integracyjnych. Użyj z biblioteką
 
 ~~~kotlin
 dependencies {
-    testImplementation("com.ravcube.jcube.test:kafka")
+    testImplementation(project(":test:kafka"))
 }
 ~~~
-
-<details>
-<summary>Maven</summary>
-
-~~~xml
-<dependency>
-  <groupId>com.ravcube.jcube.test</groupId>
-  <artifactId>kafka</artifactId>
-  <scope>test</scope>
-</dependency>
-~~~
-
-</details>
-
-Wersję ustala [BOM JCube](../getting-started/index.md).
 
 ## Profil i test
 

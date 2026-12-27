@@ -37,44 +37,26 @@ mają tłumaczyć wejście i delegować; nie powinny przejmować polityk bizneso
 
 ## Granice modułów
 
-W rodzinie trójmodułowej:
+Każda biblioteka ma jeden projekt Gradle w `lib/<nazwa>` i publikuje jeden
+JAR jako `com.ravcube.jcube:<nazwa>`. Źródła umieszczaj w `src/main`, a testy
+w `src/test`. Dobieraj pakiety do odpowiedzialności. Podział na osobne moduły
+api, core i common nie jest wymagany.
 
-- `common` zawiera publiczne kontrakty neutralne transportowo; nie zależy od
-  własnego `core` ani `api` i nie zawiera implementacji Spring, Kafka, HTTP,
-  persistence ani transportu.
-- `api` jest publiczną fasadą kompozycyjną; eksportuje własne `common` przez
-  źródła w swoim JAR i pobiera własne `core` przez `implementation(...)` lub `api(...)`.
-- `core` zawiera implementację i adaptery; pobiera własne `common` przez
-  `compileOnly(...)`. Klasy common dostarcza API. Unikaj cykli zależności.
-- Modułów `lib:*:common` nie publikujemy osobno. Konfiguracja w `lib` dołącza
-  ich źródła do API, a BOM pomija te moduły.
+Publiczne kontrakty i konfiguracje Spring zachowuj jako stabilne API.
+Implementacje ukrywaj przez widoczność pakietową, gdy współpraca klas na to pozwala.
+Java egzekwuje tę widoczność w obrębie pakietu.
 
-Używaj `implementation(...)` dla zależności produkcyjnych, również obcych API
-i bibliotek zewnętrznych. Gdy typ zależności jest częścią publicznej sygnatury
-lub publicznej hierarchii klas, stosuj `api(...)`. Data i Event eksportują
-własne core ze względu na publiczne typy. Obce moduły core dodawaj w testach.
-Konsument deklaruje API używanych rodzin. Implementacje są pobierane
-przechodnio.
+Używaj `implementation(...)` dla zależności produkcyjnych. Gdy typ zależności
+jest częścią publicznej sygnatury lub hierarchii klas, stosuj `api(...)`.
+Unikaj cykli między bibliotekami. Konsument dodaje potrzebne artefakty i importuje BOM.
 
-Biblioteki
-jednomodułowe są właściwe, gdy podział tworzyłby puste warstwy. Istniejące
-biblioteki dwumodułowe zachowują obecny kontrakt do dedykowanej migracji. Jeśli
-dwa moduły mogą posiadać zmianę, wybierz ten bliższy stabilnemu kontraktowi.
+### Zmiana biblioteki
 
-### Obowiązkowy przebieg zmiany biblioteki
-
-1. Zapisz krótko role `common`, `core` i `api` w rodzinie; zaznacz brakujące
-   warstwy, gdy rodzina jest jedno- lub dwumodułowa.
-2. Przed przeniesieniem typu publicznego wyszukaj importy produkcyjne i testowe.
-3. Określ, czy typ jest kontraktem, implementacją, konfiguracją kompozycji czy
-   publicznym punktem rozszerzeń.
-4. Zmień zależności Gradle przed kodem produkcyjnym.
-5. Dodaj lub zaktualizuj test granicy konsumenta przez moduł `api`, którego
-   używa aplikacja. Sprawdź również zależności opublikowane w POM i metadanych Gradle.
-6. Uruchom `./gradlew :lib:verifyLibraryStructure` przed testami modułów.
-   Zadanie jest też częścią `check` bibliotek.
-7. Uruchom najwęższe testy, następnie pełny `check`; nie uznawaj zmiany za
-   zakończoną, jeśli weryfikacja jest czerwona.
+1. Sprawdź użycia publicznych typów przed ich przeniesieniem.
+2. Zaktualizuj zależności Gradle i testy publicznego zachowania.
+3. Uruchom `./gradlew :lib:verifyLibraryStructure`, następnie testy zmienionej
+   biblioteki i pełny `check`.
+4. Sprawdź POM i metadane Gradle opublikowanej biblioteki.
 
 ## Języki
 
@@ -145,20 +127,18 @@ Springa, chyba że biblioteka jest wprost integracją Spring.
 
 ## Logowanie
 
-Biblioteki reusable korzystają z kontraktów `lib:logger:common` podczas kompilacji; backend należy do
-`lib:logger:core`, który eksportuje kontrakt Logger. Moduł Logger API pobiera domyślny backend przechodnio. Nie importuj bezpośrednio SLF4J,
-Logback ani Commons Logging do kodu domenowego, aplikacyjnego, Stream lub Event.
+Biblioteki korzystają z kontraktów `Logger` i `LoggerFactory` biblioteki Logger.
+`LoggerConfiguration` rejestruje domyślny backend. Nie importuj bezpośrednio
+SLF4J, Logback ani Commons Logging do kodu domenowego, aplikacyjnego, Stream lub Event.
 Loguj kontekst techniczny i błędy; nie loguj payloadów biznesowych, tokenów,
 nagłówków autoryzacyjnych ani pełnych obiektów zdarzeń. Zmiana zachowania
 operacyjnego logów wymaga aktualizacji odpowiedniej dokumentacji.
 
 ## Granica Stream/Event
 
-- `stream:common` utrzymuje neutralny kontrakt refreshu i błędy integracji.
-- `stream:core` odpowiada za subskrypcje, routing, limity, cleanup i
-  serializację SSE oraz integrację z portem Pub/Sub.
-- `pubsub:core` zawiera adapter Redis; Stream używa `pubsub:api`.
-- `stream:api` jest fasadą konsumencką. Pobiera `stream:core` przechodnio.
+- Stream udostępnia kontrakt refreshu i błędy integracji oraz obsługuje
+  subskrypcje, routing, limity, cleanup i serializację SSE.
+- Pub/Sub zawiera adapter Redis używany przez Stream.
 - Refresh między instancjami korzysta z Redis Pub/Sub; `CacheStore` pozostaje
   magazynem klucz-wartość, a Event osobnym mechanizmem zdarzeń.
 - Refresh niesie nazwę zasobu, ID i wersję źródłową, bez payloadu biznesowego.
@@ -171,5 +151,5 @@ operacyjnego logów wymaga aktualizacji odpowiedniej dokumentacji.
 - [Strategia testów](testing-strategy.md)
 - [Proces rozwoju](development-workflow.md)
 - [Granica Event i Stream](stream-event-boundary.md)
-- [Getting Started](../../../docs/getting-started/index.md)
+- [Getting Started](../../../docs/index.md)
 - [Dokumentacja bibliotek](../../../docs/index.md)

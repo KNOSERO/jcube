@@ -35,7 +35,8 @@ modułów jest dostępna jako `:lib:verifyLibraryStructure` i jest również cz�
 [`lib/build.gradle.kts`](../../../lib/build.gradle.kts) ustawia wspólne
 parametry i testy bibliotek. [Kontrola struktury](../../../gradle/library-structure.gradle.kts)
 oraz [publikacja Maven](../../../gradle/library-publishing.gradle.kts) mają
-osobne skrypty. Skrypt publikacji jest stosowany do modułów `java-library`.
+osobne skrypty. Skrypt publikacji jest stosowany do bibliotek produkcyjnych. Moduły `test:*`
+nie są publikowane.
 
 ## Dokumentacja publiczna
 
@@ -43,7 +44,7 @@ Przewodniki są w `docs/`, a nawigacja w `docs-site/sidebars.js`. Biblioteki
 opisuj w `docs/libraries/`, moduły testowe w `docs/test-modules/`, a orientację
 w `docs/getting-started/`. Przy zmianie strony aktualizuj sidebar. Używaj
 rzeczywistych nazw modułów, pakietów, właściwości, endpointów, beanów i zdarzeń.
-Publiczny przewodnik opisuje użycie; szczegółowe reguły architektury znajdują
+Strona [Pierwsze kroki](../../../docs/index.md) jest wejściem do instalacji i pierwszego użycia. Publiczny przewodnik opisuje użycie; szczegółowe reguły architektury znajdują
 się w [zasadach rozwoju repozytorium](repository-engineering-rules.md). Główny
 `AGENTS.md` pozostaje krótkim punktem wejścia.
 
@@ -59,7 +60,8 @@ Wersja Mermaid jest przypięta w [package.json](../../../docs-site/package.json)
 a zależności instalowane przez `npm ci` z
 [pliku blokady](../../../docs-site/package-lock.json). Konfiguracja ładuje
 `d3-transition` przed użyciem diagramów. Ręczny workflow buduje stronę
-z wybranego brancha i zapisuje wynik na branchu `documentation`.
+z wybranego brancha, zapisuje wynik na branchu `documentation` i wdraża go
+w GitHub Pages w środowisku `github-pages`.
 
 ## GitHub Actions
 
@@ -77,29 +79,40 @@ CI uruchamia wersje Springa na osobnych runnerach. Każdy build używa
 `--parallel --max-workers=4 --build-cache`. Publikacja GitHub Packages używa
 limitu 8 workerów.
 
-[Workflow tagowania](../../../.github/workflows/release.yml) tworzy wyłącznie
-tag po scaleniu PR z `release/MAJOR.MINOR.PATCH` do `master`. Tag wskazuje
-commit scalenia. Skrypt zwiększa PATCH w danej parze MAJOR.MINOR. Dla
-`release/3.8.0` i istniejącego `v3.8.1` tworzy `v3.8.2`.
+[Workflow wydania](../../../.github/workflows/release.yml) tworzy tag i wydanie
+GitHub po scaleniu PR z `release/MAJOR.MINOR.PATCH`. Tag wskazuje commit scalenia.
+Skrypt zwiększa PATCH w danej parze MAJOR.MINOR. Dla `release/3.8.0`
+i istniejącego `v3.8.1` tworzy `v3.8.2`.
+
+Scalenie do `master` tworzy wydanie oznaczone Latest. Scalenie do innej
+gałęzi tworzy GitHub Pre-release. Oba używają tagów w tym samym formacie
+i wygenerowanych informacji o zmianach. Ponowienie pomija istniejące wydanie
+lub promuje pre-release do Latest, gdy ten sam tag trafia do `master`.
 
 Trzy workflow uruchamia się ręcznie w Actions
 
 1. [Dokumentacja](../../../.github/workflows/documentation.yml) buduje wybrany
-   branch i zapisuje statyczną stronę na branchu `documentation`.
+   branch, zapisuje statyczną stronę na branchu `documentation` i wdraża ją
+   pod adresem [jcube.ravcube.com](https://jcube.ravcube.com).
 2. [GitHub Packages](../../../.github/workflows/github-packages.yml) przyjmuje
    tag, buduje jego commit, publikuje pakiety i zapisuje artefakt Maven Central.
 3. [Maven Central](../../../.github/workflows/maven-central.yml) przyjmuje tag,
    pobiera artefakt z udanego przebiegu GitHub Packages dla tego commita,
    podpisuje pliki i wysyła je do Central Portal bez uruchamiania Gradle.
 
+GitHub Pages wymaga ustawienia źródła GitHub Actions i domeny niestandardowej
+`jcube.ravcube.com` w ustawieniach Pages repozytorium. W DNS ustaw rekord CNAME
+`jcube` wskazujący na `knosero.github.io`. GitHub opisuje konfigurację w
+[przewodniku domen](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
+
 Wersja Maven odpowiada tagowi bez prefiksu `v`. Artefakty Actions mają
 ograniczony czas przechowywania. Po wygaśnięciu trzeba ponownie przygotować
 artefakt w workflow GitHub Packages. Przed ponowieniem publikacji Central
 sprawdź stan wdrożenia w portalu.
 
-Grupa Maven bibliotek produkcyjnych
-ma postać `com.ravcube.jcube.lib.<rodzina>`, a identyfikator artefaktu odpowiada
-modułowi. Moduły bez rodziny używają `com.ravcube.jcube.lib`. BOM ma współrzędne
+Biblioteki produkcyjne mają współrzędne Maven
+`com.ravcube.jcube:<nazwa-biblioteki>`. Pakiety kodu zaczynają się od
+`com.ravcube.jcube.<nazwa>`. BOM ma współrzędne
 `com.ravcube.jcube:bom:<wersja>`. Tag wypchnięty ręcznie nie uruchamia publikacji.
 
 Publikacja GitHub ponawia zadania po wybranych błędach sieciowych. Po błędzie
@@ -110,7 +123,7 @@ Pakiety kodu bibliotek i modułów testowych zaczynają się od
 metadanych Spring i konfiguracji zaufanych pakietów Kafka.
 
 Konfiguracja konsumenta Maven znajduje się w
-[Getting Started](../../../docs/getting-started/index.md). Publikację do Central
+[Getting Started](../../../docs/index.md). Publikację do Central
 konfiguruje [skrypt Gradle](../../../gradle/central-publishing.gradle).
 W ustawieniach GitHub Actions dodaj sekrety `MAVEN_CENTRAL_USERNAME` i
 `MAVEN_CENTRAL_PASSWORD` z tokenu Central Portal oraz `MAVEN_SIGNING_KEY`
@@ -134,4 +147,4 @@ wynik budowania Docusaurusa.
 - [`settings.gradle.kts`](../../../settings.gradle.kts)
 - [`build.gradle.kts`](../../../build.gradle.kts)
 - [Dokumentacja i konfiguracja Docusaurusa](../../../docs-site/sidebars.js)
-- [Getting Started](../../../docs/getting-started/index.md)
+- [Getting Started](../../../docs/index.md)

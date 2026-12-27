@@ -6,11 +6,11 @@ Udostępnia neutralny interfejs logowania z domyślną implementacją Spring.
 
 ~~~kotlin
 dependencies {
-    implementation("com.ravcube.jcube.lib.logger:api")
+    implementation("com.ravcube.jcube:logger")
 }
 ~~~
 
-Wersję ustala [BOM JCube](../getting-started/index.md). W Maven użyj podanych współrzędnych jako `groupId` i `artifactId`.
+Wersję ustala [BOM JCube](../index.md). W Maven użyj podanych współrzędnych jako `groupId` i `artifactId`.
 
 <details>
 <summary>Maven</summary>
@@ -18,8 +18,8 @@ Wersję ustala [BOM JCube](../getting-started/index.md). W Maven użyj podanych 
 ~~~xml
 
 <dependency>
-  <groupId>com.ravcube.jcube.lib.logger</groupId>
-  <artifactId>api</artifactId>
+  <groupId>com.ravcube.jcube</groupId>
+  <artifactId>logger</artifactId>
 </dependency>
 ~~~
 
@@ -28,7 +28,7 @@ Wersję ustala [BOM JCube](../getting-started/index.md). W Maven użyj podanych 
 ## Konfiguracja
 
 ~~~java
-import com.ravcube.jcube.lib.logger.LoggerConfiguration;
+import com.ravcube.jcube.logger.LoggerConfiguration;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
 
@@ -51,8 +51,8 @@ Poziomy logowania ustaw w konfiguracji Spring Boot. Nie przekazuj tokenów ani d
 ## Przykład serwisu
 
 ~~~java
-import com.ravcube.jcube.lib.logger.Logger;
-import com.ravcube.jcube.lib.logger.LoggerFactory;
+import com.ravcube.jcube.logger.Logger;
+import com.ravcube.jcube.logger.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 @Service

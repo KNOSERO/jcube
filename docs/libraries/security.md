@@ -1,16 +1,16 @@
 # Security
 
-Integruje aplikację Spring z Keycloak i zabezpiecza żądania tokenem JWT.
+Zabezpiecza żądania Spring tokenem JWT i udostępnia dane uwierzytelnionego użytkownika. Artefakt zawiera też [Idempotency](idempotency.md) i [Odporność](fault-tolerance.md).
 
 ## Instalacja
 
 ~~~kotlin
 dependencies {
-    implementation("com.ravcube.jcube.lib.security:api")
+    implementation("com.ravcube.jcube:security")
 }
 ~~~
 
-Wersję ustala [BOM JCube](../getting-started/index.md). W Maven użyj podanych współrzędnych jako `groupId` i `artifactId`.
+Wersję ustala [BOM JCube](../index.md). W Maven użyj podanych współrzędnych jako `groupId` i `artifactId`.
 
 <details>
 <summary>Maven</summary>
@@ -18,8 +18,8 @@ Wersję ustala [BOM JCube](../getting-started/index.md). W Maven użyj podanych 
 ~~~xml
 
 <dependency>
-  <groupId>com.ravcube.jcube.lib.security</groupId>
-  <artifactId>api</artifactId>
+  <groupId>com.ravcube.jcube</groupId>
+  <artifactId>security</artifactId>
 </dependency>
 ~~~
 
@@ -28,53 +28,51 @@ Wersję ustala [BOM JCube](../getting-started/index.md). W Maven użyj podanych 
 ## Konfiguracja
 
 ~~~java
-import com.ravcube.jcube.lib.security.config.SecurityApiConfiguration;
+import com.ravcube.jcube.security.SecurityConfiguration;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
 
 @Configuration
-@Import(SecurityApiConfiguration.class)
+@Import(SecurityConfiguration.class)
 class SecurityConfiguration {}
 ~~~
 
-Włącz profil `keycloak` i podaj adres realm oraz identyfikator klienta.
+Skonfiguruj adres wystawcy tokenów OIDC w ustawieniach Spring Security.
 
 ~~~yaml
 spring:
-  profiles:
-    active: keycloak
-ravcube:
-  keycloak:
-    issuer-uri: https://identity.example.com/realms/orders
-    client-id: orders
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: https://identity.example.com/realms/orders
 ~~~
+
+Po zaimportowaniu konfiguracji żądania wymagają tokenu w nagłówku
+`Authorization: Bearer <token>`. Logowanie i odświeżanie tokenów obsługuje
+klient lub dostawca tożsamości.
+
+Jeśli aplikacja definiuje własny `SecurityFilterChain`, konfiguracja domyślna
+wycofuje się. W takim przypadku aplikacja odpowiada również za udostępnienie
+danych w `SecurityContext`.
 
 ## Dane użytkownika
 
 ~~~java
-import com.ravcube.jcube.lib.security.SecurityContext;
+import com.ravcube.jcube.security.SecurityContext;
 
 var roles = SecurityContext.getRoles();
 var claims = SecurityContext.getClaims();
 ~~~
 
-Kontekst jest dostępny podczas obsługi uwierzytelnionego żądania. Domyślna ścieżka logowania to `/auth/login`.
+Kontekst jest dostępny podczas obsługi uwierzytelnionego żądania i jest czyszczony
+po jego zakończeniu. Role pochodzą z authorities Spring Security, domyślnie
+mapowanych ze scope tokenu na uprawnienia `SCOPE_*`.
 
-## Logowanie i odświeżanie
+## Migracja
 
-Klient Keycloak musi mieć włączoną obsługę bezpośrednich grantów dla logowania hasłem. Wyślij żądanie POST z nazwą użytkownika i hasłem.
-
-~~~http
-POST /auth/login
-Content-Type: application/json
-
-{"username":"example","password":"<hasło>"}
-~~~
-
-Odpowiedź zawiera `accessToken` i `refreshToken`. Token dostępu przekaż w nagłówku `Authorization: Bearer <token>`. Do `POST /auth/refresh` oraz `POST /auth/logout` przekaż JSON z polem `refreshToken`.
-
-Ścieżkę bazową zmienisz przez `ravcube.security.auth.path`. Zabezpiecz tokeny przed zapisem w logach.
-
-## Testy integracyjne
-
-- [Keycloak w testach](../test-modules/keycloak.md)
+Zastąp zależności `com.ravcube.jcube:idempotency` i
+`com.ravcube.jcube:fault-tolerance` zależnością `com.ravcube.jcube:security`.
+Importuj `com.ravcube.jcube.security.SecurityConfiguration` zamiast
+`SecurityApiConfiguration`. Idempotencja włącza się przez autokonfigurację
+Spring Boot. Ustawienia odporności nadal wymagają profilu `fault-tolerance`.

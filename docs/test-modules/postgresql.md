@@ -6,24 +6,9 @@ Uruchamia usługę PostgreSQL na potrzeby testów integracyjnych. Użyj z biblio
 
 ~~~kotlin
 dependencies {
-    testImplementation("com.ravcube.jcube.test:postgresql")
+    testImplementation(project(":test:postgresql"))
 }
 ~~~
-
-<details>
-<summary>Maven</summary>
-
-~~~xml
-<dependency>
-  <groupId>com.ravcube.jcube.test</groupId>
-  <artifactId>postgresql</artifactId>
-  <scope>test</scope>
-</dependency>
-~~~
-
-</details>
-
-Wersję ustala [BOM JCube](../getting-started/index.md).
 
 ## Profil i test
 

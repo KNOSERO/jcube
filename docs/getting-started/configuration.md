@@ -1,17 +1,16 @@
 # Konfiguracja aplikacji
 
-Dodaj zależności z [instalacji](index.md). Następnie zaimportuj konfiguracje bibliotek, których używasz. Spring zarejestruje ich beany w kontekście aplikacji.
+Dodaj zależności z [instalacji](../index.md). Następnie zaimportuj konfiguracje bibliotek, których używasz. Spring zarejestruje ich beany w kontekście aplikacji.
 
 ~~~java
-import com.ravcube.jcube.lib.cache.config.CacheApiConfiguration;
-import com.ravcube.jcube.lib.event.config.ConfigKafkaEventListeners;
-import com.ravcube.jcube.lib.event.publisher.ConfigRoutingEventPublisher;
-import com.ravcube.jcube.lib.logger.LoggerConfiguration;
+import com.ravcube.jcube.cache.config.CacheApiConfiguration;
+import com.ravcube.jcube.event.EventConfiguration;
+import com.ravcube.jcube.logger.LoggerConfiguration;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
 
 @Configuration
-@Import({CacheApiConfiguration.class, ConfigRoutingEventPublisher.class, ConfigKafkaEventListeners.class,
+@Import({CacheApiConfiguration.class, EventConfiguration.class,
         LoggerConfiguration.class})
 class JcubeConfiguration {}
 ~~~
@@ -48,12 +47,12 @@ W środowisku produkcyjnym możesz ustawić `SPRING_PROFILES_ACTIVE` i zmienne p
 | --- | --- | --- |
 | [Data](../libraries/data.md) | `BlazeConfig` | bez wymaganego profilu |
 | [Cache](../libraries/cache.md) | `CacheApiConfiguration` | `redis` dla Redis |
-| [Event](../libraries/event.md) | `ConfigRoutingEventPublisher` | `kafka` dla Kafka |
-| [Search](../libraries/search.md) | `SearchApiConfiguration` | `elasticsearch` |
-| [Stream](../libraries/stream.md) | `StreamApiConfiguration`, `LoggerConfiguration` | `stream,redis` |
+| [Event](../libraries/event.md) | `EventConfiguration` | `kafka` dla Kafka |
+| [Search](../libraries/search.md) | `SearchConfiguration` | `elasticsearch` |
+| [Stream](../libraries/stream.md) | `StreamConfiguration`, `LoggerConfiguration` | `stream,redis` |
 | [Logger](../libraries/logger.md) | `LoggerConfiguration` | bez wymaganego profilu |
-| [Security](../libraries/security.md) | `SecurityApiConfiguration` | `keycloak` |
+| [Security](../libraries/security.md) | `SecurityConfiguration` | bez wymaganego profilu |
 
-Idempotency korzysta z autokonfiguracji Spring Boot. Eureka i Odporność dostarczają ustawienia przez profile opisane w ich przewodnikach.
+Idempotency jest częścią Security i korzysta z autokonfiguracji Spring Boot. Eureka i Odporność dostarczają ustawienia przez profile opisane w ich przewodnikach.
 
 Adresy usług, dane dostępowe i pakiety repozytoriów należą do konfiguracji aplikacji. Hasła przechowuj w sekretach środowiska.
