@@ -6,7 +6,7 @@ Udostępnia repozytoria Elasticsearch oraz predykaty wyszukiwania.
 
 ~~~kotlin
 dependencies {
-    implementation("com.ravcube.jcube.lib.search:api")
+    implementation("com.ravcube.jcube:search")
 }
 ~~~
 
@@ -18,8 +18,8 @@ Wersję ustala [BOM JCube](../index.md). W Maven użyj podanych współrzędnych
 ~~~xml
 
 <dependency>
-  <groupId>com.ravcube.jcube.lib.search</groupId>
-  <artifactId>api</artifactId>
+  <groupId>com.ravcube.jcube</groupId>
+  <artifactId>search</artifactId>
 </dependency>
 ~~~
 

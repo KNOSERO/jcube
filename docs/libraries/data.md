@@ -6,7 +6,7 @@ Ułatwia tworzenie repozytoriów JPA, zapytań QueryDSL i widoków Blaze Entity 
 
 ~~~kotlin
 dependencies {
-    implementation("com.ravcube.jcube.lib.data:api")
+    implementation("com.ravcube.jcube:data")
 }
 ~~~
 
@@ -18,8 +18,8 @@ Wersję ustala [BOM JCube](../index.md). W Maven użyj podanych współrzędnych
 ~~~xml
 
 <dependency>
-  <groupId>com.ravcube.jcube.lib.data</groupId>
-  <artifactId>api</artifactId>
+  <groupId>com.ravcube.jcube</groupId>
+  <artifactId>data</artifactId>
 </dependency>
 ~~~
 
