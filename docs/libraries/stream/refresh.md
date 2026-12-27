@@ -25,8 +25,8 @@ Stream sam importuje Pub/Sub. Przy zwykłym zgłaszaniu zmian nie dodajesz osobn
 Wstrzyknij `RefreshNotifier` do serwisu zapisującego dane. Przykład zakłada, że aplikacja ma encję `Order` z identyfikatorem tekstowym, wersją i metodą `changeStatus`, a `OrderRepository` udostępnia operacje Spring Data JPA.
 
 ~~~java
-import com.ravcube.jcube.lib.stream.common.pubsub.RefreshMessage;
-import com.ravcube.jcube.lib.stream.common.pubsub.RefreshNotifier;
+import com.ravcube.jcube.lib.stream.Refresh;
+import com.ravcube.jcube.lib.stream.RefreshNotifier;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -45,7 +45,7 @@ class OrderService {
         var order = orders.findById(id).orElseThrow();
         order.changeStatus(status);
         orders.saveAndFlush(order);
-        refreshNotifier.publish(new RefreshMessage("orders", order.getId(), order.getVersion()));
+        refreshNotifier.publish(new Refresh("orders", order.getId(), order.getVersion()));
     }
 }
 ~~~
@@ -57,7 +57,7 @@ class OrderService {
 ## 3. Co dzieje się po wywołaniu
 
 1. `RefreshNotifier` rejestruje publikację po zatwierdzeniu transakcji.
-2. Po commit adapter serializuje sygnał do JSON i wysyła go przez `PubSubPublisher` do kanału `ravcube:stream:refresh:orders`.
+2. Po commit adapter serializuje sygnał do JSON i wysyła go przez `Publisher` do kanału `ravcube:stream:refresh:orders`.
 3. Redis przekazuje wiadomość wszystkim aktywnym instancjom usługi. Każda instancja Stream odbiera ją przez Pub/Sub.
 4. Każda instancja wysyła zdarzenie SSE `refresh` do swoich klientów subskrybujących `orders/42`.
 5. Klient pobiera aktualny stan, na przykład przez `GET /orders/42`.
