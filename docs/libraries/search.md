@@ -28,7 +28,7 @@ Wersję ustala [BOM JCube](../index.md). W Maven użyj podanych współrzędnych
 ## Konfiguracja
 
 ~~~java
-import com.ravcube.jcube.lib.search.config.SearchApiConfiguration;
+import com.ravcube.jcube.search.config.SearchApiConfiguration;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
 
@@ -52,7 +52,7 @@ ravcube:
 ## Repozytorium
 
 ~~~java
-import com.ravcube.jcube.lib.search.repository.GenericSearchRepository;
+import com.ravcube.jcube.search.repository.GenericSearchRepository;
 
 interface OrderSearchRepository extends GenericSearchRepository<OrderDocument, String> {}
 ~~~

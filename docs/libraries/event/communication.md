@@ -4,9 +4,9 @@ Zaimportuj [EventConfiguration](../event.md). W serwisie wstrzyknij
 `EventPublisher` i publikuj zdarzenia w transakcji.
 
 ~~~java
-import com.ravcube.jcube.lib.event.DomainEvent;
-import com.ravcube.jcube.lib.event.Event;
-import com.ravcube.jcube.lib.event.EventType;
+import com.ravcube.jcube.event.DomainEvent;
+import com.ravcube.jcube.event.Event;
+import com.ravcube.jcube.event.EventType;
 
 @Event(topic = "orders.created", type = EventType.OUTBOX)
 public record OrderCreated(String id) implements DomainEvent {
@@ -15,7 +15,7 @@ public record OrderCreated(String id) implements DomainEvent {
 ~~~
 
 ~~~java
-import com.ravcube.jcube.lib.event.EventListener;
+import com.ravcube.jcube.event.EventListener;
 import org.springframework.stereotype.Component;
 
 @Component

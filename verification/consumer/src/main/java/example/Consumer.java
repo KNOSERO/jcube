@@ -1,10 +1,10 @@
 package example;
 
-import com.ravcube.jcube.lib.cache.CacheStore;
-import com.ravcube.jcube.lib.cache.config.CacheApiConfiguration;
-import com.ravcube.jcube.lib.event.EventPublisher;
-import com.ravcube.jcube.lib.search.config.SearchApiConfiguration;
-import com.ravcube.jcube.lib.security.SecurityConfiguration;
+import com.ravcube.jcube.cache.CacheStore;
+import com.ravcube.jcube.cache.config.CacheApiConfiguration;
+import com.ravcube.jcube.event.EventPublisher;
+import com.ravcube.jcube.search.config.SearchApiConfiguration;
+import com.ravcube.jcube.security.SecurityConfiguration;
 
 final class Consumer {
     static final Class<?>[] CONFIGURATIONS = {

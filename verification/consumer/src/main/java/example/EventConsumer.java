@@ -1,11 +1,11 @@
 package example;
 
-import com.ravcube.jcube.lib.event.DomainEvent;
-import com.ravcube.jcube.lib.event.Event;
-import com.ravcube.jcube.lib.event.EventListener;
-import com.ravcube.jcube.lib.event.EventConfiguration;
-import com.ravcube.jcube.lib.event.EventPublisher;
-import com.ravcube.jcube.lib.outbox.EventOutboxConfiguration;
+import com.ravcube.jcube.event.DomainEvent;
+import com.ravcube.jcube.event.Event;
+import com.ravcube.jcube.event.EventListener;
+import com.ravcube.jcube.event.EventConfiguration;
+import com.ravcube.jcube.event.EventPublisher;
+import com.ravcube.jcube.outbox.EventOutboxConfiguration;
 
 final class EventConsumer implements EventListener<EventConsumer.ExampleEvent> {
     @Event(topic = "example")

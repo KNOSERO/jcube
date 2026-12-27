@@ -28,7 +28,7 @@ Wersję ustala [BOM JCube](../index.md). W Maven użyj podanych współrzędnych
 ## Konfiguracja
 
 ~~~java
-import com.ravcube.jcube.lib.data.config.BlazeConfig;
+import com.ravcube.jcube.data.config.BlazeConfig;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
 
@@ -50,7 +50,7 @@ Skonfiguruj źródło danych Spring Boot. Encja może implementować `EntityClas
 ## Repozytorium
 
 ~~~java
-import com.ravcube.jcube.lib.data.repository.GenericRepository;
+import com.ravcube.jcube.data.repository.GenericRepository;
 
 interface OrderRepository extends GenericRepository<Order, Long> {}
 ~~~

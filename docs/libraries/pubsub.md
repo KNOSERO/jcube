@@ -1,6 +1,6 @@
 # Pub/Sub
 
-Pakiet `com.ravcube.jcube.lib.pubsub` jest częścią modułu [Stream](stream.md). Udostępnia komunikację między instancjami przez Redis.
+Pakiet `com.ravcube.jcube.pubsub` jest częścią modułu [Stream](stream.md). Udostępnia komunikację między instancjami przez Redis.
 
 Rozsyła tekstowe sygnały pomiędzy aktywnymi subskrybentami Redis.
 
@@ -30,7 +30,7 @@ Wersję ustala [BOM JCube](../index.md). W Maven użyj podanych współrzędnych
 ## Konfiguracja
 
 ~~~java
-import com.ravcube.jcube.lib.pubsub.PubSubConfiguration;
+import com.ravcube.jcube.pubsub.PubSubConfiguration;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
 
@@ -55,7 +55,7 @@ long notified = publisher.publish("orders.changed", orderId);
 Zarejestruj odbiorcę jako bean.
 
 ~~~java
-import com.ravcube.jcube.lib.pubsub.MessageHandler;
+import com.ravcube.jcube.pubsub.MessageHandler;
 import org.springframework.stereotype.Component;
 
 @Component

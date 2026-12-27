@@ -1,6 +1,6 @@
 # Outbox
 
-Outbox działa w module `event`, w pakiecie `com.ravcube.jcube.lib.outbox` równoległym do `com.ravcube.jcube.lib.event`. Zapisuje zdarzenia w PostgreSQL. Debezium odczytuje zatwierdzone wpisy i wysyła je do Kafka.
+Outbox działa w module `event`, w pakiecie `com.ravcube.jcube.outbox` równoległym do `com.ravcube.jcube.event`. Zapisuje zdarzenia w PostgreSQL. Debezium odczytuje zatwierdzone wpisy i wysyła je do Kafka.
 
 ## Instalacja
 
@@ -37,9 +37,9 @@ Wersję ustala [BOM JCube](../index.md). W Maven użyj podanych współrzędnych
 Przykład importuje konfiguracje [Event](event.md) i [Logger](logger.md), dlatego deklaruje ich API. Data i pozostałe zależności wykonawcze są pobierane przechodnio. Skonfiguruj źródło danych Spring Boot, Kafka Connect z konektorem PostgreSQL Debezium oraz logiczną replikację PostgreSQL.
 
 ~~~java
-import com.ravcube.jcube.lib.event.EventConfiguration;
-import com.ravcube.jcube.lib.outbox.EventOutboxConfiguration;
-import com.ravcube.jcube.lib.logger.LoggerConfiguration;
+import com.ravcube.jcube.event.EventConfiguration;
+import com.ravcube.jcube.outbox.EventOutboxConfiguration;
+import com.ravcube.jcube.logger.LoggerConfiguration;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
 
@@ -51,9 +51,9 @@ class OutboxConfiguration {}
 ## Zdarzenie
 
 ~~~java
-import com.ravcube.jcube.lib.event.DomainEvent;
-import com.ravcube.jcube.lib.event.Event;
-import com.ravcube.jcube.lib.event.EventType;
+import com.ravcube.jcube.event.DomainEvent;
+import com.ravcube.jcube.event.Event;
+import com.ravcube.jcube.event.EventType;
 
 @Event(topic = "orders.created", type = EventType.OUTBOX)
 public record OrderCreated(String id) implements DomainEvent {

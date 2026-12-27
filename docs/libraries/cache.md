@@ -46,7 +46,7 @@ Redis. Wersję wybiera BOM aplikacji.
 ## Konfiguracja
 
 ~~~java
-import com.ravcube.jcube.lib.cache.config.CacheApiConfiguration;
+import com.ravcube.jcube.cache.config.CacheApiConfiguration;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
 
@@ -60,7 +60,7 @@ Bez profilu `redis` każda instancja ma własną pamięć. Profil `redis` wybier
 ## Zapis i odczyt
 
 ~~~java
-import com.ravcube.jcube.lib.cache.CacheStore;
+import com.ravcube.jcube.cache.CacheStore;
 import org.springframework.stereotype.Service;
 import java.time.Duration;
 import java.util.Optional;

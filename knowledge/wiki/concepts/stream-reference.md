@@ -12,7 +12,7 @@ zdeserializowaną wiadomość do rejestru. Rejestr zwalnia limit także wtedy, g
 inicjalizacja połączenia SSE kończy się wyjątkiem wykonania.
 
 Klasy produkcyjne znajdują się w jednym pakiecie
-`com.ravcube.jcube.lib.stream`. Publiczne kontrakty obejmują `Refresh`,
+`com.ravcube.jcube.stream`. Publiczne kontrakty obejmują `Refresh`,
 `RefreshNotifier`, konfigurację i wyjątek limitu. Implementacje SSE i Pub/Sub
 pozostają pakietowe.
 
@@ -48,8 +48,8 @@ korzysta z Event/Kafka do refreshy SSE.
 W konfiguracji aplikacji zaimportuj jawnie konfiguracje Stream i Logger:
 
 ~~~java
-import com.ravcube.jcube.lib.logger.LoggerConfiguration;
-import com.ravcube.jcube.lib.stream.StreamConfiguration;
+import com.ravcube.jcube.logger.LoggerConfiguration;
+import com.ravcube.jcube.stream.StreamConfiguration;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
 

@@ -15,7 +15,7 @@ połączeń SSE. Redis służy tu jako transport wiadomości, nie magazyn `Cache
 ## Odpowiedzialność pakietów
 
 - Stream — kontrakty odświeżenia, HTTP/SSE, subskrypcje, routing i limity.
-- Pakiet `com.ravcube.jcube.lib.pubsub` w module Stream — kontrakty publikowania i obsługi wiadomości oraz adapter Redis.
+- Pakiet `com.ravcube.jcube.pubsub` w module Stream — kontrakty publikowania i obsługi wiadomości oraz adapter Redis.
 - Cache — kontrakt `CacheStore` i implementacje pamięciowa oraz Redis.
 - Event — osobny mechanizm zdarzeń. Stream nie używa go do refreshy SSE.
 

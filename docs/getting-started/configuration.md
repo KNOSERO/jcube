@@ -3,9 +3,9 @@
 Dodaj zależności z [instalacji](../index.md). Następnie zaimportuj konfiguracje bibliotek, których używasz. Spring zarejestruje ich beany w kontekście aplikacji.
 
 ~~~java
-import com.ravcube.jcube.lib.cache.config.CacheApiConfiguration;
-import com.ravcube.jcube.lib.event.EventConfiguration;
-import com.ravcube.jcube.lib.logger.LoggerConfiguration;
+import com.ravcube.jcube.cache.config.CacheApiConfiguration;
+import com.ravcube.jcube.event.EventConfiguration;
+import com.ravcube.jcube.logger.LoggerConfiguration;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
 

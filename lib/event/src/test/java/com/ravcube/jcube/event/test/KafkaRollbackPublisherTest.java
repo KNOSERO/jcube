@@ -1,0 +1,79 @@
+package com.ravcube.jcube.event.test;
+
+import org.junit.jupiter.api.parallel.ResourceLock;
+
+import com.ravcube.jcube.event.config.TestApplication;
+import com.ravcube.jcube.event.domain.KafkaRollbackDomainEvent;
+import com.ravcube.jcube.event.EventPublisher;
+import com.ravcube.jcube.event.listener.KafkaCommitListener;
+import com.ravcube.jcube.event.listener.KafkaRollbackListener;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.annotation.DirtiesContext;
+import org.springframework.transaction.support.TransactionTemplate;
+
+import java.util.UUID;
+
+import static com.ravcube.jcube.test.kafka.KafkaTestProfiles.TEST_KAFKA_PROFILE;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+@ActiveProfiles({"kafka", TEST_KAFKA_PROFILE})
+@SpringBootTest(
+        classes = TestApplication.class,
+        properties = {
+                "spring.kafka.consumer.group-id=event-core-kafka-rollback-test"
+        }
+)
+@DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_EACH_TEST_METHOD)
+@ResourceLock("event-integration-state")
+class KafkaRollbackPublisherTest {
+
+    @Autowired
+    private TransactionTemplate transactionTemplate;
+
+    @Autowired
+    private EventPublisher publisher;
+
+    @BeforeEach
+    void beforeEach() {
+        KafkaCommitListener.reset();
+        KafkaRollbackListener.reset();
+    }
+
+    @Test
+    void eventIsHandledAfterRollback() {
+        KafkaRollbackDomainEvent event = new KafkaRollbackDomainEvent(UUID.randomUUID(), "rollback");
+
+        transactionTemplate.executeWithoutResult(status -> {
+            publisher.publish(event);
+            status.setRollbackOnly();
+        });
+
+        assertEquals(1, KafkaRollbackListener.invocations(event.id()));
+        assertEquals(0, KafkaCommitListener.invocations(event.id()));
+    }
+
+    @Test
+    void eventIsNotHandledAfterCommit() {
+        KafkaRollbackDomainEvent event = new KafkaRollbackDomainEvent(UUID.randomUUID(), "commit");
+
+        transactionTemplate.executeWithoutResult(status -> publisher.publish(event));
+
+        assertEquals(0, KafkaRollbackListener.invocations(event.id()));
+    }
+
+    @Test
+    void eventIsHandledAfterTransactionCompletes() {
+        KafkaRollbackDomainEvent event = new KafkaRollbackDomainEvent(UUID.randomUUID(), "in-progress");
+
+        transactionTemplate.executeWithoutResult(status -> {
+            publisher.publish(event);
+
+            assertEquals(0, KafkaRollbackListener.invocations(event.id()));
+            assertEquals(0, KafkaCommitListener.invocations(event.id()));
+        });
+    }
+}

@@ -731,3 +731,9 @@ Testy Security i weryfikacja publikacji przeszły.
 Połączono Idempotency i Fault Tolerance z artefaktem Security. Kod idempotencji znajduje się w pakiecie `idempotency`, a ustawienia
 odporności w profilu Spring. Zachowano
 profil `fault-tolerance` i ustawienia idempotencji.
+
+## [2026-03-19] refaktoryzacja | Przestrzeń nazw bibliotek
+
+Usunięto segment `.lib` z pakietów bibliotek. Zaktualizowano importy,
+metadane Spring, konfigurację testową Kafka i przewodniki. Współrzędne
+Maven pozostają bez zmian.

@@ -3,16 +3,16 @@
 Publikuj przez `EventPublisher` w aktywnej transakcji. Faza należy do typu zdarzenia.
 
 ~~~java
-import com.ravcube.jcube.lib.event.DomainEvent;
-import com.ravcube.jcube.lib.event.Event;
-import com.ravcube.jcube.lib.event.EventPhase;
+import com.ravcube.jcube.event.DomainEvent;
+import com.ravcube.jcube.event.Event;
+import com.ravcube.jcube.event.EventPhase;
 
 @Event(topic = "orders.failed", phase = EventPhase.ROLLBACK)
 public record OrderFailed(String id) implements DomainEvent {}
 ~~~
 
 ~~~java
-import com.ravcube.jcube.lib.event.EventListener;
+import com.ravcube.jcube.event.EventListener;
 import org.springframework.stereotype.Component;
 
 @Component

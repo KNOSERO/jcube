@@ -50,7 +50,7 @@ W Boot 3 autokonfiguracja Kafka jest częścią autokonfiguracji Boot.
 ## Konfiguracja
 
 ~~~java
-import com.ravcube.jcube.lib.event.EventConfiguration;
+import com.ravcube.jcube.event.EventConfiguration;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
 
@@ -62,8 +62,8 @@ class JcubeEventConfiguration {}
 ## Pierwsze zdarzenie
 
 ~~~java
-import com.ravcube.jcube.lib.event.DomainEvent;
-import com.ravcube.jcube.lib.event.Event;
+import com.ravcube.jcube.event.DomainEvent;
+import com.ravcube.jcube.event.Event;
 
 @Event(topic = "orders.created")
 public record OrderCreated(String id) implements DomainEvent {
@@ -72,7 +72,7 @@ public record OrderCreated(String id) implements DomainEvent {
 ~~~
 
 ~~~java
-import com.ravcube.jcube.lib.event.EventListener;
+import com.ravcube.jcube.event.EventListener;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -83,7 +83,7 @@ class OrderCreatedListener implements EventListener<OrderCreated> {
 }
 ~~~
 
-W serwisie wstrzyknij `com.ravcube.jcube.lib.event.EventPublisher` i wywołaj
+W serwisie wstrzyknij `com.ravcube.jcube.event.EventPublisher` i wywołaj
 `eventPublisher.publish(new OrderCreated(id))` w aktywnej transakcji.
 Domyślny transport to `DEFAULT`, a faza to `COMMIT`.
 
@@ -101,7 +101,7 @@ Włącz profil `kafka` w aplikacji odbierającej wiadomości. Dla Outbox dodaj
 [konfigurację Outbox](outbox.md).
 
 Implementacja Outbox znajduje się w tym samym module w pakiecie
-`com.ravcube.jcube.lib.outbox`.
+`com.ravcube.jcube.outbox`.
 
 ## Więcej
 

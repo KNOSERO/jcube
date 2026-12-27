@@ -109,9 +109,9 @@ ograniczony czas przechowywania. Po wygaśnięciu trzeba ponownie przygotować
 artefakt w workflow GitHub Packages. Przed ponowieniem publikacji Central
 sprawdź stan wdrożenia w portalu.
 
-Grupa Maven bibliotek produkcyjnych
-ma postać `com.ravcube.jcube.lib.<rodzina>`, a identyfikator artefaktu odpowiada
-modułowi. Moduły bez rodziny używają `com.ravcube.jcube.lib`. BOM ma współrzędne
+Biblioteki produkcyjne mają współrzędne Maven
+`com.ravcube.jcube:<nazwa-biblioteki>`. Pakiety kodu zaczynają się od
+`com.ravcube.jcube.<nazwa>`. BOM ma współrzędne
 `com.ravcube.jcube:bom:<wersja>`. Tag wypchnięty ręcznie nie uruchamia publikacji.
 
 Publikacja GitHub ponawia zadania po wybranych błędach sieciowych. Po błędzie

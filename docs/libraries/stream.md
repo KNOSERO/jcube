@@ -37,8 +37,8 @@ Pakiet Pub/Sub jest częścią artefaktu Stream. Deklaracja Logger API pozwala i
 ## Konfiguracja
 
 ~~~java
-import com.ravcube.jcube.lib.stream.StreamConfiguration;
-import com.ravcube.jcube.lib.logger.LoggerConfiguration;
+import com.ravcube.jcube.stream.StreamConfiguration;
+import com.ravcube.jcube.logger.LoggerConfiguration;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
 
@@ -80,8 +80,8 @@ Wszystkie instancje tej samej usługi muszą używać tego samego Redis i nazwy 
 Metoda `RefreshNotifier.publish(Refresh)` zgłasza zmianę zasobu. Wstrzyknij `RefreshNotifier` do serwisu i wywołaj metodę na tej instancji w aktywnej transakcji.
 
 ~~~java
-import com.ravcube.jcube.lib.stream.Refresh;
-import com.ravcube.jcube.lib.stream.RefreshNotifier;
+import com.ravcube.jcube.stream.Refresh;
+import com.ravcube.jcube.stream.RefreshNotifier;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

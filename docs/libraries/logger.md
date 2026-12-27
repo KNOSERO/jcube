@@ -28,7 +28,7 @@ Wersję ustala [BOM JCube](../index.md). W Maven użyj podanych współrzędnych
 ## Konfiguracja
 
 ~~~java
-import com.ravcube.jcube.lib.logger.LoggerConfiguration;
+import com.ravcube.jcube.logger.LoggerConfiguration;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
 
@@ -51,8 +51,8 @@ Poziomy logowania ustaw w konfiguracji Spring Boot. Nie przekazuj tokenów ani d
 ## Przykład serwisu
 
 ~~~java
-import com.ravcube.jcube.lib.logger.Logger;
-import com.ravcube.jcube.lib.logger.LoggerFactory;
+import com.ravcube.jcube.logger.Logger;
+import com.ravcube.jcube.logger.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 @Service

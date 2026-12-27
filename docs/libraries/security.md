@@ -28,7 +28,7 @@ Wersję ustala [BOM JCube](../index.md). W Maven użyj podanych współrzędnych
 ## Konfiguracja
 
 ~~~java
-import com.ravcube.jcube.lib.security.SecurityConfiguration;
+import com.ravcube.jcube.security.SecurityConfiguration;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
 
@@ -59,7 +59,7 @@ danych w `SecurityContext`.
 ## Dane użytkownika
 
 ~~~java
-import com.ravcube.jcube.lib.security.SecurityContext;
+import com.ravcube.jcube.security.SecurityContext;
 
 var roles = SecurityContext.getRoles();
 var claims = SecurityContext.getClaims();
@@ -73,6 +73,6 @@ mapowanych ze scope tokenu na uprawnienia `SCOPE_*`.
 
 Zastąp zależności `com.ravcube.jcube:idempotency` i
 `com.ravcube.jcube:fault-tolerance` zależnością `com.ravcube.jcube:security`.
-Importuj `com.ravcube.jcube.lib.security.SecurityConfiguration` zamiast
+Importuj `com.ravcube.jcube.security.SecurityConfiguration` zamiast
 `SecurityApiConfiguration`. Idempotencja włącza się przez autokonfigurację
 Spring Boot. Ustawienia odporności nadal wymagają profilu `fault-tolerance`.

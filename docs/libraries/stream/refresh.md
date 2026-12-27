@@ -25,8 +25,8 @@ Stream sam importuje Pub/Sub. Przy zwykłym zgłaszaniu zmian nie dodajesz osobn
 Wstrzyknij `RefreshNotifier` do serwisu zapisującego dane. Przykład zakłada, że aplikacja ma encję `Order` z identyfikatorem tekstowym, wersją i metodą `changeStatus`, a `OrderRepository` udostępnia operacje Spring Data JPA.
 
 ~~~java
-import com.ravcube.jcube.lib.stream.Refresh;
-import com.ravcube.jcube.lib.stream.RefreshNotifier;
+import com.ravcube.jcube.stream.Refresh;
+import com.ravcube.jcube.stream.RefreshNotifier;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

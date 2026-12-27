@@ -30,7 +30,7 @@ Zastąp `1.2.3` wersją wydania JCube. Publikacja do GitHub Packages i Maven Cen
 Następnie zaimportuj konfigurację biblioteki w Spring.
 
 ~~~java
-import com.ravcube.jcube.lib.cache.config.CacheApiConfiguration;
+import com.ravcube.jcube.cache.config.CacheApiConfiguration;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
 

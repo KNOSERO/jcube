@@ -28,7 +28,7 @@ bezpośrednio na aktualnym kodzie i dokumentacji; strony o wzorcu cytują
 - [Nawigacja i narzędzia](concepts/navigation-and-tools.md) — indeks, dziennik,
   Obsidian, wyszukiwanie i opcjonalne formaty wyjściowe.
 - [Katalog modułów](concepts/module-catalog.md) — moduły produkcyjne i testowe
-  na podstawie konfiguracji Gradle, w tym warstwy Data.
+  na podstawie Gradle oraz pakietów `com.ravcube.jcube.<nazwa>`.
 - [Możliwości bibliotek](concepts/library-capabilities.md) — zakres każdej
   rodziny oraz odnośniki do jej przewodnika.
 - [Konfiguracja bibliotek](concepts/library-configuration.md) — zachowanie,

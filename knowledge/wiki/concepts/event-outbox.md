@@ -9,8 +9,8 @@ tags: [event, Kafka, PostgreSQL, Debezium, outbox]
 # Trwała publikacja Event przez PostgreSQL outbox
 
 Biblioteka `lib:event` udostępnia implementację `EventOutboxWriter` w pakiecie
-`com.ravcube.jcube.lib.outbox`, równoległym do `com.ravcube.jcube.lib.event`, po imporcie
-[EventOutboxConfiguration](../../../lib/event/src/main/java/com/ravcube/jcube/lib/outbox/EventOutboxConfiguration.java). Konfiguracja rejestruje adaptery zapisu, connectora i integracji JPA. Writer obsługuje również harmonogram recovery. Event wybiera ją dla zdarzeń z `@Event(topic = "...", type = EventType.OUTBOX)`.
+`com.ravcube.jcube.outbox`, równoległym do `com.ravcube.jcube.event`, po imporcie
+[EventOutboxConfiguration](../../../lib/event/src/main/java/com/ravcube/jcube/outbox/EventOutboxConfiguration.java). Konfiguracja rejestruje adaptery zapisu, connectora i integracji JPA. Writer obsługuje również harmonogram recovery. Event wybiera ją dla zdarzeń z `@Event(topic = "...", type = EventType.OUTBOX)`.
 Aplikacja publikuje przez istniejący `EventPublisher`. Zdarzenia commitowe
 zapisują się w outboxie w transakcji biznesowej. Kafka Connect z Debezium Outbox
 Event Router SMT czyta zatwierdzone inserty z PostgreSQL WAL i publikuje je do
@@ -47,7 +47,7 @@ decoding, slotu replikacji i monitorowania zatrzymywanego przez slot WAL.
 Outbox rejestruje konfigurację Connectora przez REST Kafka Connect po starcie
 Spring Boot. Istniejącą zgodną konfigurację pozostawia bez zmian.
 Rejestracja działa w osobnym zadaniu i ponawia próbę co 30 sekund po błędzie.
-[Konfiguracja JPA](../../../lib/event/src/main/java/com/ravcube/jcube/lib/outbox/OutboxJpaConfiguration.java)
+[Konfiguracja JPA](../../../lib/event/src/main/java/com/ravcube/jcube/outbox/OutboxJpaConfiguration.java)
 ustawia strategię nazw raz podczas tworzenia procesora beanów. Strategia odczytuje
 schemat i nazwy tabel z `OutboxTables`; pozostałe nazwy obsługuje Hibernate.
 Rejestrator pakietu encji rozpoznaje wariant Spring Boot 3 lub 4.
@@ -108,14 +108,14 @@ Zdarzenia deklarują `@Event(topic = "...", type = EventType.OUTBOX)` z fazą `C
 ## Źródła
 
 - [Przewodnik Event](../../../docs/libraries/event.md)
-- [Konfiguracja Event](../../../lib/event/src/main/java/com/ravcube/jcube/lib/event/EventConfiguration.java)
-- [Konfiguracja i adaptery Outbox](../../../lib/event/src/main/java/com/ravcube/jcube/lib/outbox/EventOutboxConfiguration.java)
-- [Writer](../../../lib/event/src/main/java/com/ravcube/jcube/lib/outbox/JpaEventOutboxWriter.java)
-- [Rejestracja Debezium](../../../lib/event/src/main/java/com/ravcube/jcube/lib/outbox/OutboxConnectorRegistrar.java)
-- [Integracja JPA](../../../lib/event/src/main/java/com/ravcube/jcube/lib/outbox/OutboxJpaConfiguration.java)
-- [Model wiadomości](../../../lib/event/src/main/kotlin/com/ravcube/jcube/lib/outbox/OutboxMessage.kt)
-- [Zaufane pakiety](../../../lib/event/src/main/kotlin/com/ravcube/jcube/lib/outbox/TrustedEventPackages.kt)
-- [Encja próby](../../../lib/event/src/main/java/com/ravcube/jcube/lib/outbox/OutboxAttemptEntity.java)
-- [Encja zdarzenia](../../../lib/event/src/main/java/com/ravcube/jcube/lib/outbox/OutboxEventEntity.java)
+- [Konfiguracja Event](../../../lib/event/src/main/java/com/ravcube/jcube/event/EventConfiguration.java)
+- [Konfiguracja i adaptery Outbox](../../../lib/event/src/main/java/com/ravcube/jcube/outbox/EventOutboxConfiguration.java)
+- [Writer](../../../lib/event/src/main/java/com/ravcube/jcube/outbox/JpaEventOutboxWriter.java)
+- [Rejestracja Debezium](../../../lib/event/src/main/java/com/ravcube/jcube/outbox/OutboxConnectorRegistrar.java)
+- [Integracja JPA](../../../lib/event/src/main/java/com/ravcube/jcube/outbox/OutboxJpaConfiguration.java)
+- [Model wiadomości](../../../lib/event/src/main/kotlin/com/ravcube/jcube/outbox/OutboxMessage.kt)
+- [Zaufane pakiety](../../../lib/event/src/main/kotlin/com/ravcube/jcube/outbox/TrustedEventPackages.kt)
+- [Encja próby](../../../lib/event/src/main/java/com/ravcube/jcube/outbox/OutboxAttemptEntity.java)
+- [Encja zdarzenia](../../../lib/event/src/main/java/com/ravcube/jcube/outbox/OutboxEventEntity.java)
 - [Debezium Outbox Event Router](https://debezium.io/documentation/reference/transformations/outbox-event-router.html)
 - [Debezium PostgreSQL Connector](https://debezium.io/documentation/reference/stable/connectors/postgresql.html)

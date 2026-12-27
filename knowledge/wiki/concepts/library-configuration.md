@@ -20,18 +20,18 @@ Redis serializuje wartości przez mechanizm JDK, a replace sprawdza poprzednią
 wartość w transakcji Redis. Odrzucona transakcja `WATCH`/`EXEC` zwraca `false`,
 więc wywołujący może ponowić zmianę po odczytaniu aktualnej wartości. TTL jest
 przekazywany jako `Duration`.
-[Test kolizji](../../../lib/cache/src/test/java/com/ravcube/jcube/lib/cache/RedisCacheStoreTest.java)
+[Test kolizji](../../../lib/cache/src/test/java/com/ravcube/jcube/cache/RedisCacheStoreTest.java)
 sprawdza zmianę klucza podczas transakcji.
 Konfiguracja połączenia korzysta z `spring.data.redis.*` i ustawień
 `ravcube.redis.*`.
 
-[Pub/Sub](../../../lib/stream/src/main/java/com/ravcube/jcube/lib/pubsub) przekazuje tekst aktywnym subskrybentom.
+[Pub/Sub](../../../lib/stream/src/main/java/com/ravcube/jcube/pubsub) przekazuje tekst aktywnym subskrybentom.
 `MessageHandler.channel()` wskazuje kanał, a `onMessage` odbiera tekst.
 Redis nie przechowuje wiadomości dla rozłączonych odbiorców.
 
 ## Idempotency
 
-[Idempotency](../../../lib/security/src/main/java/com/ravcube/jcube/lib/idempotency) wybiera magazyn oparty na `CacheStore`,
+[Idempotency](../../../lib/security/src/main/java/com/ravcube/jcube/idempotency) wybiera magazyn oparty na `CacheStore`,
 gdy bean jest dostępny. W przeciwnym razie używa magazynu w pamięci.
 `ravcube.idempotency.key-prefix` zmienia prefiks kluczy. Powtórzenie z inną
 treścią jest odrzucane na podstawie odcisku żądania. Dla wielu instancji
