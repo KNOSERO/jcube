@@ -128,21 +128,19 @@ do konfiguracji i przykładów użycia.
 
 | Biblioteka | Pakiet Maven / Gradle | Zastosowanie |
 | --- | --- | --- |
-| [Data](libraries/data.md) | `com.ravcube.jcube.lib.data:api` | Repozytoria JPA, QueryDSL i widoki |
-| [Cache](libraries/cache.md) | `com.ravcube.jcube.lib.cache:api` | Pamięć lokalna i Redis |
-| [Event](libraries/event.md) | `com.ravcube.jcube.lib.event:api` | Zdarzenia lokalne i Kafka |
-| [Outbox](libraries/outbox.md) | `com.ravcube.jcube.lib.outbox:api` | Trwała publikacja zdarzeń |
-| [Search](libraries/search.md) | `com.ravcube.jcube.lib.search:api` | Wyszukiwanie w Elasticsearch |
-| [Stream](libraries/stream.md) | `com.ravcube.jcube.lib.stream:api` | Subskrypcje SSE |
-| [Pub/Sub](libraries/pubsub.md) | `com.ravcube.jcube.lib.pubsub:api` | Komunikacja przez Redis Pub/Sub |
-| [Logger](libraries/logger.md) | `com.ravcube.jcube.lib.logger:api` | Logowanie aplikacyjne |
-| [Idempotency](libraries/idempotency.md) | `com.ravcube.jcube.lib.idempotency:core` | Ochrona przed powtórzeniem żądania |
-| [Security](libraries/security.md) | `com.ravcube.jcube.lib.security:api` | Uwierzytelnianie i Keycloak |
-| [Eureka](libraries/eureka.md) | `com.ravcube.jcube.lib.eureka:api` | Rejestracja i odkrywanie usług |
-| [Odporność](libraries/fault-tolerance.md) | `com.ravcube.jcube.lib.fault-tolerance:core` | Circuit breaker dla OpenFeign |
+| [Data](libraries/data.md) | `com.ravcube.jcube:data` | Repozytoria JPA, QueryDSL i widoki |
+| [Cache](libraries/cache.md) | `com.ravcube.jcube:cache` | Pamięć lokalna i Redis |
+| [Event](libraries/event.md) | `com.ravcube.jcube:event` | Zdarzenia lokalne, Kafka i [Outbox](libraries/outbox.md) |
+| [Search](libraries/search.md) | `com.ravcube.jcube:search` | Wyszukiwanie w Elasticsearch |
+| [Stream](libraries/stream.md) | `com.ravcube.jcube:stream` | Subskrypcje SSE |
+| [Pub/Sub](libraries/pubsub.md) | `com.ravcube.jcube:stream` | Komunikacja przez Redis Pub/Sub |
+| [Logger](libraries/logger.md) | `com.ravcube.jcube:logger` | Logowanie aplikacyjne |
+| [Idempotency](libraries/idempotency.md) | `com.ravcube.jcube:security` | Ochrona przed powtórzeniem żądania |
+| [Security](libraries/security.md) | `com.ravcube.jcube:security` | Uwierzytelnianie JWT |
+| [Eureka](libraries/eureka.md) | `com.ravcube.jcube:eureka` | Rejestracja i odkrywanie usług |
+| [Odporność](libraries/fault-tolerance.md) | `com.ravcube.jcube:security` | Circuit breaker dla OpenFeign |
 
-Pakiety `api` pobierają implementacje przechodnio. Gdy biblioteka udostępnia
-pakiet `core`, dodaj go bezpośrednio zgodnie z jej przewodnikiem.
+Każda biblioteka jest publikowana jako jeden artefakt JAR.
 
 ## Co dalej?
 

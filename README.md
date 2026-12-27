@@ -21,7 +21,7 @@ JCube wymaga JDK 21. Dodaj BOM i wybraną bibliotekę do aplikacji Spring Boot.
 ~~~kotlin
 dependencies {
     implementation(platform("com.ravcube.jcube:bom:1.2.3"))
-    implementation("com.ravcube.jcube.lib.cache:api")
+    implementation("com.ravcube.jcube:cache")
 }
 ~~~
 
