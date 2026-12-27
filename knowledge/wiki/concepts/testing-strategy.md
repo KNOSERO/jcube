@@ -30,8 +30,8 @@ pól, metod, kolekcji ani przypadkowej liczby wywołań współpracowników.
   `HttpClient`, który obsługuje otwarte strumienie odpowiedzi.
 - **Adapter zewnętrzny** — moduł `test:*` i Testcontainers, gdy zachowanie
   usługi ma znaczenie: serializacja, połączenie, transakcja, retry lub routing.
-- **Stream** — `stream:core` pokrywa routing, limity i współbieżność rejestru;
-  `stream:api` sprawdza realny przepływ HTTP → `RefreshNotifier` → commit
+- **Stream** — testy jednostkowe pokrywają routing, limity i współbieżność rejestru;
+  test integracyjny sprawdza realny przepływ HTTP → `RefreshNotifier` → commit
   transakcji → Redis Pub/Sub → listener → SSE, także między dwiema instancjami.
 
 Mocki nie są domyślną metodą w testach API, HTTP, SSE, event, messaging,
@@ -68,6 +68,20 @@ Aktywuj profil produkcyjny wraz ze stałą profilu testowego modułu. Nie kopiuj
 konfiguracji kontenera do każdego testu. Nie uruchamiaj kontenera, jeśli
 zachowanie da się udowodnić bez zewnętrznej usługi.
 
+## Izolacja tematów Event
+
+[Testy Event i Outbox](../../../lib/event/src/test/java/com/ravcube/jcube/event/test/KafkaOutboxCommitPublisherTest.java)
+używają osobnych tematów dla bezpośredniej publikacji Kafka i Outbox.
+Wspólny broker zachowuje rekordy między kontekstami Spring, więc osobna grupa
+konsumentów nie izoluje typów zdarzeń. Publikacja bez poprawnej adnotacji
+`@Event` jest odrzucana i nie tworzy wpisu Outbox.
+
+Testy publikacji commit i rollback współdzielą konfigurację
+[OutboxIntegrationTest](../../../lib/event/src/test/java/com/ravcube/jcube/event/test/OutboxIntegrationTest.java)
+oraz pomocnik sprawdzający zapis i wiadomość Kafka. Scenariusze odzyskiwania
+i blokad pozostają w [KafkaOutboxRecoveryTest](../../../lib/event/src/test/java/com/ravcube/jcube/outbox/KafkaOutboxRecoveryTest.java)
+w pakiecie implementacji repozytorium.
+
 ## Profile PostgreSQL i Kafka
 
 Przy wspólnym teście PostgreSQL i Kafka aktywuj profile `postgresql`, `kafka`
@@ -83,5 +97,5 @@ a moduł outbox sam rejestruje connector.
 - [Test common](../../../docs/test-modules/common.md)
 - [Awaitility](../../../docs/test-modules/awaitility.md)
 - [Stream](../../../docs/libraries/stream.md)
-- [Integracja HTTP Idempotency](../../../lib/idempotency/core/src/test/java/com/ravcube/jcube/lib/idempotency/IdempotencyWebIntegrationTest.java)
-- [Integracja HTTP Security](../../../lib/security/core/src/test/java/com/ravcube/jcube/lib/security/test/SecurityApiContainerIntegrationTest.java)
+- [Integracja HTTP Idempotency](../../../lib/security/src/test/java/com/ravcube/jcube/idempotency/IdempotencyWebIntegrationTest.java)
+- [Integracja HTTP Security](../../../lib/security/src/test/java/com/ravcube/jcube/security/test/SecurityApiContainerIntegrationTest.java)

@@ -1,18 +1,17 @@
 # Outbox
 
-Zapisuje zdarzenia w PostgreSQL. Debezium odczytuje zatwierdzone wpisy i wysyła je do Kafka.
+Outbox działa w module `event`, w pakiecie `com.ravcube.jcube.outbox` równoległym do `com.ravcube.jcube.event`. Zapisuje zdarzenia w PostgreSQL. Debezium odczytuje zatwierdzone wpisy i wysyła je do Kafka.
 
 ## Instalacja
 
 ~~~kotlin
 dependencies {
-    implementation("com.ravcube.jcube.lib.outbox:api")
-    implementation("com.ravcube.jcube.lib.event:api")
-    implementation("com.ravcube.jcube.lib.logger:api")
+    implementation("com.ravcube.jcube:event")
+    implementation("com.ravcube.jcube:logger")
 }
 ~~~
 
-Wersję ustala [BOM JCube](../getting-started/index.md). W Maven użyj podanych współrzędnych jako `groupId` i `artifactId`.
+Wersję ustala [BOM JCube](../index.md). W Maven użyj podanych współrzędnych jako `groupId` i `artifactId`.
 
 <details>
 <summary>Maven</summary>
@@ -20,19 +19,14 @@ Wersję ustala [BOM JCube](../getting-started/index.md). W Maven użyj podanych 
 ~~~xml
 
 <dependency>
-  <groupId>com.ravcube.jcube.lib.outbox</groupId>
-  <artifactId>api</artifactId>
-</dependency>
-
-<dependency>
-  <groupId>com.ravcube.jcube.lib.event</groupId>
-  <artifactId>api</artifactId>
+  <groupId>com.ravcube.jcube</groupId>
+  <artifactId>event</artifactId>
 </dependency>
 
 
 <dependency>
-  <groupId>com.ravcube.jcube.lib.logger</groupId>
-  <artifactId>api</artifactId>
+  <groupId>com.ravcube.jcube</groupId>
+  <artifactId>logger</artifactId>
 </dependency>
 ~~~
 
@@ -43,33 +37,32 @@ Wersję ustala [BOM JCube](../getting-started/index.md). W Maven użyj podanych 
 Przykład importuje konfiguracje [Event](event.md) i [Logger](logger.md), dlatego deklaruje ich API. Data i pozostałe zależności wykonawcze są pobierane przechodnio. Skonfiguruj źródło danych Spring Boot, Kafka Connect z konektorem PostgreSQL Debezium oraz logiczną replikację PostgreSQL.
 
 ~~~java
-import com.ravcube.jcube.lib.event.outbox.EventOutboxConfiguration;
-import com.ravcube.jcube.lib.event.publisher.ConfigRoutingEventPublisher;
-import com.ravcube.jcube.lib.logger.LoggerConfiguration;
+import com.ravcube.jcube.event.EventConfiguration;
+import com.ravcube.jcube.outbox.EventOutboxConfiguration;
+import com.ravcube.jcube.logger.LoggerConfiguration;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
 
 @Configuration
-@Import({EventOutboxConfiguration.class, ConfigRoutingEventPublisher.class,
-        LoggerConfiguration.class})
+@Import({EventOutboxConfiguration.class, EventConfiguration.class, LoggerConfiguration.class})
 class OutboxConfiguration {}
 ~~~
 
-## Publisher
+## Zdarzenie
 
 ~~~java
-import com.ravcube.jcube.lib.event.outbox.DefaultKafkaOutboxCommitPublisher;
-import org.springframework.stereotype.Component;
+import com.ravcube.jcube.event.DomainEvent;
+import com.ravcube.jcube.event.Event;
+import com.ravcube.jcube.event.EventType;
 
-@Component
-class OrderOutboxPublisher extends DefaultKafkaOutboxCommitPublisher<OrderCreated> {}
+@Event(topic = "orders.created", type = EventType.OUTBOX)
+public record OrderCreated(String id) implements DomainEvent {
+    @Override public String getKey() { return id; }
+}
 ~~~
 
-Zdarzenie `OrderCreated` zdefiniuj jak w [Event](event.md). Wywołaj `EventPublisher.publish` w transakcji zapisu.
-
-## Więcej
-
-- [Konfiguracja Debezium i tabel](outbox/configuration.md)
+Wywołaj `EventPublisher.publish` w transakcji biznesowej. Dla rollback ustaw
+`phase = EventPhase.ROLLBACK`. Skonfiguruj [Debezium i tabele](outbox/configuration.md).
 
 ## Testy integracyjne
 

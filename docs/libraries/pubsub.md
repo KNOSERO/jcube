@@ -1,6 +1,6 @@
 # Pub/Sub
 
-Stream wykorzystuje Pub/Sub do przekazywania sygnałów odświeżenia między instancjami. Zobacz [Stream](stream.md).
+Pakiet `com.ravcube.jcube.pubsub` jest częścią modułu [Stream](stream.md). Udostępnia komunikację między instancjami przez Redis.
 
 Rozsyła tekstowe sygnały pomiędzy aktywnymi subskrybentami Redis.
 
@@ -8,11 +8,11 @@ Rozsyła tekstowe sygnały pomiędzy aktywnymi subskrybentami Redis.
 
 ~~~kotlin
 dependencies {
-    implementation("com.ravcube.jcube.lib.pubsub:api")
+    implementation("com.ravcube.jcube:stream")
 }
 ~~~
 
-Wersję ustala [BOM JCube](../getting-started/index.md). W Maven użyj podanych współrzędnych jako `groupId` i `artifactId`.
+Wersję ustala [BOM JCube](../index.md). W Maven użyj podanych współrzędnych jako `groupId` i `artifactId`.
 
 <details>
 <summary>Maven</summary>
@@ -20,8 +20,8 @@ Wersję ustala [BOM JCube](../getting-started/index.md). W Maven użyj podanych 
 ~~~xml
 
 <dependency>
-  <groupId>com.ravcube.jcube.lib.pubsub</groupId>
-  <artifactId>api</artifactId>
+  <groupId>com.ravcube.jcube</groupId>
+  <artifactId>stream</artifactId>
 </dependency>
 ~~~
 
@@ -30,23 +30,23 @@ Wersję ustala [BOM JCube](../getting-started/index.md). W Maven użyj podanych 
 ## Konfiguracja
 
 ~~~java
-import com.ravcube.jcube.lib.pubsub.PubSubApiConfiguration;
+import com.ravcube.jcube.pubsub.PubSubConfiguration;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
 
 @Configuration
-@Import(PubSubApiConfiguration.class)
-class PubSubConfiguration {}
+@Import(PubSubConfiguration.class)
+class ApplicationPubSubConfiguration {}
 ~~~
 
 Włącz profil `redis`. Ustaw połączenie według [Cache](cache/redis.md).
 Dodaj do aplikacji `org.springframework.boot:spring-boot-starter-data-redis`.
-Moduł Pub/Sub nie pobiera startera Redis w czasie uruchomienia.
+Moduł Stream nie pobiera startera Redis w czasie uruchomienia.
 Przy ręcznej konfiguracji dostarcz również Spring Context i Spring Data Redis.
 
 ## Publikacja i odbiór
 
-Wstrzyknij `PubSubPublisher` i wyślij wiadomość.
+Wstrzyknij `Publisher` i wyślij wiadomość.
 
 ~~~java
 long notified = publisher.publish("orders.changed", orderId);
@@ -55,11 +55,11 @@ long notified = publisher.publish("orders.changed", orderId);
 Zarejestruj odbiorcę jako bean.
 
 ~~~java
-import com.ravcube.jcube.lib.pubsub.PubSubMessageHandler;
+import com.ravcube.jcube.pubsub.MessageHandler;
 import org.springframework.stereotype.Component;
 
 @Component
-class OrdersHandler implements PubSubMessageHandler {
+class OrdersHandler implements MessageHandler {
     public String channel() { return "orders.changed"; }
     public void onMessage(String message) { /* odśwież dane */ }
 }

@@ -7,6 +7,15 @@ tags: [stream, reference]
 
 # Stream
 
+Rejestr SSE przyjmuje bezpośrednio `Refresh`. Adapter Redis przekazuje
+zdeserializowaną wiadomość do rejestru. Rejestr zwalnia limit także wtedy, gdy
+inicjalizacja połączenia SSE kończy się wyjątkiem wykonania.
+
+Klasy produkcyjne znajdują się w jednym pakiecie
+`com.ravcube.jcube.stream`. Publiczne kontrakty obejmują `Refresh`,
+`RefreshNotifier`, konfigurację i wyjątek limitu. Implementacje SSE i Pub/Sub
+pozostają pakietowe.
+
 ## Wyjaśnienie
 
 Stream jest biblioteką do informowania klienta, że wskazany zasób został zmieniony.
@@ -27,35 +36,34 @@ jednego ID trafia wyłącznie do subskrypcji, które zawierają to ID.
 
 ~~~kotlin
 dependencies {
-    implementation(project(":lib:stream:api"))
-    implementation(project(":lib:logger:api"))
+    implementation(project(":lib:stream"))
+    implementation(project(":lib:logger"))
 }
 ~~~
 
-Aplikacja dodaje fasadę `stream:api`, która dołącza implementację Stream i
-`pubsub:api`. Refresh między instancjami wykorzystuje osobną bibliotekę Pub/Sub
-z adapterem Redis i wymaga profili `stream` oraz `redis`. Stream nie korzysta z
-Event/Kafka do refreshy SSE.
+Aplikacja dodaje Stream i Logger. Refresh między instancjami wykorzystuje
+Pub/Sub z adapterem Redis i wymaga profili `stream` oraz `redis`. Stream nie
+korzysta z Event/Kafka do refreshy SSE.
 
 W konfiguracji aplikacji zaimportuj jawnie konfiguracje Stream i Logger:
 
 ~~~java
-import com.ravcube.jcube.lib.logger.LoggerConfiguration;
-import com.ravcube.jcube.lib.stream.config.StreamApiConfiguration;
+import com.ravcube.jcube.logger.LoggerConfiguration;
+import com.ravcube.jcube.stream.StreamConfiguration;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
 
 @Configuration
 @Import({
-        StreamApiConfiguration.class,
+        StreamConfiguration.class,
         LoggerConfiguration.class
 })
-class StreamConfiguration {
+class ApplicationStreamConfiguration {
 }
 ~~~
 
-`StreamApiConfiguration` rejestruje adaptery Stream. `LoggerConfiguration`
-udostępnia backend logowania z `logger:core`.
+`StreamConfiguration` rejestruje adaptery Stream. `LoggerConfiguration`
+udostępnia backend logowania.
 
 ## Pierwsze użycie
 
@@ -70,12 +78,11 @@ Następnie aplikacja publikuje po udanej zmianie zasobu:
 
 ~~~java
 refreshNotifier.publish(
-        new RefreshMessage("claims", claimId, claimVersion)
+        new Refresh("claims", claimId, claimVersion)
 );
 ~~~
 
-`refreshNotifier` to wstrzyknięty `RefreshNotifier` z
-`stream:common`.
+`refreshNotifier` to wstrzyknięty `RefreshNotifier` z biblioteki Stream.
 
 Publikacja musi być wykonana wewnątrz aktywnej transakcji. Po AFTER_COMMIT
 Stream publikuje refresh do Redis dopiero po commicie. Każdy pod subskrybuje
@@ -209,10 +216,16 @@ klient odczytuje aktualny stan z REST.
 
 ## Testowanie
 
-Testy stream:core działają bez HTTP i Redis. Sprawdzają routing po ID, limity
+Testy Stream mają wspólny pakiet z implementacją. Testy integracyjne
+`StreamIntegrationTest` i `CapacityIntegrationTest` korzystają z
+`StreamTestApplication` oraz Redis Testcontainers.
+
+
+
+Testy jednostkowe Stream działają bez HTTP i Redis. Sprawdzają routing po ID, limity
 subskrypcji i sprzątanie zamkniętych połączeń.
 
-Testy stream:api używają pełnego Spring context, realnego klienta HTTP,
+Testy integracyjne Stream używają pełnego Spring context, realnego klienta HTTP,
 realnej granicy transakcji i Redis Testcontainer. Sprawdzają:
 
 ~~~text
@@ -231,6 +244,4 @@ Testowa aplikacja importuje jawnie konfigurację Stream i Logger.
 
 ## Kod źródłowy
 
-- [Kontrakty Stream](../../../lib/stream/common)
-- [Konfiguracja publiczna](../../../lib/stream/api)
-- [Implementacja SSE i Redis](../../../lib/stream/core)
+- [Źródła i testy Stream](../../../lib/stream)

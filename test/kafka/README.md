@@ -37,7 +37,7 @@ Domyslne wartosci:
 
 - `ravcube.testcontainers.kafka.enabled=true`
 - `ravcube.testcontainers.kafka.image=confluentinc/cp-kafka:7.7.0`
-- `ravcube.kafka.consumer.trusted-packages=com.ravcube.jcube.lib.*`
+- `ravcube.kafka.consumer.trusted-packages=com.ravcube.jcube.event,com.ravcube.jcube.event.*,com.ravcube.jcube.outbox,com.ravcube.jcube.outbox.*`
 
 Wlasciwosci do nadpisania:
 

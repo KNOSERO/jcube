@@ -3,7 +3,7 @@
 `SearchService` przyjmuje funkcję budującą predykat. Rozszerz serwis i przekaż repozytorium w konstruktorze.
 
 ~~~java
-import com.ravcube.jcube.lib.search.service.SearchService;
+import com.ravcube.jcube.search.service.SearchService;
 import org.springframework.stereotype.Service;
 
 @Service

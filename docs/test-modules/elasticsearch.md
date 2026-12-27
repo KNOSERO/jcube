@@ -6,24 +6,9 @@ Uruchamia usługę Elasticsearch na potrzeby testów integracyjnych. Użyj z bib
 
 ~~~kotlin
 dependencies {
-    testImplementation("com.ravcube.jcube.test:elasticsearch")
+    testImplementation(project(":test:elasticsearch"))
 }
 ~~~
-
-<details>
-<summary>Maven</summary>
-
-~~~xml
-<dependency>
-  <groupId>com.ravcube.jcube.test</groupId>
-  <artifactId>elasticsearch</artifactId>
-  <scope>test</scope>
-</dependency>
-~~~
-
-</details>
-
-Wersję ustala [BOM JCube](../getting-started/index.md).
 
 ## Profil i test
 

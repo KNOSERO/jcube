@@ -6,11 +6,11 @@ Rejestruje usługę w Eureka i pozwala odkrywać inne usługi po nazwie.
 
 ~~~kotlin
 dependencies {
-    implementation("com.ravcube.jcube.lib.eureka:api")
+    implementation("com.ravcube.jcube:eureka")
 }
 ~~~
 
-Wersję ustala [BOM JCube](../getting-started/index.md). W Maven użyj podanych współrzędnych jako `groupId` i `artifactId`.
+Wersję ustala [BOM JCube](../index.md). W Maven użyj podanych współrzędnych jako `groupId` i `artifactId`.
 
 <details>
 <summary>Maven</summary>
@@ -18,8 +18,8 @@ Wersję ustala [BOM JCube](../getting-started/index.md). W Maven użyj podanych 
 ~~~xml
 
 <dependency>
-  <groupId>com.ravcube.jcube.lib.eureka</groupId>
-  <artifactId>api</artifactId>
+  <groupId>com.ravcube.jcube</groupId>
+  <artifactId>eureka</artifactId>
 </dependency>
 ~~~
 

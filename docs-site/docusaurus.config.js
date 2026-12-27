@@ -7,7 +7,7 @@ module.exports = {
     defaultLocale: 'pl',
     locales: ['pl'],
   },
-  url: process.env.DOCS_URL || 'http://localhost:3000',
+  url: process.env.DOCS_URL || 'https://jcube.ravcube.com',
   baseUrl: process.env.DOCS_BASE_URL || '/',
   markdown: {
     mermaid: true,
@@ -38,7 +38,7 @@ module.exports = {
     navbar: {
       title: 'JCube',
       items: [
-        {to: '/', label: 'Start', position: 'left'},
+        {to: '/', label: 'Pierwsze kroki', position: 'left'},
         {to: '/getting-started/project-map', label: 'Biblioteki', position: 'left'},
         {to: '/test-modules', label: 'Testy', position: 'left'},
       ],

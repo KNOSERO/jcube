@@ -1,35 +1,29 @@
 # Moduły testowe
 
-Moduły JCube Test uruchamiają usługi w Testcontainers i przekazują adresy do Spring Boot. Są publikowane wraz z bibliotekami produkcyjnymi. Dostęp do repozytorium opisuje [instalacja JCube](../getting-started/index.md).
+Moduły `test:*` są wewnętrznymi narzędziami repozytorium JCube. Uruchamiają
+usługi w Testcontainers i przekazują adresy do Spring Boot. Nie są publikowane
+w Maven ani uwzględniane w BOM.
 
-Do testów Spring Boot dodaj także §spring-boot-starter-test§ w zakresie testowym. Wersję startera ustala BOM Spring Boot aplikacji.
+## Użycie w repozytorium
 
-## Instalacja
-
-Skonfiguruj repozytorium i BOM jak w [instalacji JCube](../getting-started/index.md). Dodaj potrzebny moduł tylko do testów.
+Dodaj potrzebny projekt w zakresie testowym.
 
 ~~~kotlin
 dependencies {
-    implementation(platform("com.ravcube.jcube:bom:1.2.3"))
-    testImplementation("com.ravcube.jcube.test:redis")
+    testImplementation(project(":test:redis"))
 }
 ~~~
 
-W Maven dodaj zależność ze zakresem `test`.
-
-~~~xml
-<dependency>
-  <groupId>com.ravcube.jcube.test</groupId>
-  <artifactId>redis</artifactId>
-  <scope>test</scope>
-</dependency>
-~~~
+Do testów Spring Boot dodaj także `spring-boot-starter-test`. Wersję startera
+ustala BOM Spring Boot aplikacji.
 
 ## Profile testowe
 
-Aktywuj profil biblioteki i odpowiadający mu profil testowy w `@ActiveProfiles`. Profil testowy uruchamia kontener i dostarcza adres połączenia. Bez niego aplikacja może połączyć się z adresem skonfigurowanym lokalnie.
+Aktywuj profil biblioteki i odpowiadający mu profil testowy w `@ActiveProfiles`.
+Profil testowy uruchamia kontener i dostarcza adres połączenia. Bez niego
+aplikacja może połączyć się z adresem skonfigurowanym lokalnie.
 
-Testy wymagają działającego Dockera lub zgodnego środowiska. Kontenery pobierają obrazy przy pierwszym uruchomieniu.
+Testy wymagają działającego Dockera lub zgodnego środowiska.
 
 ## Wybierz usługę
 

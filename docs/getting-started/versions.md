@@ -32,4 +32,4 @@ ravcube:
 
 Alternatywnie ustaw `SPRING_PROFILES_ACTIVE=redis,stream`. Dla różnych środowisk używaj plików `application-dev.yml` i `application-prod.yml`. Hasła przekazuj przez zmienne środowiskowe lub magazyn sekretów.
 
-Profile dostępne w JCube obejmują `redis`, `kafka`, `stream`, `elasticsearch`, `keycloak`, `eureka` i `fault-tolerance`. Niektóre wybierają implementację lub konfigurację połączenia, inne dostarczają ustawienia dla danego środowiska. Zawsze sprawdź przewodnik biblioteki.
+Profile dostępne w JCube obejmują `redis`, `kafka`, `stream`, `elasticsearch`, `eureka` i `fault-tolerance`. Niektóre wybierają implementację lub konfigurację połączenia, inne dostarczają ustawienia dla danego środowiska. Zawsze sprawdź przewodnik biblioteki.
