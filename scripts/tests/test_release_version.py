@@ -51,6 +51,16 @@ class ReleaseVersionTest(unittest.TestCase):
                 self.assertEqual(tag, release.tag_at_commit("release/3.0.0", "HEAD"))
                 self.assertIsNone(release.tag_at_commit("release/4.0.0", "HEAD"))
                 self.assertIn(tag, release.git("ls-remote", "--tags", "origin").stdout)
+
+                source = release.git("rev-parse", "HEAD").stdout.strip()
+                release.git("checkout", "--detach", master)
+                release.git("merge", "--no-ff", "release/3.0.0", "-m", "merge release")
+                self.assertEqual(tag, release.create_tag("release/3.0.0", promote_from=source))
+
+                Path("changed.txt").write_text("different merge content", encoding="utf-8")
+                release.git("add", "changed.txt")
+                release.git("commit", "-m", "change content")
+                self.assertEqual("v3.0.2", release.create_tag("release/3.0.0", promote_from=source))
             finally:
                 os.chdir(previous)
 

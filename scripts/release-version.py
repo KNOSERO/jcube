@@ -51,13 +51,20 @@ def tag_at_commit(branch, commit):
     return max(matching, key=version) if matching else None
 
 
-def create_tag(branch):
+def create_tag(branch, promote_from=None):
     branch_major(branch)
     for attempt in range(5):
         git("fetch", "--tags", "origin")
         existing = tag_at_commit(branch, "HEAD")
         if existing:
             return existing
+        if promote_from and git("cat-file", "-e", f"{promote_from}^{{commit}}", check=False).returncode == 0:
+            source_tag = tag_at_commit(branch, promote_from)
+            if source_tag:
+                source_tree = git("rev-parse", f"{promote_from}^{{tree}}").stdout.strip()
+                head_tree = git("rev-parse", "HEAD^{tree}").stdout.strip()
+                if source_tree == head_tree:
+                    return source_tag
         tags = git("tag", "--list", "v*").stdout.splitlines()
         tag = next_tag(branch, tags)
         git("tag", "-a", tag, "-m", f"Release {tag} ({branch})")
@@ -73,9 +80,11 @@ def create_tag(branch):
 def main():
     parser = argparse.ArgumentParser()
     commands = parser.add_subparsers(dest="command", required=True)
-    commands.add_parser("create").add_argument("branch")
+    create = commands.add_parser("create")
+    create.add_argument("branch")
+    create.add_argument("--promote-from")
     args = parser.parse_args()
-    print(create_tag(args.branch))
+    print(create_tag(args.branch, args.promote_from))
 
 
 if __name__ == "__main__":

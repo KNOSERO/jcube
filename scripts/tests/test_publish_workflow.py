@@ -48,6 +48,18 @@ class PublishWorkflowTest(unittest.TestCase):
         self.assertIn("--prerelease --latest=false", workflow)
         self.assertIn('gh release edit "$RELEASE_TAG" --prerelease=false --latest', workflow)
 
+    def test_release_tags_when_merging_into_or_from_release_branch(self):
+        workflow = (ROOT / ".github/workflows/release.yml").read_text(encoding="utf-8")
+        self.assertIn("github.event.pull_request.merged == true", workflow)
+        self.assertIn("github.event.pull_request.head.repo.full_name == github.repository", workflow)
+        self.assertIn("startsWith(github.event.pull_request.base.ref, 'release/')", workflow)
+        self.assertIn("startsWith(github.event.pull_request.head.ref, 'release/')", workflow)
+        self.assertIn(
+            "startsWith(github.event.pull_request.base.ref, 'release/') && "
+            "github.event.pull_request.base.ref || github.event.pull_request.head.ref",
+            workflow,
+        )
+
     def run_publish(self, failure):
         bash = shutil.which("bash")
         if os.name == "nt":

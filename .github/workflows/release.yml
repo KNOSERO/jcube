@@ -16,7 +16,8 @@ jobs:
     if: >-
       github.event.pull_request.merged == true &&
       github.event.pull_request.head.repo.full_name == github.repository &&
-      startsWith(github.event.pull_request.head.ref, 'release/')
+      (startsWith(github.event.pull_request.base.ref, 'release/') ||
+       startsWith(github.event.pull_request.head.ref, 'release/'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -27,11 +28,18 @@ jobs:
       - name: Create release tag
         id: tag
         env:
-          RELEASE_BRANCH: ${{ github.event.pull_request.head.ref }}
+          RELEASE_BRANCH: ${{ startsWith(github.event.pull_request.base.ref, 'release/') && github.event.pull_request.base.ref || github.event.pull_request.head.ref }}
+          TARGET_BRANCH: ${{ github.event.pull_request.base.ref }}
+          SOURCE_BRANCH: ${{ github.event.pull_request.head.ref }}
+          SOURCE_COMMIT: ${{ github.event.pull_request.head.sha }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          tag=$(python3 scripts/release-version.py create "$RELEASE_BRANCH")
+          if [[ "$TARGET_BRANCH" == "master" && "$SOURCE_BRANCH" == release/* ]]; then
+            tag=$(python3 scripts/release-version.py create "$RELEASE_BRANCH" --promote-from "$SOURCE_COMMIT")
+          else
+            tag=$(python3 scripts/release-version.py create "$RELEASE_BRANCH")
+          fi
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
       - name: Create GitHub release
