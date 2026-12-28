@@ -19,6 +19,9 @@ W GitHub Actions krok `docker info` sprawdza dostępność demona przed testami.
 Testy są wykonywalnym kontraktem zachowania. Testują obserwowalne wyniki przez
 publiczne granice i opisują scenariusz językiem domeny. Nie testują prywatnych
 pól, metod, kolekcji ani przypadkowej liczby wywołań współpracowników.
+W testach Java deklaruj jawne typy zmiennych lokalnych.
+Testy historii Data korzystają z `AuditedGenericService`. Odczyt fizycznych
+rekordów po miękkim usunięciu wymaga zapytania do PostgreSQL.
 
 ## Dobierz test do granicy
 

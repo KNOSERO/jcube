@@ -31,7 +31,7 @@ class SecurityTest {
 
     @Test
     void exposesJwtClaimsAndAuthoritiesDuringRequest() throws Exception {
-        var response = get("valid");
+        HttpResponse<String> response = get("valid");
         assertEquals(200, response.statusCode());
         assertTrue(response.body().contains("SCOPE_read"));
         assertTrue(response.body().contains("alice"));
@@ -44,7 +44,7 @@ class SecurityTest {
     }
 
     private HttpResponse<String> get(String token) throws Exception {
-        var request = HttpRequest.newBuilder(URI.create("http://localhost:" + port + "/context"));
+        HttpRequest.Builder request = HttpRequest.newBuilder(URI.create("http://localhost:" + port + "/context"));
         if (token != null) request.header("Authorization", "Bearer " + token);
         return client.send(request.GET().build(), HttpResponse.BodyHandlers.ofString());
     }
@@ -58,7 +58,7 @@ class SecurityTest {
         JwtDecoder jwtDecoder() {
             return token -> {
                 if (!token.equals("valid")) throw new BadJwtException("Invalid token");
-                var now = Instant.now();
+                Instant now = Instant.now();
                 return Jwt.withTokenValue(token).header("alg", "test")
                         .subject("alice").claim("scope", "read")
                         .issuedAt(now).expiresAt(now.plusSeconds(60)).build();

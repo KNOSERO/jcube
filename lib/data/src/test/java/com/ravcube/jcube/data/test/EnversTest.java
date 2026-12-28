@@ -2,59 +2,46 @@ package com.ravcube.jcube.data.test;
 
 import com.ravcube.jcube.data.config.TestApplication;
 import com.ravcube.jcube.data.entity.EnversTestItem;
-import com.ravcube.jcube.data.entity.QEnversTestItem;
-import com.ravcube.jcube.data.repo.EnversTestItemRepository;
+import com.ravcube.jcube.data.service.EnversTestItemService;
 import com.ravcube.jcube.data.view.EnversItemView;
-import jakarta.persistence.EntityManager;
-import org.hibernate.envers.AuditReaderFactory;
-import org.hibernate.envers.RevisionType;
-import org.hibernate.envers.query.AuditEntity;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
+import org.springframework.data.history.Revision;
+import org.springframework.data.history.RevisionMetadata.RevisionType;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.transaction.support.TransactionTemplate;
 
 import java.util.List;
 import java.util.UUID;
 
+import static com.ravcube.jcube.test.postgresql.PostgresqlTestProfiles.TEST_POSTGRESQL_PROFILE;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static com.ravcube.jcube.test.postgresql.PostgresqlTestProfiles.TEST_POSTGRESQL_PROFILE;
 
 @SpringBootTest(classes = TestApplication.class)
 @ActiveProfiles({"postgresql", TEST_POSTGRESQL_PROFILE})
 @Import(BaseEntityAuditorTest.AuditorConfiguration.class)
 class EnversTest {
 
-    @Autowired private EntityManager em;
-    @Autowired private TransactionTemplate tx;
-    @Autowired private EnversTestItemRepository repository;
+    @Autowired private EnversTestItemService service;
+    @Autowired private TransactionTemplate transactions;
 
     @Test
     void recordsCreateUpdateAndDeleteRevisions() {
         UUID id = UUID.randomUUID();
-        repository.saveAndFlush(new EnversTestItem(id, "original"));
-        tx.executeWithoutResult(status -> {
-            EnversTestItem item = repository.findById(id).orElseThrow();
-            item.setName("changed");
-            repository.saveAndFlush(item);
-        });
-        var view = repository.findOne(QEnversTestItem.enversTestItem.id.eq(id), EnversItemView.class).orElseThrow();
-        assertEquals("changed", view.getName());
-        repository.deleteById(id);
-        assertTrue(repository.findOne(QEnversTestItem.enversTestItem.id.eq(id), EnversItemView.class).isEmpty());
+        service.create(new EnversTestItem(id, "original"));
+        transactions.executeWithoutResult(status -> service.findOne(q -> q.id.eq(id)).orElseThrow().setName("changed"));
 
-        tx.executeWithoutResult(status -> {
-            var reader = AuditReaderFactory.get(em);
-            List<?> history = reader.createQuery().forRevisionsOfEntity(EnversTestItem.class, false, true)
-                    .add(AuditEntity.id().eq(id)).addOrder(AuditEntity.revisionNumber().asc()).getResultList();
-            assertEquals(3, history.size());
-            assertEquals(RevisionType.ADD, ((Object[]) history.get(0))[2]);
-            assertEquals(RevisionType.MOD, ((Object[]) history.get(1))[2]);
-            assertEquals(RevisionType.DEL, ((Object[]) history.get(2))[2]);
-            assertEquals("changed", ((EnversTestItem) ((Object[]) history.get(1))[0]).getName());
-        });
+        EnversItemView view = service.findAll(q -> q.id.eq(id), EnversItemView.class).getFirst();
+        assertEquals("changed", view.getName());
+        service.delete(id);
+
+        assertTrue(service.findAll(q -> q.id.eq(id), EnversItemView.class).isEmpty());
+        List<Revision<Integer, EnversTestItem>> history = service.findRevisions(id).getContent();
+        assertEquals(List.of(RevisionType.INSERT, RevisionType.UPDATE, RevisionType.DELETE),
+                history.stream().map(revision -> revision.getMetadata().getRevisionType()).toList());
+        assertEquals("changed", history.get(1).getEntity().getName());
     }
 }

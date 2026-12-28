@@ -5,6 +5,7 @@ import com.ravcube.jcube.data.entity.QSoftVersionedTestItem;
 import com.ravcube.jcube.data.entity.SoftVersionedTestItem;
 import com.ravcube.jcube.data.repo.SoftVersionedTestItemRepository;
 import com.ravcube.jcube.data.view.SoftVersionedItemView;
+import com.querydsl.core.types.dsl.BooleanExpression;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.OptimisticLockException;
 import org.junit.jupiter.api.AfterEach;
@@ -54,7 +55,7 @@ class SoftVersionedEntityTest {
             current.setName("changed");
             repository.saveAndFlush(current);
         });
-        var predicate = QSoftVersionedTestItem.softVersionedTestItem.id.eq(id);
+        BooleanExpression predicate = QSoftVersionedTestItem.softVersionedTestItem.id.eq(id);
         SoftVersionedItemView view = repository.findOne(predicate, SoftVersionedItemView.class).orElseThrow();
         assertEquals("changed", view.getName());
         long versionBeforeDelete = view.getVersion();

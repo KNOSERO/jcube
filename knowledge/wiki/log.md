@@ -876,3 +876,13 @@ potwierdzają nową rewizję i zachowanie pola `@NotAudited`.
 
 `AuditedGenericService.restoreLast` przywraca przedostatnią rewizję jako nową
 zmianę. Brak poprzedniej rewizji zgłasza `EntityNotFoundException`.
+
+## [2026-11-03] testy | Jawne typy Java
+
+Deklaracje `var` w testach Java zastąpiono jawnymi typami. Kompilacja testów
+modułów Cache, Data i Security zakończyła się pomyślnie.
+
+## [2026-11-03] data | Uproszczenie testu Envers
+
+Test historii korzysta z `AuditedGenericService`. Usunięto bezpośrednie
+zapytanie `AuditReader` z testów Data.

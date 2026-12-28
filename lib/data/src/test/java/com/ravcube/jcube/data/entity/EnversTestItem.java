@@ -14,7 +14,7 @@ import java.util.UUID;
 @Entity
 @Audited
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-public class EnversTestItem {
+public class EnversTestItem implements EntityClass<UUID> {
 
     @Id
     private UUID id;

@@ -5,6 +5,7 @@ import com.ravcube.jcube.data.entity.QVersionedTestItem;
 import com.ravcube.jcube.data.entity.VersionedTestItem;
 import com.ravcube.jcube.data.repo.VersionedTestItemRepository;
 import com.ravcube.jcube.data.view.VersionedItemView;
+import com.querydsl.core.types.dsl.BooleanExpression;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -37,7 +38,7 @@ class VersionedEntityTest {
             repository.saveAndFlush(current);
         });
 
-        var predicate = QVersionedTestItem.versionedTestItem.id.eq(id);
+        BooleanExpression predicate = QVersionedTestItem.versionedTestItem.id.eq(id);
         VersionedItemView view = repository.findOne(predicate, VersionedItemView.class).orElseThrow();
         assertEquals("changed", view.getName());
         assertEquals(stale.getVersion() + 1, view.getVersion());

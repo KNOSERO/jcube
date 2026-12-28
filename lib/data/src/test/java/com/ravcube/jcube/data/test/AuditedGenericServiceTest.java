@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.history.Revision;
 import org.springframework.data.history.RevisionMetadata.RevisionType;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.transaction.support.TransactionTemplate;
@@ -40,7 +41,7 @@ class AuditedGenericServiceTest {
     void restoresAuditedFieldsAsANewRevision() {
         UUID id = UUID.randomUUID();
         auditor.current.set("creator");
-        var item = new AuditedVersionedTestItem(id);
+        AuditedVersionedTestItem item = new AuditedVersionedTestItem(id);
         item.setName("original");
         item.setInternalNote("old note");
         service.create(item);
@@ -48,16 +49,16 @@ class AuditedGenericServiceTest {
 
         auditor.current.set("editor");
         transactions.executeWithoutResult(status -> {
-            var current = service.findOne(q -> q.id.eq(id)).orElseThrow();
+            AuditedVersionedTestItem current = service.findOne(q -> q.id.eq(id)).orElseThrow();
             current.setName("changed");
             current.setInternalNote("current note");
         });
-        var before = service.findOne(q -> q.id.eq(id)).orElseThrow();
+        AuditedVersionedTestItem before = service.findOne(q -> q.id.eq(id)).orElseThrow();
         auditor.current.set("restorer");
 
         service.restore(id, originalRevision);
 
-        var restored = service.findOne(q -> q.id.eq(id)).orElseThrow();
+        AuditedVersionedTestItem restored = service.findOne(q -> q.id.eq(id)).orElseThrow();
         assertEquals("original", restored.getName());
         assertEquals("current note", restored.getInternalNote());
         assertEquals(before.getVersion() + 1, restored.getVersion());
@@ -82,14 +83,14 @@ class AuditedGenericServiceTest {
     @Test
     void restoresTheRevisionBeforeTheLatestChange() {
         UUID id = UUID.randomUUID();
-        var item = new AuditedVersionedTestItem(id);
+        AuditedVersionedTestItem item = new AuditedVersionedTestItem(id);
         item.setName("original");
         service.create(item);
         transactions.executeWithoutResult(status -> service.findOne(q -> q.id.eq(id)).orElseThrow().setName("second"));
         transactions.executeWithoutResult(status -> service.findOne(q -> q.id.eq(id)).orElseThrow().setName("third"));
         long version = service.findOne(q -> q.id.eq(id)).orElseThrow().getVersion();
 
-        var restored = service.restoreLast(id);
+        AuditedVersionedTestItem restored = service.restoreLast(id);
 
         assertEquals("second", restored.getName());
         assertEquals(version + 1, restored.getVersion());
@@ -114,12 +115,12 @@ class AuditedGenericServiceTest {
         service.create(item);
 
         transactions.executeWithoutResult(status -> {
-            var current = service.findOne(q -> q.id.eq(id)).orElseThrow();
+            AuditedVersionedTestItem current = service.findOne(q -> q.id.eq(id)).orElseThrow();
             current.setName("changed");
         });
         service.delete(id);
 
-        var revisions = service.findRevisions(id).getContent();
+        List<Revision<Integer, AuditedVersionedTestItem>> revisions = service.findRevisions(id).getContent();
         assertEquals(List.of(RevisionType.INSERT, RevisionType.UPDATE, RevisionType.DELETE),
                 revisions.stream().map(revision -> revision.getMetadata().getRevisionType()).toList());
         int updateNumber = revisions.get(1).getRequiredRevisionNumber();

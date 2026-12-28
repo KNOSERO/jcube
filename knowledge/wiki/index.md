@@ -45,7 +45,7 @@ bezpośrednio na aktualnym kodzie i dokumentacji; strony o wzorcu cytują
 - [Zasady rozwoju repozytorium](concepts/repository-engineering-rules.md) —
   szczegółowe reguły inżynieryjne przeniesione z głównego `AGENTS.md`.
 - [Testowanie i test-support](concepts/testing-strategy.md) — granice i
-  równoległość testów, Testcontainers, scenariusze encji Data, Redis/SSE oraz moduły `test:*`.
+  równoległość testów, typy Java, serwisy Data, Testcontainers i moduły `test:*`.
 - [Rozwój i dokumentacja](concepts/development-workflow.md) — języki, Gradle,
   tagowanie po scaleniu do i z gałęzi release,
   limity workerów, wydania Latest i Pre-release oraz domena dokumentacji,

@@ -2,6 +2,7 @@ package com.ravcube.jcube.idempotency;
 
 import io.github.josipmusa.idempotency.core.IdempotencyStore;
 import io.restassured.response.Response;
+import io.restassured.specification.RequestSpecification;
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;
@@ -59,7 +60,7 @@ class IdempotencyWebIntegrationTest {
                 RETRY_DELAY,
                 () -> shot(idempotencyKey, false, Map.of("payload", "test")).then().statusCode(200).extract().asString()
         );
-        var replayedResponse = shot(idempotencyKey, false, Map.of("payload", "test"));
+        Response replayedResponse = shot(idempotencyKey, false, Map.of("payload", "test"));
 
         assertEquals(firstResponse, replayedResponse.then().statusCode(200).extract().asString());
         assertEquals("true", replayedResponse.header("Idempotent-Replayed"));
@@ -68,12 +69,12 @@ class IdempotencyWebIntegrationTest {
 
     @Test
     void shouldExecuteAgainWhenIdempotencyKeyIsDifferent() {
-        var firstResponse = untilSucceeds(
+        Response firstResponse = untilSucceeds(
                 WAIT_TIMEOUT,
                 RETRY_DELAY,
                 () -> shot(UUID.randomUUID().toString(), false, Map.of("payload", "test"))
         );
-        var secondResponse = shot(UUID.randomUUID().toString(), false, Map.of("payload", "test"));
+        Response secondResponse = shot(UUID.randomUUID().toString(), false, Map.of("payload", "test"));
 
         assertEquals(200, firstResponse.statusCode());
         assertEquals(200, secondResponse.statusCode());
@@ -144,7 +145,7 @@ class IdempotencyWebIntegrationTest {
     }
 
     private Response shot(String key, boolean slow, Map<String, String> payload) {
-        var request = given().port(port).contentType(APPLICATION_JSON_VALUE).header("X-Test-Slow", slow).body(payload);
+        RequestSpecification request = given().port(port).contentType(APPLICATION_JSON_VALUE).header("X-Test-Slow", slow).body(payload);
         if (key != null) {
             request.header("Idempotency-Key", key);
         }

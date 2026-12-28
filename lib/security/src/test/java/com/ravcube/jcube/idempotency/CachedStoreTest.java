@@ -24,7 +24,7 @@ class CachedStoreTest {
     private final CacheStore cacheStore = createCacheStore();
 
     private static CacheStore createCacheStore() {
-        try (var context = new AnnotationConfigApplicationContext(CacheApiConfiguration.class)) {
+        try (AnnotationConfigApplicationContext context = new AnnotationConfigApplicationContext(CacheApiConfiguration.class)) {
             return context.getBean(CacheStore.class);
         }
     }
