@@ -30,7 +30,7 @@ bezpośrednio na aktualnym kodzie i dokumentacji; strony o wzorcu cytują
 - [Katalog modułów](concepts/module-catalog.md) — publikowane biblioteki i wewnętrzne moduły testowe
   na podstawie Gradle oraz pakietów `com.ravcube.jcube.<nazwa>`.
 - [Możliwości bibliotek](concepts/library-capabilities.md) — zakres każdej
-  rodziny, nazwy API Search oraz odnośniki do przewodników.
+  rodziny, historię i cofanie zmian Data, nazwy API Search oraz odnośniki do przewodników.
 - [Konfiguracja bibliotek](concepts/library-configuration.md) — zachowanie,
   ustawienia JWT, idempotencji, odporności i kolizje transakcji Redis.
 - [Szczegóły Event](concepts/event-reference.md) i
@@ -45,7 +45,7 @@ bezpośrednio na aktualnym kodzie i dokumentacji; strony o wzorcu cytują
 - [Zasady rozwoju repozytorium](concepts/repository-engineering-rules.md) —
   szczegółowe reguły inżynieryjne przeniesione z głównego `AGENTS.md`.
 - [Testowanie i test-support](concepts/testing-strategy.md) — granice i
-  równoległość testów, Testcontainers, integracje Redis/SSE oraz moduły `test:*`.
+  równoległość testów, Testcontainers, scenariusze encji Data, Redis/SSE oraz moduły `test:*`.
 - [Rozwój i dokumentacja](concepts/development-workflow.md) — języki, Gradle,
   tagowanie po scaleniu do i z gałęzi release,
   limity workerów, wydania Latest i Pre-release oraz domena dokumentacji,

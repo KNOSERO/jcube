@@ -80,8 +80,5 @@ class OutboxAttemptEntity implements EntityClass<UUID> {
         status = result;
     }
 
-    @Override
-    public void setId(UUID id) { this.id = id; }
-
     enum Status { PENDING, COMMITTED, ROLLED_BACK, ABORTED }
 }

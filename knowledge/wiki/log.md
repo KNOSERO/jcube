@@ -764,3 +764,115 @@ w pakiecie Outbox. Pełny zestaw Event przeszedł 56 testów.
 
 Workflow uwzględnia gałąź docelową release, zachowując obsługę PR z release.
 Dodano test warunku i wyboru nazwy gałęzi wydania.
+
+## [2026-11-03] data | Kontrakt audytu encji
+
+Dodano `BaseEntity<ID>` rozszerzający `EntityClass<ID>` o daty i autorów
+utworzenia oraz aktualizacji. Uzupełniono opis Data i przewodnik biblioteki.
+Test kontraktu oraz generowanie POM i metadanych zakończyły się pomyślnie.
+
+## [2026-11-03] data | Klasa bazowa JPA
+
+Zmieniono `BaseEntity` na klasę abstrakcyjną z polami i callbackami
+`@PrePersist` oraz `@PreUpdate`. Daty ustawia cykl życia JPA.
+
+## [2026-11-03] data | Czas przy każdym zapisie
+
+Repozytorium Data odświeża `updatedAt` przy `save` również dla encji bez innych
+zmian. Dodano test integracyjny zapisu encji zarządzanej i odłączonej.
+
+## [2026-11-03] refaktoryzacja | Lombok w BaseEntity
+
+Gettery i settery klasy `BaseEntity` generuje Lombok podczas kompilacji.
+Testy klasy bazowej i generowanie metadanych zakończyły się pomyślnie.
+
+## [2026-11-03] data | Ochrona pól audytu
+
+Usunięto publiczne settery pól audytu `BaseEntity`. Czas aktualizacji jest
+ustawiany wewnętrznie przez `markUpdated()` i callbacki JPA.
+
+## [2026-11-03] data | BaseEntity bez identyfikatora
+
+Usunięto identyfikator i parametr typu z `BaseEntity`. Lombok generuje gettery
+pól audytowych. Identyfikator może być mapowany w encji potomnej.
+
+## [2026-11-03] data | Globalny dostawca autora
+
+Włączono audyt Spring Data JPA w `BlazeConfig`. Bean `AuditorAware<String>`
+dostarcza autora dla `createdBy` i `updatedBy` bez zależności od Security.
+Test audytu z H2 potwierdza ustawianie autora przy tworzeniu i aktualizacji.
+
+## [2026-11-03] data | Wersjonowanie i miękkie usuwanie
+
+Dodano klasy `VersionedEntity`, `SoftDeleteEntity` i `SoftVersionedEntity`.
+Repozytoria Data oznaczają rekordy przy `delete`, a Hibernate filtruje je po
+`softDeleted`. Testy H2 sprawdzają blokadę optymistyczną i historię Envers.
+
+## [2026-11-03] data | Ochrona przed fizycznym usunięciem
+
+Callback `@PreRemove` blokuje bezpośrednie usuwanie encji soft delete przez JPA.
+Repozytoria Data nadal wykonują miękkie usuwanie.
+
+## [2026-11-03] data | Natywne usuwanie Hibernate
+
+Zastąpiono obsługę usuwania w repozytorium przez `@SoftDelete` Hibernate.
+Test H2 potwierdza miękkie usunięcie przez bezpośrednie `EntityManager.remove`.
+Envers rejestruje usunięcie jako `DEL` dla encji oznaczonych `@Audited`.
+
+## [2026-11-03] data | Wersja przy miękkim usunięciu
+
+Integracja Hibernate zwiększa wersję `SoftVersionedEntity` przed usunięciem.
+Test H2 potwierdza wzrost wersji i odrzucenie usunięcia nieaktualnej encji.
+Sama zmiana pola w `@PreRemove` nie zwiększała wersji w bazie.
+
+## [2026-11-03] data | Metadane miękkiego usunięcia
+
+Integrator zapisuje `deletedAt` i `deletedBy` przed usunięciem. Autora pobiera
+z `AuditorAware<String>`. Repozytoria Data wykonują usuwanie soft delete
+pojedynczo również dla metod batch, aby zachować metadane.
+
+## [2026-11-03] testy | Niezależny test Envers
+
+Test historii Envers korzysta z osobnej encji `EnversTestItem` oznaczonej
+`@Audited`, bez dziedziczenia po `BaseEntity`. Testy hierarchii sprawdzają
+wersjonowanie i miękkie usuwanie.
+
+## [2026-11-03] data | Identyfikator przez konstruktor
+
+Usunięto `setId` z `EntityClass` i implementacji Outbox. Encje testowe z
+identyfikatorami nadawanymi przez aplikację przyjmują je w konstruktorze.
+
+## [2026-11-03] data | Testy PostgreSQL i Blaze
+
+Testy Data korzystają z PostgreSQL Testcontainers. Sprawdzają projekcje Blaze,
+wersjonowanie, soft delete i rewizje Envers dla audytowanych encji. Usunięto
+testy refleksji i callbacków oraz zależność H2 z modułu Data. Weryfikacja
+`:lib:data:test` zakończyła się pomyślnie na Podmanie.
+
+## [2026-11-03] data | Czytelne scenariusze encji
+
+Test hierarchii rozdzielono według wersjonowania, soft delete i ich połączenia.
+Metadane usunięcia są odczytywane jako nazwane rekordy w testach PostgreSQL.
+
+## [2026-11-03] data | Repozytorium historii Envers
+
+`AuditedGenericRepository` łączy `GenericRepository` z `RevisionRepository`.
+Fabryka Data dołącza implementację Spring Data Envers. Testy PostgreSQL
+sprawdzają odczyt rewizji, ich typy i stronicowanie dla wersjonowanych encji
+oraz encji z soft delete.
+
+## [2026-11-03] data | Serwis historii Envers
+
+`AuditedGenericService` rozszerza `GenericService` o odczyt rewizji przez
+`AuditedGenericRepository`, w tym odczyt stronicowany.
+
+## [2026-11-03] data | Przywracanie pól z rewizji
+
+`AuditedGenericService.restore` kopiuje podstawowe audytowane pola na istniejącą
+encję. Pomija wersję, identyfikator, metadane i relacje. Testy PostgreSQL
+potwierdzają nową rewizję i zachowanie pola `@NotAudited`.
+
+## [2026-11-03] data | Cofnięcie ostatniej zmiany
+
+`AuditedGenericService.restoreLast` przywraca przedostatnią rewizję jako nową
+zmianę. Brak poprzedniej rewizji zgłasza `EntityNotFoundException`.

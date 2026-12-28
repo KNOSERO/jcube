@@ -11,6 +11,8 @@ import com.querydsl.core.types.dsl.PathBuilder;
 import com.querydsl.jpa.JPQLSerializer;
 import com.querydsl.jpa.JPQLTemplates;
 import com.ravcube.jcube.data.repository.EntityViewExecutor;
+import com.ravcube.jcube.data.entity.BaseEntity;
+import com.ravcube.jcube.data.entity.SoftDeleteEntity;
 import jakarta.persistence.EntityManager;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
@@ -34,6 +36,7 @@ class EntityViewExecutorImpl<T, ID extends Serializable>
     private final EntityPath<T> path;
     private final PathBuilder<T> builder;
     private final EntityManager entityManager;
+    private final boolean softDeletable;
     private CriteriaBuilderFactory criteriaBuilderFactory;
     private EntityViewManager entityViewManager;
 
@@ -43,10 +46,50 @@ class EntityViewExecutorImpl<T, ID extends Serializable>
                                   EntityViewManager entityViewManager) {
         super(info, entityManager);
         this.entityManager = entityManager;
+        this.softDeletable = SoftDeleteEntity.class.isAssignableFrom(info.getJavaType());
         this.criteriaBuilderFactory = criteriaBuilderFactory;
         this.entityViewManager = entityViewManager;
         this.path = SimpleEntityPathResolver.INSTANCE.createPath(info.getJavaType());
         this.builder = new PathBuilder<>(path.getType(), path.getMetadata());
+    }
+
+    @Override
+    @Transactional
+    public <S extends T> S save(S entity) {
+        if (entity instanceof BaseEntity audited) {
+            audited.markUpdated();
+        }
+        return super.save(entity);
+    }
+
+    @Override
+    @Transactional
+    public void deleteAllInBatch(Iterable<T> entities) {
+        if (softDeletable) {
+            deleteAll(entities);
+        } else {
+            super.deleteAllInBatch(entities);
+        }
+    }
+
+    @Override
+    @Transactional
+    public void deleteAllByIdInBatch(Iterable<ID> ids) {
+        if (softDeletable) {
+            deleteAllById(ids);
+        } else {
+            super.deleteAllByIdInBatch(ids);
+        }
+    }
+
+    @Override
+    @Transactional
+    public void deleteAllInBatch() {
+        if (softDeletable) {
+            deleteAll();
+        } else {
+            super.deleteAllInBatch();
+        }
     }
 
     @Override

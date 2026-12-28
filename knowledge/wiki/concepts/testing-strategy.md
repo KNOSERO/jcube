@@ -48,6 +48,18 @@ chronią ten zasób przez `@ResourceLock`. Nowe testy muszą zachować tę zasad
 Blokady JUnit działają w obrębie jednego procesu testowego. Przy współdzieleniu
 usługi między procesami izoluj również nazwy baz, indeksów i topiców.
 
+## Data i PostgreSQL
+
+Testy `lib:data` używają profilu PostgreSQL z `test:postgresql`. Scenariusze
+sprawdzają publiczne repozytoria, projekcje Blaze, wersjonowanie, miękkie
+usuwanie i historię Envers dla encji z `@Audited`. Autor testowy jest lokalny
+dla wątku, dzięki czemu równoległe klasy nie nadpisują sobie kontekstu audytu.
+Testy bezpośredniego `EntityManager.remove` sprawdzają też zachowanie natywnego
+usuwania Hibernate.
+Scenariusze są rozdzielone na [wersjonowanie](../../../lib/data/src/test/java/com/ravcube/jcube/data/test/VersionedEntityTest.java),
+[soft delete](../../../lib/data/src/test/java/com/ravcube/jcube/data/test/SoftDeleteEntityTest.java)
+i [wersjonowane soft delete](../../../lib/data/src/test/java/com/ravcube/jcube/data/test/SoftVersionedEntityTest.java).
+
 ## Wspólne moduły
 
 `test:common` udostępnia infrastrukturę współdzielonych kontenerów.
