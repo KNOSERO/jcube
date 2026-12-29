@@ -89,7 +89,7 @@ Unikaj cykli między bibliotekami. Konsument dodaje potrzebne artefakty i import
   przez system i unikalnych identyfikatorów danych. Dla współdzielonego stanu,
   którego nie można odizolować, stosuj `@ResourceLock` z nazwą zasobu.
   Metody jednej klasy domyślnie wykonują się kolejno.
-- Dla PostgreSQL, Redis, Kafka, Elasticsearch, Keycloak i Eureka używaj
+- Dla PostgreSQL, Redis, Kafka, Elasticsearch i Keycloak używaj
   istniejących `test:*` oraz Testcontainers, gdy zachowanie zewnętrznej usługi
   ma znaczenie. Nie twórz atrap kontenerów.
 - Dla asynchroniczności czekaj na warunek przez `test:awaitility`; nie używaj

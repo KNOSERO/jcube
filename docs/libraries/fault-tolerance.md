@@ -28,12 +28,12 @@ Wersję ustala [BOM JCube](../index.md). W Maven użyj podanych współrzędnych
 
 ## Konfiguracja
 
-Włącz profil `fault-tolerance`. Jeżeli korzystasz z Eureka, aktywuj oba profile.
+Włącz profil `fault-tolerance`.
 
 ~~~yaml
 spring:
   profiles:
-    active: eureka,fault-tolerance
+    active: fault-tolerance
 ravcube:
   fault-tolerance:
     circuitbreaker:

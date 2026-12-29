@@ -57,10 +57,6 @@
     </dependency>
     <dependency>
       <groupId>com.ravcube.jcube</groupId>
-      <artifactId>eureka</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>com.ravcube.jcube</groupId>
       <artifactId>search</artifactId>
     </dependency>
     <dependency>

@@ -53,6 +53,6 @@ W środowisku produkcyjnym możesz ustawić `SPRING_PROFILES_ACTIVE` i zmienne p
 | [Logger](../libraries/logger.md) | `LoggerConfiguration` | bez wymaganego profilu |
 | [Security](../libraries/security.md) | `SecurityConfiguration` | bez wymaganego profilu |
 
-Idempotency jest częścią Security i korzysta z autokonfiguracji Spring Boot. Eureka i Odporność dostarczają ustawienia przez profile opisane w ich przewodnikach.
+Idempotency jest częścią Security i korzysta z autokonfiguracji Spring Boot. Odporność dostarcza ustawienia przez profil opisany w przewodniku.
 
 Adresy usług, dane dostępowe i pakiety repozytoriów należą do konfiguracji aplikacji. Hasła przechowuj w sekretach środowiska.

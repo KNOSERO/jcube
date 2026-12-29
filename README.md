@@ -51,7 +51,7 @@ class JcubeConfiguration {}
 | Wyszukiwanie w Elasticsearch | [Search](docs/libraries/search.md) |
 | SSE i komunikacja między instancjami | [Stream](docs/libraries/stream.md) · [Pub/Sub](docs/libraries/pubsub.md) |
 | Logowanie i ochrona przed duplikatami | [Logger](docs/libraries/logger.md) · [Idempotency](docs/libraries/idempotency.md) |
-| Bezpieczeństwo i wykrywanie usług | [Security](docs/libraries/security.md) · [Eureka](docs/libraries/eureka.md) |
+| Bezpieczeństwo | [Security](docs/libraries/security.md) |
 | Odporność integracji | [Fault Tolerance](docs/libraries/fault-tolerance.md) |
 | Testy z kontenerami | [Moduły testowe](docs/test-modules/index.md) |
 

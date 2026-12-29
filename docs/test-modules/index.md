@@ -32,6 +32,5 @@ Testy wymagają działającego Dockera lub zgodnego środowiska.
 - [PostgreSQL](postgresql.md)
 - [Elasticsearch](elasticsearch.md)
 - [Keycloak](keycloak.md)
-- [Eureka](eureka.md)
 - [Oczekiwanie na warunek](awaitility.md)
 - [Wspólna infrastruktura](common.md)

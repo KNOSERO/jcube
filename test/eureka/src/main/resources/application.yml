@@ -1,6 +1,0 @@
-ravcube:
-  testcontainers:
-    eureka:
-      enabled: false
-      image: docker.io/steeltoeoss/eureka-server@sha256:b0e04282290f1c21bd04ab2cbc5630af14d5a3cfd363fbb9281604207dea6e73
-      count: 1

@@ -44,7 +44,6 @@ dependencies {
     implementation("com.ravcube.jcube:event")
     implementation("com.ravcube.jcube:logger")
     implementation("com.ravcube.jcube:stream")
-    implementation("com.ravcube.jcube:eureka")
     implementation("com.ravcube.jcube:search")
     implementation("com.ravcube.jcube:security")
     add(expectedSpring.name, platform("org.springframework.boot:spring-boot-dependencies:$boot"))
@@ -67,7 +66,6 @@ tasks.register("verifySpringSelection") {
             "com.ravcube.jcube:cache",
             "com.ravcube.jcube:data",
             "com.ravcube.jcube:event",
-            "com.ravcube.jcube:eureka",
             "com.ravcube.jcube:search",
             "com.ravcube.jcube:security",
             "org.springframework.data:spring-data-redis",

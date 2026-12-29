@@ -39,7 +39,6 @@ module.exports = {
         ]),
         'libraries/logger',
         topic('Security', 'libraries/security', ['libraries/idempotency', 'libraries/fault-tolerance']),
-        'libraries/eureka',
       ],
     },
     topic('Moduły testowe', 'test-modules/index', [
@@ -48,7 +47,6 @@ module.exports = {
       'test-modules/postgresql',
       'test-modules/elasticsearch',
       'test-modules/keycloak',
-      'test-modules/eureka',
       'test-modules/awaitility',
       'test-modules/common',
     ]),

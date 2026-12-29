@@ -137,7 +137,6 @@ do konfiguracji i przykładów użycia.
 | [Logger](libraries/logger.md) | `com.ravcube.jcube:logger` | Logowanie aplikacyjne |
 | [Idempotency](libraries/idempotency.md) | `com.ravcube.jcube:security` | Ochrona przed powtórzeniem żądania |
 | [Security](libraries/security.md) | `com.ravcube.jcube:security` | Uwierzytelnianie JWT |
-| [Eureka](libraries/eureka.md) | `com.ravcube.jcube:eureka` | Rejestracja i odkrywanie usług |
 | [Odporność](libraries/fault-tolerance.md) | `com.ravcube.jcube:security` | Circuit breaker dla OpenFeign |
 
 Każda biblioteka jest publikowana jako jeden artefakt JAR.

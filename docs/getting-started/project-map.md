@@ -11,7 +11,6 @@
 | Logowanie aplikacyjne | [Logger](../libraries/logger.md) |
 | Ochrona przed powtórzeniem żądania | [Idempotency](../libraries/idempotency.md) |
 | Uwierzytelnianie JWT | [Security](../libraries/security.md) |
-| Rejestracja usług | [Eureka](../libraries/eureka.md) |
 | Circuit breaker dla OpenFeign | [Odporność](../libraries/fault-tolerance.md) |
 
 Przykłady testowania usług zewnętrznych znajdziesz w [modułach testowych](../test-modules/index.md).

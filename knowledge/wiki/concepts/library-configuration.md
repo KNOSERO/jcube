@@ -51,16 +51,12 @@ Ustaw `ravcube.search.uris`, dane dostępu oraz opcjonalnie
 `ravcube.search.base-packages`. Predykaty obsługują m.in. term, match, zakresy
 oraz zagnieżdżone pola.
 
-## Security i Eureka
+## Security
 
 [Security](../../../lib/security) udostępnia po imporcie `SecurityConfiguration`
 łańcuch JWT i kontekst żądania. Adres wystawcy ustawia aplikacja przez
 `spring.security.oauth2.resourceserver.jwt.issuer-uri`. Biblioteka nie udostępnia
 endpointów logowania ani klienta dostawcy tożsamości.
-
-[Eureka](../../../lib/eureka) mapuje `ravcube.eureka.default-zones`,
-`ravcube.eureka.app-name` oraz ustawienia odświeżania rejestru i dzierżawy
-na konfigurację klienta Spring Cloud. Profil `eureka` aktywuje ustawienia.
 
 ## Odporność i logowanie
 

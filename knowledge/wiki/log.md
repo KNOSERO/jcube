@@ -886,3 +886,7 @@ modułów Cache, Data i Security zakończyła się pomyślnie.
 
 Test historii korzysta z `AuditedGenericService`. Usunięto bezpośrednie
 zapytanie `AuditReader` z testów Data.
+
+## [2026-12-29] biblioteki | Usunięcie Eureki
+
+Usunięto moduły lib:eureka i test:eureka, ich dokumentację oraz wpisy w Gradle i weryfikacji konsumentów. Aplikacje mogą konfigurować Spring Cloud Netflix samodzielnie.
