@@ -1,6 +1,6 @@
 # Logowanie w serwisach
 
-Zaimportuj `LoggerConfiguration` zgodnie z [instalacją](../logger.md). Wstrzyknij `LoggerFactory` i utwórz logger dla klasy.
+Dodaj [Logger](../logger.md) do aplikacji Spring Boot. Wstrzyknij `LoggerFactory` i utwórz logger dla klasy.
 
 ```java
 import com.ravcube.jcube.logger.Logger;

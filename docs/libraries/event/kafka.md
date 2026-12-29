@@ -2,7 +2,7 @@
 
 ## Konfiguracja odbiorcy
 
-Dodaj zależności i importy z [Event](../event.md). Dla Boot 4 dodaj `runtimeOnly("org.springframework.boot:spring-boot-kafka")`. Włącz profil `kafka`.
+Dodaj zależności z [Event](../event.md). Dla Boot 4 dodaj `runtimeOnly("org.springframework.boot:spring-boot-kafka")`. Włącz profil `kafka`.
 
 ```yaml
 spring:

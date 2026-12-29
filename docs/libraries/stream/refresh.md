@@ -4,21 +4,9 @@ Załóżmy, że klient obserwuje zamówienie `42` przez `GET /streams/orders/42`
 
 ## 1. Skonfiguruj Stream
 
-Dodaj zależności i importy z [przewodnika Stream](../stream.md). Włącz profile `stream,redis` i ustaw połączenie z Redis.
+Dodaj zależności z [przewodnika Stream](../stream.md). Połączenie Redis i profile ustaw według [wspólnej konfiguracji Stream i Pub/Sub](configuration.md).
 
-~~~yaml
-spring:
-  application:
-    name: orders
-  profiles:
-    active: stream,redis
-ravcube:
-  redis:
-    host: ${REDIS_HOST:localhost}
-    port: ${REDIS_PORT:6379}
-~~~
-
-Stream sam importuje Pub/Sub. Przy zwykłym zgłaszaniu zmian nie dodajesz osobnej konfiguracji publishera ani listenera Redis.
+Spring Boot rejestruje Stream i Pub/Sub. Przy zgłaszaniu zmian nie dodajesz osobnej konfiguracji publishera ani listenera Redis.
 
 ## 2. `RefreshNotifier.publish(...)` w serwisie
 

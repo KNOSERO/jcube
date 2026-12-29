@@ -18,17 +18,7 @@ dependencies {
 
 ### Konfiguracja Spring
 
-Zaimportuj konfigurację w klasie aplikacji lub osobnej klasie `@Configuration`.
-
-```java
-import com.ravcube.jcube.cache.config.CacheApiConfiguration;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Import;
-
-@Configuration
-@Import(CacheApiConfiguration.class)
-class CacheConfiguration {}
-```
+Spring Boot automatycznie rejestruje `CacheStore`. Profil `redis` wybiera Redis, a bez niego działa magazyn lokalny.
 
 ### application.yml
 

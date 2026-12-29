@@ -21,17 +21,7 @@ dependencies {
 
 ### Konfiguracja Spring
 
-Zaimportuj konfigurację w klasie aplikacji lub osobnej klasie `@Configuration`.
-
-```java
-import com.ravcube.jcube.security.SecurityConfiguration;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Import;
-
-@Configuration
-@Import(SecurityConfiguration.class)
-class ApplicationSecurity {}
-```
+W aplikacji servletowej konfiguracja JWT włącza domyślny łańcuch Security. Własny `SecurityFilterChain` zastępuje domyślny. Konfiguracja działa także z własnym beanem `JwtDecoder`.
 
 ### application.yml
 

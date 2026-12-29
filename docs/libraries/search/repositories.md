@@ -38,7 +38,7 @@ class OrderSearchService extends SearchService<OrderDocument, String> {
 }
 ```
 
-Włącz profil `elasticsearch` i zaimportuj `SearchConfiguration`. Skanowanie repozytoriów korzysta z `ravcube.search.base-packages`. Serwis udostępnia `findById`, `findOne`, `findAll`, `findPage`, `count`, `exists`, `create`, `createAll`, `delete` i `deleteById`.
+Włącz profil `elasticsearch`. Spring Boot automatycznie rejestruje konfigurację Search. Skanowanie repozytoriów korzysta z `ravcube.search.base-packages`. Serwis udostępnia `findById`, `findOne`, `findAll`, `findPage`, `count`, `exists`, `create`, `createAll`, `delete` i `deleteById`.
 
 ## Zapis i odczyt
 

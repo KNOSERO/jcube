@@ -107,7 +107,7 @@ Docusaurus. Przewodniki bibliotek należą do `docs/libraries/`, orientacja proj
 do `docs/index.md` i `docs/getting-started/`; zmiany
 stron wymagają aktualizacji `docs-site/sidebars.js`.
 
-Każda biblioteka ma stronę wejściową z zależnościami, importami konfiguracji i YAML.
+Każda biblioteka ma stronę wejściową z zależnościami, warunkami autokonfiguracji i YAML.
 Szczegóły użycia umieszczaj na stronach podrzędnych. Dokumentacja publiczna
 koncentruje się na bibliotekach aplikacyjnych.
 

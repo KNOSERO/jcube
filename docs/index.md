@@ -89,4 +89,4 @@ W Maven ustaw ten URL w `repositories` i zgodny identyfikator serwera w `setting
 | [Security](libraries/security.md) | JWT, idempotencja i odporność |
 | [Eureka](libraries/eureka.md) | Rejestracja i odkrywanie usług |
 
-JCube publikuje własne klasy. Aplikacja deklaruje potrzebne biblioteki Spring, sterowniki i pozostałe integracje. Każdy przewodnik pokazuje zależności, importy konfiguracji i YAML.
+JCube publikuje własne klasy. Aplikacja deklaruje potrzebne biblioteki Spring, sterowniki i pozostałe integracje. Spring Boot rejestruje konfiguracje automatycznie. Przewodniki pokazują zależności, warunki aktywacji i YAML.

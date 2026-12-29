@@ -21,41 +21,15 @@ dependencies {
 
 ### Konfiguracja Spring
 
-Zaimportuj konfigurację w klasie aplikacji lub osobnej klasie `@Configuration`.
-
-```java
-import com.ravcube.jcube.stream.StreamConfiguration;
-import com.ravcube.jcube.logger.LoggerConfiguration;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Import;
-
-@Configuration
-@Import({StreamConfiguration.class, LoggerConfiguration.class})
-class StreamsConfiguration {}
-```
+Profile `stream,redis` automatycznie rejestrują Stream i Pub/Sub. Dodaj bibliotekę Logger, aby udostępnić `LoggerFactory`.
 
 ### application.yml
 
-```yaml
-spring:
-  application:
-    name: orders
-  profiles:
-    active: stream,redis
-ravcube:
-  redis:
-    host: ${REDIS_HOST:localhost}
-    port: ${REDIS_PORT:6379}
-  stream:
-    path: /streams
-    timeout: 30m
-    max-ids-per-subscription: 100
-    max-subscriptions: 1000
-```
+Zastosuj [wspólną konfigurację Redis, Stream i Pub/Sub](stream/configuration.md). Ustawia ona profile, połączenie, nazwę usługi i limity SSE.
 
 ## Przewodniki
 
 - [Zgłaszanie zmian](stream/refresh.md)
 - [Subskrypcje SSE](stream/sse.md)
-- [Profile i limity](stream/configuration.md)
+- [Wspólna konfiguracja Redis, Stream i Pub/Sub](stream/configuration.md)
 - [Redis Pub/Sub](pubsub.md)

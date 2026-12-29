@@ -12,6 +12,15 @@ szczegóły potrzebne przy analizie działania i zmianach bibliotek. Wartości
 domyślne można sprawdzić w plikach `application-*.yml` i konfiguracjach Spring
 w katalogach źródłowych.
 
+Biblioteki rejestrują konfiguracje przez `AutoConfiguration.imports`. Cache i Logger
+działają po dodaniu zależności. Search wymaga profilu `elasticsearch`, Pub/Sub
+profilu `redis`, a Stream profili `stream,redis` oraz Logger. Event wymaga
+Logger i Spring Kafka. Outbox włącza ustawienie `ravcube.event.outbox.connect.url`
+oraz zależności Data i Logger. Security w aplikacji servletowej aktywuje łańcuch
+przy konfiguracji JWT lub własnym `JwtDecoder`. Data wymaga źródła danych i
+klas stosu JPA, Envers, QueryDSL i Blaze. Eureka korzysta z autokonfiguracji
+startera Spring Cloud. Szczegóły zależności podają przewodniki w `docs/libraries/`.
+
 ## Cache i Pub/Sub
 
 [Cache](../../../lib/cache) udostępnia `CacheStore` z operacjami get, put,
@@ -28,6 +37,8 @@ Konfiguracja połączenia korzysta z `spring.data.redis.*` i ustawień
 [Pub/Sub](../../../lib/stream/src/main/java/com/ravcube/jcube/pubsub) przekazuje tekst aktywnym subskrybentom.
 `MessageHandler.channel()` wskazuje kanał, a `onMessage` odbiera tekst.
 Redis nie przechowuje wiadomości dla rozłączonych odbiorców.
+Publiczny [przewodnik konfiguracji](../../../docs/libraries/stream/configuration.md)
+zawiera wspólny przykład YAML dla Stream i Pub/Sub.
 
 ## Idempotency
 
@@ -40,8 +51,10 @@ potrzebny jest współdzielony magazyn.
 ## Data i Search
 
 [Data](../../../lib/data) łączy Spring Data JPA, QueryDSL i Blaze Entity Views.
-[`BlazeConfig`](../../../lib/data/src/main/java/com/ravcube/jcube/data/config/BlazeConfig.java)
-jest autokonfiguracją Spring Boot. [Rejestrator](../../../lib/data/src/main/java/com/ravcube/jcube/data/config/DataScanningRegistrar.java)
+[`DataAutoConfiguration`](../../../lib/data/src/main/java/com/ravcube/jcube/data/config/DataAutoConfiguration.java)
+jest główną autokonfiguracją Spring Boot i importuje
+[`BlazeConfig`](../../../lib/data/src/main/java/com/ravcube/jcube/data/config/BlazeConfig.java).
+[Rejestrator](../../../lib/data/src/main/java/com/ravcube/jcube/data/config/DataScanningRegistrar.java)
 domyślnie skanuje pakiety autokonfiguracji aplikacji. Właściwość
 `ravcube.data.base-packages` pozwala dodać kolejne pakiety. Klasy Q generuje procesor
 QueryDSL w projekcie konsumenta podczas kompilacji.

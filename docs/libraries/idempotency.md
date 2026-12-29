@@ -15,7 +15,7 @@ dependencies {
 }
 ```
 
-Dla wspólnego magazynu dodaj [Cache](cache.md), zaimportuj `CacheApiConfiguration` i włącz profil `redis`.
+Dla wspólnego magazynu dodaj [Cache](cache.md) i włącz profil `redis`. Cache rejestruje się automatycznie.
 
 ```yaml
 spring:

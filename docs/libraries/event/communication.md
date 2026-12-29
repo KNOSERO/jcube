@@ -61,6 +61,6 @@ public record OrderCreated(String id) implements DomainEvent {
 }
 ```
 
-Producent Outbox zapisuje wiadomość wraz z danymi biznesowymi. Odbiorca importuje Event, włącza profil `kafka` i rejestruje listener dla tego samego typu. Udostępnij klasę zdarzenia obu aplikacjom i skonfiguruj zaufane pakiety. Szczegóły znajdują się w [Kafka](kafka.md) i [Outbox](../outbox.md).
+Producent Outbox zapisuje wiadomość wraz z danymi biznesowymi. Odbiorca dodaje Event, włącza profil `kafka` i rejestruje listener dla tego samego typu. Udostępnij klasę zdarzenia obu aplikacjom i skonfiguruj zaufane pakiety. Szczegóły znajdują się w [Kafka](kafka.md) i [Outbox](../outbox.md).
 
 Przy bezpośrednim Kafka publikacja następuje po zakończeniu transakcji. Awaria procesu może spowodować utratę wiadomości. Dla trwałego zapisu wybierz Outbox. Odbiorca powinien tolerować ponowne dostarczenie.

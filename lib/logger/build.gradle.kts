@@ -4,6 +4,7 @@ plugins {
 
 dependencies {
     compileOnly(libs.spring.context)
+    compileOnly(libs.spring.boot.autoconfigure)
 }
 
 configurations.testImplementation {

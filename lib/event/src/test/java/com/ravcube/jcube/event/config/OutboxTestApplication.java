@@ -1,7 +1,5 @@
 package com.ravcube.jcube.event.config;
 
-import com.ravcube.jcube.outbox.EventOutboxConfiguration;
-import com.ravcube.jcube.logger.LoggerConfiguration;
 import com.ravcube.jcube.test.common.container.TestContainerNetwork;
 import java.util.Map;
 import java.util.UUID;
@@ -9,8 +7,6 @@ import org.springframework.boot.SpringBootConfiguration;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.context.ApplicationContextInitializer;
 import org.springframework.context.ConfigurableApplicationContext;
-import org.springframework.context.annotation.Import;
-import com.ravcube.jcube.event.EventConfiguration;
 import org.springframework.context.event.ContextClosedEvent;
 import org.springframework.core.env.ConfigurableEnvironment;
 import org.springframework.core.env.MapPropertySource;
@@ -20,11 +16,6 @@ import org.testcontainers.utility.DockerImageName;
 
 @SpringBootConfiguration
 @EnableAutoConfiguration
-@Import({
-        EventOutboxConfiguration.class,
-        EventConfiguration.class,
-        LoggerConfiguration.class
-})
 public class OutboxTestApplication implements ApplicationContextInitializer<ConfigurableApplicationContext> {
 
     @Override

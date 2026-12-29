@@ -23,18 +23,7 @@ dependencies {
 
 ### Konfiguracja Spring
 
-Zaimportuj konfigurację w klasie aplikacji lub osobnej klasie `@Configuration`.
-
-```java
-import com.ravcube.jcube.event.EventConfiguration;
-import com.ravcube.jcube.logger.LoggerConfiguration;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Import;
-
-@Configuration
-@Import({EventConfiguration.class, LoggerConfiguration.class})
-class EventsConfiguration {}
-```
+Spring Boot automatycznie rejestruje `EventPublisher`, gdy dostępne są zależności Event i Logger. Wstrzyknij go do serwisu aplikacji.
 
 ### application.yml
 

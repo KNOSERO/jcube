@@ -919,3 +919,19 @@ eksportu używanego przez `doc-build`.
 Menu publiczne zawiera Jak zacząć oraz osiem bibliotek na tym samym poziomie.
 Strony modułów opisują zależności, konfigurację Spring i YAML. Szczegóły użycia
 znajdują się na stronach podrzędnych. Usunięto publiczne strony modułów testowych.
+
+## [2026-12-29] dokumentacja | Wspólna konfiguracja Stream i Pub/Sub
+
+Konfiguracja Redis i profili Stream oraz Pub/Sub znajduje się w
+[jednym przewodniku](../../docs/libraries/stream/configuration.md).
+Pozostałe strony odsyłają do wspólnego przykładu YAML.
+
+## [2026-12-29] biblioteki | Autokonfiguracja Spring Boot
+
+Dodano rejestrację konfiguracji Cache, Logger, Search, Security, Event, Outbox,
+Stream i Pub/Sub przez mechanizm Spring Boot. Przewodniki opisują warunki
+aktywacji bez ręcznego `@Import`.
+
+## [2026-12-29] biblioteki | Główna autokonfiguracja Data
+
+DataAutoConfiguration importuje BlazeConfig i przejmuje warunki oraz kolejność autokonfiguracji. Event jest uruchamiany przed Data.

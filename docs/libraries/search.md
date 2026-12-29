@@ -18,17 +18,7 @@ dependencies {
 
 ### Konfiguracja Spring
 
-Zaimportuj konfigurację w klasie aplikacji lub osobnej klasie `@Configuration`.
-
-```java
-import com.ravcube.jcube.search.config.SearchConfiguration;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Import;
-
-@Configuration
-@Import(SearchConfiguration.class)
-class SearchConfig {}
-```
+Profil `elasticsearch` automatycznie włącza konfigurację repozytoriów Search. Ustaw pakiety repozytoriów w YAML.
 
 ### application.yml
 

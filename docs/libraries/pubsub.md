@@ -12,25 +12,9 @@ dependencies {
 }
 ```
 
-```java
-import com.ravcube.jcube.pubsub.PubSubConfiguration;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Import;
+Spring Boot rejestruje `Publisher` i odbiorców `MessageHandler` automatycznie po włączeniu profilu `redis`.
 
-@Configuration
-@Import(PubSubConfiguration.class)
-class PubSubConfig {}
-```
-
-```yaml
-spring:
-  profiles:
-    active: redis
-ravcube:
-  redis:
-    host: ${REDIS_HOST:localhost}
-    port: ${REDIS_PORT:6379}
-```
+Konfigurację połączenia i profilu znajdziesz we wspólnym przewodniku [Redis, Stream i Pub/Sub](stream/configuration.md). Przy samym Pub/Sub pomiń ustawienia Stream i włącz profil `redis`.
 
 ## Publikacja i odbiór
 

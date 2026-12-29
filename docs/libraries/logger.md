@@ -17,17 +17,7 @@ dependencies {
 
 ### Konfiguracja Spring
 
-Zaimportuj konfigurację w klasie aplikacji lub osobnej klasie `@Configuration`.
-
-```java
-import com.ravcube.jcube.logger.LoggerConfiguration;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Import;
-
-@Configuration
-@Import(LoggerConfiguration.class)
-class LoggingConfiguration {}
-```
+Spring Boot automatycznie rejestruje `LoggerFactory`. Możesz dostarczyć własny bean `LoggerFactory`, aby zastąpić domyślną implementację.
 
 ### application.yml
 

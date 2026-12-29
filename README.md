@@ -27,17 +27,7 @@ dependencies {
 
 Zastąp `1.2.3` wersją wydania JCube. Publikacja do GitHub Packages i Maven Central wymaga ręcznego uruchomienia workflow. Konfigurację dostępu znajdziesz w [instrukcji instalacji](docs/index.md).
 
-Następnie zaimportuj konfigurację biblioteki w Spring.
-
-~~~java
-import com.ravcube.jcube.cache.config.CacheApiConfiguration;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Import;
-
-@Configuration
-@Import(CacheApiConfiguration.class)
-class JcubeConfiguration {}
-~~~
+Spring Boot automatycznie rejestruje `CacheStore`. Dla lokalnego magazynu nie trzeba dodawać konfiguracji Spring.
 
 [Przykład użycia Cache](docs/libraries/cache.md) pokazuje też konfigurację Redis.
 

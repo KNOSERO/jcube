@@ -1,6 +1,6 @@
 # JWT i kontekst użytkownika
 
-Zaimportuj `SecurityConfiguration` oraz dodaj startery z [Security](../security.md). Aplikacja potrzebuje wystawcy OIDC z dostępnymi kluczami podpisu.
+Dodaj startery z [Security](../security.md). Spring Boot rejestruje konfigurację Security po ustawieniu wystawcy JWT lub dostarczeniu własnego `JwtDecoder`. Aplikacja potrzebuje dostępnych kluczy podpisu.
 
 ## Wystawca
 

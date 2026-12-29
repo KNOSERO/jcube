@@ -39,17 +39,7 @@ Wersję integracji Hibernate dobierz według [widoków Blaze](data/views.md). Dl
 
 ### Konfiguracja Spring
 
-```java
-import com.ravcube.jcube.event.EventConfiguration;
-import com.ravcube.jcube.outbox.EventOutboxConfiguration;
-import com.ravcube.jcube.logger.LoggerConfiguration;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Import;
-
-@Configuration
-@Import({EventConfiguration.class, EventOutboxConfiguration.class, LoggerConfiguration.class})
-class OutboxConfiguration {}
-```
+Ustawienie `ravcube.event.outbox.connect.url` uruchamia autokonfigurację Outbox, gdy dostępne są Data i Logger. Pozostałe wymagane ustawienia podaj w YAML.
 
 ### application.yml
 
