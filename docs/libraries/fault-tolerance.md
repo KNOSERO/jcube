@@ -60,7 +60,7 @@ class PaymentsFallback implements PaymentsClient {
 }
 ```
 
-Dodaj `payments.url` do konfiguracji aplikacji. Jeśli używasz nazwy usługi w Eureka, pomiń URL i dodaj starter LoadBalancer. Fallback musi być beanem Spring. Dobierz odpowiedź awaryjną do znaczenia operacji.
+Dodaj `payments.url` do konfiguracji aplikacji. Fallback musi być beanem Spring. Dobierz odpowiedź awaryjną do znaczenia operacji.
 
 ## Strojenie
 

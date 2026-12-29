@@ -66,7 +66,6 @@ Nalezy uzyc:
 
 Przyklad:
 
-- Eureka
 
 ### Jesli to modul oparty o `jdbc:tc`
 
@@ -209,11 +208,6 @@ Ten plik ma zawierac:
 - `enabled: true`
 - dodatkowe wspolne ustawienia testowe dla tego profilu, jesli sa potrzebne
 
-Przyklad dla Eureka:
-
-- szybsze interwaly klienta
-- testowe `eureka.instance.*`
-
 ### Krok 6. Dodaj README modulu
 
 Trzeba utworzyc `README.md` w nowym module `test:*`.
@@ -255,7 +249,6 @@ Nie nalezy:
 
 - przepisywac `spring.elasticsearch.uris`
 - przepisywac `spring.data.redis.host`
-- przepisywac wspolnych ustawien Eureka
 - duplikowac `enabled` i `image` w testach modulu docelowego
 
 To ma zostac w module `test:*`.

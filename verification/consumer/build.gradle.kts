@@ -47,7 +47,6 @@ val requiredRuntimeModules = mapOf(
     "search" to setOf("org.springframework.boot:spring-boot-starter-data-elasticsearch"),
     "security" to setOf("org.springframework.boot:spring-boot-starter-oauth2-resource-server",
         "io.github.josipmusa:idempotency-spring-boot-starter"),
-    "eureka" to setOf("org.springframework.cloud:spring-cloud-starter-netflix-eureka-client"),
 )
 
 val libraryRuntimes = requiredRuntimeModules.keys.associateWith { library ->
@@ -71,7 +70,6 @@ dependencies {
     implementation("com.ravcube.jcube:event")
     implementation("com.ravcube.jcube:logger")
     implementation("com.ravcube.jcube:stream")
-    implementation("com.ravcube.jcube:eureka")
     implementation("com.ravcube.jcube:search")
     implementation("com.ravcube.jcube:security")
     // The consumer directly references these public types.
@@ -98,7 +96,6 @@ tasks.register("verifySpringSelection") {
             "com.ravcube.jcube:cache",
             "com.ravcube.jcube:data",
             "com.ravcube.jcube:event",
-            "com.ravcube.jcube:eureka",
             "com.ravcube.jcube:search",
             "com.ravcube.jcube:security",
             "org.springframework.data:spring-data-redis",

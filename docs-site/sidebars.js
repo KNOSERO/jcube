@@ -42,6 +42,5 @@ module.exports = {
       'libraries/idempotency',
       'libraries/fault-tolerance',
     ]),
-    modulePage('Eureka', 'libraries/eureka', ['libraries/eureka/configuration']),
   ],
 };

@@ -30,8 +30,8 @@ i sprawdź opublikowane POM oraz metadane Gradle.
 
 ## Rozdzielenie dziedziny i infrastruktury
 
-Reguły biznesowe należą do domeny, a HTTP, Kafka, SSE, Redis, JPA, Keycloak i
-Eureka do adapterów. Kontroler i adapter tłumaczą wejście, a następnie
+Reguły biznesowe należą do domeny, a HTTP, Kafka, SSE, Redis, JPA, Keycloak do adapterów.
+Kontroler i adapter tłumaczą wejście, a następnie
 delegują. Biblioteki mają małe publiczne API; unikaj dublowania współdzielonych
 kontraktów i przenikania frameworków do warstw neutralnych.
 

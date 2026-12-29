@@ -22,7 +22,6 @@ instalację i pierwsze użycie.
 | Event | Typowane zdarzenia lokalne, Kafka i Outbox PostgreSQL, routing i listenery po commit albo rollback transakcji. | [Event](../../../docs/libraries/event.md) |
 | Stream | Subskrypcje SSE i powiadomienia o odświeżeniu zasobu, rozsyłane między podami przez Redis Pub/Sub. | [Stream](../../../docs/libraries/stream.md) |
 | Security | `SecurityContext`, JWT, idempotencja HTTP i circuit breaker. | [Security](../../../docs/libraries/security.md) |
-| Eureka | Rejestracja i odkrywanie usług przez Spring Cloud Netflix Eureka. | [Eureka](../../../docs/libraries/eureka.md) |
 | Fault Tolerance | Domyślna integracja CircuitBreaker/Resilience4j dla downstream calls i OpenFeign. | [Fault Tolerance](../../../docs/libraries/fault-tolerance.md) |
 | Logger | Neutralne kontrakty logowania oraz domyślna implementacja przez Spring Commons Logging. | [Logger](../../../docs/libraries/logger.md) |
 
