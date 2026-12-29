@@ -77,7 +77,6 @@ usługę i wstrzykują konfigurację do testu.
 | `test:postgresql` | mapowania, migracje, zapytania SQL lub transakcje. |
 | `test:elasticsearch` | indeksy, mapowania, nested queries lub realne wyszukiwanie. |
 | `test:keycloak` | prawdziwe tokeny, odpowiedzi dostawcy i integrację filtrów. |
-| `test:eureka` | rejestrację, discovery i integrację Feign/LoadBalancer. |
 
 Aktywuj profil produkcyjny wraz ze stałą profilu testowego modułu. Nie kopiuj
 konfiguracji kontenera do każdego testu. Nie uruchamiaj kontenera, jeśli

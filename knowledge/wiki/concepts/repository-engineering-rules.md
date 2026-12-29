@@ -27,7 +27,7 @@ się z tą stroną przed zmianami kodu lub testów.
 ## Domena i warstwy
 
 Modeluj reguły biznesowe w domenie, a dopiero później adaptuj je do Spring,
-persistence, HTTP, Kafka, Redis, Keycloak, Eureka lub SSE. Kontrolery i adaptery
+persistence, HTTP, Kafka, Redis, Keycloak lub SSE. Kontrolery i adaptery
 mają tłumaczyć wejście i delegować; nie powinny przejmować polityk biznesowych.
 
 - **Domena:** reguły, decyzje, polityki i obiekty wartości.
@@ -93,7 +93,7 @@ Unikaj cykli między bibliotekami. Konsument dodaje potrzebne artefakty i import
   przez system i unikalnych identyfikatorów danych. Dla współdzielonego stanu,
   którego nie można odizolować, stosuj `@ResourceLock` z nazwą zasobu.
   Metody jednej klasy domyślnie wykonują się kolejno.
-- Dla PostgreSQL, Redis, Kafka, Elasticsearch, Keycloak i Eureka używaj
+- Dla usług zewnętrznych, takich jak PostgreSQL, Redis, Kafka, Elasticsearch i Keycloak, używaj
   istniejących `test:*` oraz Testcontainers, gdy zachowanie zewnętrznej usługi
   ma znaczenie. Nie twórz atrap kontenerów.
 - Dla asynchroniczności czekaj na warunek przez `test:awaitility`; nie używaj

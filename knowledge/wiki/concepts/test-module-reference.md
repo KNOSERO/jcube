@@ -21,7 +21,6 @@ Moduły [test](../../../test) są wewnętrzne i nie są publikowane ani objęte 
 | [postgresql](../../../test/postgresql) | Ustawia JDBC Testcontainers i `create-drop`. Wersja, baza i dane dostępu są pod `ravcube.testcontainers.postgres.*`. |
 | [elasticsearch](../../../test/elasticsearch) | Ustawia `ravcube.search.uris`; obraz zmienia `ravcube.testcontainers.elasticsearch.image`. |
 | [keycloak](../../../test/keycloak) | Ustawia adres realm. Obraz i realm zmieniają `ravcube.testcontainers.keycloak.image` oraz `ravcube.testcontainers.keycloak.realm`. |
-| [eureka](../../../test/eureka) | Ustawia adresy serwerów i dostawcę instancji dla testów. Liczbę serwerów zmienia `ravcube.testcontainers.eureka.count`. |
 
 Wspólna sieć Kafka i PostgreSQL pozwala Kafka Connect połączyć się z bazą.
 Przy testach outboxa aktywuj oba profile testowe. Ustawienie

@@ -18,8 +18,7 @@ profilu `redis`, a Stream profili `stream,redis` oraz Logger. Event wymaga
 Logger i Spring Kafka. Outbox włącza ustawienie `ravcube.event.outbox.connect.url`
 oraz zależności Data i Logger. Security w aplikacji servletowej aktywuje łańcuch
 przy konfiguracji JWT lub własnym `JwtDecoder`. Data wymaga źródła danych i
-klas stosu JPA, Envers, QueryDSL i Blaze. Eureka korzysta z autokonfiguracji
-startera Spring Cloud. Szczegóły zależności podają przewodniki w `docs/libraries/`.
+klas stosu JPA, Envers, QueryDSL i Blaze. Szczegóły zależności podają przewodniki w `docs/libraries/`.
 
 ## Cache i Pub/Sub
 
@@ -73,16 +72,12 @@ Ustaw `ravcube.search.uris`, dane dostępu oraz opcjonalnie
 `ravcube.search.base-packages`. Predykaty obsługują m.in. term, match, zakresy
 oraz zagnieżdżone pola.
 
-## Security i Eureka
+## Security
 
 [Security](../../../lib/security) udostępnia po imporcie `SecurityConfiguration`
 łańcuch JWT i kontekst żądania. Adres wystawcy ustawia aplikacja przez
 `spring.security.oauth2.resourceserver.jwt.issuer-uri`. Biblioteka nie udostępnia
 endpointów logowania ani klienta dostawcy tożsamości.
-
-[Eureka](../../../lib/eureka) mapuje `ravcube.eureka.default-zones`,
-`ravcube.eureka.app-name` oraz ustawienia odświeżania rejestru i dzierżawy
-na konfigurację klienta Spring Cloud. Profil `eureka` aktywuje ustawienia.
 
 ## Odporność i logowanie
 

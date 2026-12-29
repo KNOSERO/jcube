@@ -947,3 +947,7 @@ Biblioteki JCube używają implementation dla wymaganych zależności, runtimeOn
 ## [2026-12-29] dokumentacja | Encje przykładowe Data
 
 Przykład relacji Purchase i PurchaseLine korzysta z SoftVersionedEntity, EntityClass i Audited.
+
+## [2026-12-29] biblioteki | Usunięcie Eureki
+
+Usunięto bibliotekę Eureka, moduł testowy, przewodniki i zależności konsumentów weryfikacyjnych.

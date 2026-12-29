@@ -16,7 +16,7 @@ dependencyResolutionManagement {
 }
 ```
 
-W `build.gradle.kts` zaimportuj BOM Spring Boot i JCube. Dla Eureka i OpenFeign dodaj zgodny BOM Spring Cloud.
+W `build.gradle.kts` zaimportuj BOM Spring Boot i JCube. Dla OpenFeign dodaj zgodny BOM Spring Cloud.
 
 ```kotlin
 dependencies {
@@ -90,6 +90,5 @@ W Maven ustaw ten URL w `repositories` i zgodny identyfikator serwera w `setting
 | [Stream](libraries/stream.md) | SSE i Redis Pub/Sub |
 | [Logger](libraries/logger.md) | Logowanie aplikacyjne |
 | [Security](libraries/security.md) | JWT, idempotencja i odporność |
-| [Eureka](libraries/eureka.md) | Rejestracja i odkrywanie usług |
 
 JCube publikuje własne klasy. Aplikacja deklaruje potrzebne biblioteki Spring, sterowniki i pozostałe integracje. Spring Boot rejestruje konfiguracje automatycznie. Przewodniki pokazują zależności, warunki aktywacji i YAML.
