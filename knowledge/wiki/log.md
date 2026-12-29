@@ -935,3 +935,11 @@ aktywacji bez ręcznego `@Import`.
 ## [2026-12-29] biblioteki | Główna autokonfiguracja Data
 
 DataAutoConfiguration importuje BlazeConfig i przejmuje warunki oraz kolejność autokonfiguracji. Event jest uruchamiany przed Data.
+
+## [2026-12-29] dokumentacja | Diagramy działania bibliotek
+
+Dodano diagramy Mermaid przepływów, cyklu życia i integracji do publicznych przewodników. Składnię sprawdzono w przeglądarce, a dokumentację zbudowano lokalnie.
+
+## [2026-12-29] biblioteki | Zakresy zależności publikowanych
+
+Biblioteki JCube używają implementation dla wymaganych zależności, runtimeOnly dla implementacji wykonawczych oraz compileOnly dla opcjonalnych integracji. Weryfikacja struktury zabrania api i compileOnlyApi w bibliotekach. Opublikowane metadane sprawdzono na niezależnych konsumentach Gradle.

@@ -1,3 +1,5 @@
+import org.gradle.api.attributes.Usage
+
 plugins {
     java
 }
@@ -35,6 +37,31 @@ val expectedSpring by configurations.creating {
     isCanBeResolved = true
 }
 
+val requiredRuntimeModules = mapOf(
+    "cache" to setOf("org.springframework.boot:spring-boot-autoconfigure"),
+    "data" to setOf("org.springframework.boot:spring-boot-starter-data-jpa",
+        "org.hibernate.orm:hibernate-envers", "com.blazebit:blaze-persistence-core-impl-jakarta"),
+    "event" to setOf("com.ravcube.jcube:logger", "org.springframework.kafka:spring-kafka"),
+    "logger" to setOf("org.springframework:spring-context"),
+    "stream" to setOf("com.ravcube.jcube:logger", "org.springframework.boot:spring-boot-starter-data-redis"),
+    "search" to setOf("org.springframework.boot:spring-boot-starter-data-elasticsearch"),
+    "security" to setOf("org.springframework.boot:spring-boot-starter-oauth2-resource-server",
+        "io.github.josipmusa:idempotency-spring-boot-starter"),
+    "eureka" to setOf("org.springframework.cloud:spring-cloud-starter-netflix-eureka-client"),
+)
+
+val libraryRuntimes = requiredRuntimeModules.keys.associateWith { library ->
+    configurations.create("${library}RuntimeVerification") {
+        isCanBeConsumed = false
+        isCanBeResolved = true
+        attributes.attribute(Usage.USAGE_ATTRIBUTE, objects.named<Usage>(Usage.JAVA_RUNTIME))
+    }.also { configuration ->
+        dependencies.add(configuration.name, dependencies.platform("org.springframework.boot:spring-boot-dependencies:$boot"))
+        dependencies.add(configuration.name, dependencies.platform("org.springframework.cloud:spring-cloud-dependencies:$cloud"))
+        dependencies.add(configuration.name, "com.ravcube.jcube:$library:1.2.3")
+    }
+}
+
 dependencies {
     implementation(enforcedPlatform("org.springframework.boot:spring-boot-dependencies:$boot"))
     implementation(enforcedPlatform("org.springframework.cloud:spring-cloud-dependencies:$cloud"))
@@ -47,6 +74,10 @@ dependencies {
     implementation("com.ravcube.jcube:eureka")
     implementation("com.ravcube.jcube:search")
     implementation("com.ravcube.jcube:security")
+    // The consumer directly references these public types.
+    implementation("com.ravcube.jcube:logger")
+    implementation("org.springframework.boot:spring-boot-starter-data-jpa")
+    implementation("com.querydsl:querydsl-core:5.1.0")
     add(expectedSpring.name, platform("org.springframework.boot:spring-boot-dependencies:$boot"))
     add(expectedSpring.name, "org.springframework:spring-context")
 }
@@ -75,6 +106,18 @@ tasks.register("verifySpringSelection") {
         )
         check(runtimeModules.containsAll(expectedModules)) {
             "Missing runtime modules: ${expectedModules - runtimeModules}"
+        }
+        libraryRuntimes.forEach { (library, configuration) ->
+            val modules = configuration.incoming.resolutionResult.allComponents
+                .mapNotNull { it.moduleVersion }.map { "${it.group}:${it.name}" }.toSet()
+            val missing = requiredRuntimeModules.getValue(library) - modules
+            check(missing.isEmpty()) { "$library is missing runtime dependencies: $missing" }
+            if (library == "event") {
+                check("com.ravcube.jcube:data" !in modules) { "Event must keep Data optional" }
+            }
+            if (library == "security") {
+                check("com.ravcube.jcube:cache" !in modules) { "Security must keep Cache optional" }
+            }
         }
         println("JCube consumer resolved spring-context $actual for Boot $boot")
     }

@@ -13,7 +13,7 @@ bezpośrednio na aktualnym kodzie i dokumentacji; strony o wzorcu cytują
   wybory zależne od tematu, źródeł, skali i preferowanego nadzoru.
 - [Przegląd repozytorium](synthesis/repository-overview.md) — cel projektu,
   obszary odpowiedzialności, licencja i wejścia do dokumentacji.
-- [Jak zacząć z JCube](../../docs/index.md) — instalacja, BOM i wejścia do przewodników modułów.
+- [Jak zacząć z JCube](../../docs/index.md) — instalacja, BOM, autokonfiguracja i przewodniki modułów z diagramami przepływu.
 
 ## Pojęcia i procesy
 
@@ -41,7 +41,7 @@ bezpośrednio na aktualnym kodzie i dokumentacji; strony o wzorcu cytują
 - [Strategia testowania](concepts/testing-strategy.md) — równoległość i
   izolacja tematów Kafka w testach Event.
 - [Granice i zależności bibliotek](concepts/module-boundaries.md) — publikacja
-  pojedynczych JAR, zależności `compileOnly` i granice infrastruktury.
+  pojedynczych JAR, zakresy zależności i granice infrastruktury.
 - [Zasady rozwoju repozytorium](concepts/repository-engineering-rules.md) —
   szczegółowe reguły inżynieryjne przeniesione z głównego `AGENTS.md`.
 - [Testowanie i test-support](concepts/testing-strategy.md) — granice i

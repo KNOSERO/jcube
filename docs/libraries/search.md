@@ -6,13 +6,13 @@ Repozytoria Elasticsearch i typowane predykaty wyszukiwania.
 
 ### Zależności
 
-Dodaj zależności do aplikacji. Wersje JCube ustala [BOM](../index.md), a wersje Spring i pozostałych bibliotek odpowiedni BOM aplikacji. JCube nie eksportuje zależności infrastruktury.
+Dodaj Search. Starter Elasticsearch i Kotlin są dostępne podczas działania aplikacji. Jeśli kod aplikacji używa adnotacji Spring Data Elasticsearch, dodaj starter również do jej ścieżki kompilacji.
 
 ```kotlin
 dependencies {
     implementation("com.ravcube.jcube:search")
+    // Dla adnotacji i typów Spring Data Elasticsearch w kodzie aplikacji
     implementation("org.springframework.boot:spring-boot-starter-data-elasticsearch")
-    implementation("org.jetbrains.kotlin:kotlin-stdlib")
 }
 ```
 

@@ -1,5 +1,25 @@
 # JWT i kontekst użytkownika
 
+
+## Weryfikacja żądania
+
+```mermaid
+sequenceDiagram
+    participant C as Klient
+    participant S as Spring Security
+    participant X as Kontekst JCube
+    participant A as Endpoint
+    C->>S: Authorization Bearer JWT
+    S->>S: Weryfikacja tokenu
+    alt Token poprawny i dostęp dozwolony
+        S->>X: Role i claims
+        S->>A: Żądanie
+        A-->>C: Odpowiedź
+        S->>X: Wyczyszczenie kontekstu
+    else Brak dostępu
+        S-->>C: 401 lub 403
+    end
+```
 Dodaj startery z [Security](../security.md). Spring Boot rejestruje konfigurację Security po ustawieniu wystawcy JWT lub dostarczeniu własnego `JwtDecoder`. Aplikacja potrzebuje dostępnych kluczy podpisu.
 
 ## Wystawca

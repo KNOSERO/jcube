@@ -6,22 +6,18 @@ Subskrypcje SSE i sygnały odświeżenia przekazywane między instancjami przez 
 
 ### Zależności
 
-Dodaj zależności do aplikacji. Wersje JCube ustala [BOM](../index.md), a wersje Spring i pozostałych bibliotek odpowiedni BOM aplikacji. JCube nie eksportuje zależności infrastruktury.
+Dodaj Stream. Wersję ustala [BOM](../index.md). Logger i starter Redis są dostępne podczas działania aplikacji. Starter Web udostępnia typy HTTP w kodzie aplikacji.
 
 ```kotlin
 dependencies {
     implementation("com.ravcube.jcube:stream")
-    implementation("com.ravcube.jcube:logger")
     implementation("org.springframework.boot:spring-boot-starter-web")
-    implementation("org.springframework.boot:spring-boot-starter-data-redis")
-    implementation("org.springframework:spring-tx")
-    implementation("com.fasterxml.jackson.core:jackson-databind")
 }
 ```
 
 ### Konfiguracja Spring
 
-Profile `stream,redis` automatycznie rejestrują Stream i Pub/Sub. Dodaj bibliotekę Logger, aby udostępnić `LoggerFactory`.
+Profile `stream,redis` automatycznie rejestrują Stream i Pub/Sub.
 
 ### application.yml
 

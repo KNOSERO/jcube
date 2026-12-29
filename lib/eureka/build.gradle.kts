@@ -3,9 +3,7 @@ plugins {
 }
 
 dependencies {
-    compileOnly(libs.spring.cloud.starter.openfeign)
-    compileOnly(libs.spring.cloud.starter.eureka.client)
-    compileOnly(libs.jackson.databind)
+    implementation(libs.spring.cloud.starter.eureka.client)
 
     testImplementation(libs.spring.cloud.starter.openfeign)
     testImplementation(libs.spring.test)

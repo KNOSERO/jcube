@@ -6,12 +6,11 @@ Rejestracja aplikacji i odkrywanie usług przez klienta Eureka.
 
 ### Zależności
 
-Dodaj zależności do aplikacji. Wersje JCube ustala [BOM](../index.md), a wersje Spring i pozostałych bibliotek odpowiedni BOM aplikacji. JCube nie eksportuje zależności infrastruktury.
+Dodaj Eureka. Wersję JCube ustala [BOM](../index.md), a wersję klienta Eureka zgodny BOM Spring Cloud.
 
 ```kotlin
 dependencies {
     implementation("com.ravcube.jcube:eureka")
-    implementation("org.springframework.cloud:spring-cloud-starter-netflix-eureka-client")
 }
 ```
 

@@ -1,5 +1,22 @@
 # Subskrypcja SSE
 
+
+## Cykl subskrypcji
+
+```mermaid
+sequenceDiagram
+    participant C as Klient
+    participant S as Stream
+    participant R as Rejestr subskrypcji
+    C->>S: GET /streams/orders/42
+    S->>R: Rejestracja subskrypcji
+    S-->>C: Otwarte połączenie SSE
+    R-->>S: Sygnał dla orders/42
+    S-->>C: event refresh
+    C->>C: Pobranie aktualnego stanu z API
+    C->>S: Zamknięcie połączenia
+    S->>R: Usunięcie subskrypcji
+```
 Otwórz połączenie dla jednego zasobu przez `/streams/{resourceName}/{resourceId}` albo dla wielu identyfikatorów przez `/streams/{resourceName}?ids=1,2`.
 
 ~~~javascript

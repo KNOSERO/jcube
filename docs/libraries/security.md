@@ -6,16 +6,12 @@ Uwierzytelnianie JWT, kontekst użytkownika oraz integracje idempotencji i odpor
 
 ### Zależności
 
-Dodaj zależności do aplikacji. Wersje JCube ustala [BOM](../index.md), a wersje Spring i pozostałych bibliotek odpowiedni BOM aplikacji. JCube nie eksportuje zależności infrastruktury.
+Dodaj Security. Wersję ustala [BOM](../index.md). Startery Security, OAuth2 i idempotencji są zależnościami uruchomieniowymi. Starter Web udostępnia typy HTTP w aplikacji.
 
 ```kotlin
 dependencies {
     implementation("com.ravcube.jcube:security")
     implementation("org.springframework.boot:spring-boot-starter-web")
-    implementation("org.springframework.boot:spring-boot-starter-security")
-    implementation("org.springframework.boot:spring-boot-starter-oauth2-resource-server")
-    implementation("io.github.josipmusa:idempotency-spring-boot-starter:0.2.0")
-    implementation("io.github.josipmusa:idempotency-inmemory:0.2.0")
 }
 ```
 

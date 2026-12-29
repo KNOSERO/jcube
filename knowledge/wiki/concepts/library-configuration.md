@@ -58,9 +58,9 @@ jest główną autokonfiguracją Spring Boot i importuje
 domyślnie skanuje pakiety autokonfiguracji aplikacji. Właściwość
 `ravcube.data.base-packages` pozwala dodać kolejne pakiety. Klasy Q generuje procesor
 QueryDSL w projekcie konsumenta podczas kompilacji.
-[`build.gradle.kts` Data](../../../lib/data/build.gradle.kts) deklaruje biblioteki
-infrastruktury jako `compileOnly`. Aplikacja dodaje wymagane biblioteki i procesor
-zgodnie z [przewodnikiem Data](../../../docs/libraries/data.md). Envers udostępnia
+[`build.gradle.kts` Data](../../../lib/data/build.gradle.kts) dostarcza wymagany
+stos JPA, Envers, QueryDSL i Blaze podczas działania aplikacji. Aplikacja dodaje
+typy używane w swoim kodzie i procesor zgodnie z [przewodnikiem Data](../../../docs/libraries/data.md). Envers udostępnia
 `@Audited`, a Jakarta Persistence udostępnia `@OneToMany`, `@ManyToOne`
 i `CascadeType`.
 `GenericService` udostępnia wyszukiwanie, stronicowanie, zapis i usuwanie.

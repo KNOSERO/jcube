@@ -15,11 +15,12 @@ pod współrzędnymi `com.ravcube.jcube:<nazwa>`. Źródła i testy znajdują si
 w standardowych katalogach `src/main` i `src/test`. Organizuj pakiety według
 odpowiedzialności. Nie ma obowiązkowego podziału na moduły api, core i common.
 
-Deklaruj zależności produkcyjne bibliotek przez `compileOnly(...)`, także
-zależności między modułami JCube. Konsument importuje
-[BOM](../../../bom/build.gradle.kts) i jawnie dodaje używane biblioteki oraz
-frameworki. Opisuj wymagania w przewodnikach publicznych. Testy mogą dziedziczyć
-zależności `compileOnly` przez `testImplementation`. Publiczne kontrakty i konfiguracje Spring pozostają
+Deklaruj wymagane zależności przez `implementation(...)`, a implementacje
+potrzebne tylko w czasie działania przez `runtimeOnly(...)`. Integracje
+opcjonalne pozostają `compileOnly(...)`. Biblioteki JCube nie używają `api(...)`.
+Konsument importuje [BOM](../../../bom/build.gradle.kts) i dodaje bezpośrednio
+typy używane w kodzie aplikacji. Opisuj wymagania w przewodnikach publicznych.
+Publiczne kontrakty i konfiguracje Spring pozostają
 dostępne. Implementacje powinny mieć widoczność pakietową.
 Umieszczaj je w tym samym pakiecie Java co klasy, które ich używają.
 

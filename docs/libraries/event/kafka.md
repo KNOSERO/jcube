@@ -1,8 +1,23 @@
 # Kafka
 
+
+## Publikacja i odbiór przez Kafka
+
+```mermaid
+sequenceDiagram
+    participant P as Producent
+    participant T as Transakcja
+    participant K as Kafka
+    participant C as Konsument
+    P->>T: Rejestracja zdarzenia KAFKA
+    T-->>P: Zakończenie w wybranej fazie
+    P->>K: Wiadomość z kluczem
+    K->>C: Odczyt w grupie konsumentów
+    C->>C: EventListener
+```
 ## Konfiguracja odbiorcy
 
-Dodaj zależności z [Event](../event.md). Dla Boot 4 dodaj `runtimeOnly("org.springframework.boot:spring-boot-kafka")`. Włącz profil `kafka`.
+Dodaj zależności z [Event](../event.md). Włącz profil `kafka`.
 
 ```yaml
 spring:

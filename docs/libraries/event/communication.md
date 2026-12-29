@@ -1,5 +1,19 @@
 # Definiowanie i obsługa zdarzeń
 
+
+## Sposoby dostarczenia zdarzenia
+
+```mermaid
+flowchart TD
+    A[EventPublisher] --> B{Typ zdarzenia}
+    B -->|Lokalne| C[Listener po wybranej fazie]
+    B -->|Kafka| D[KafkaTemplate po wybranej fazie]
+    D --> E[Kafka]
+    B -->|Outbox| F[Zapis w tabeli Outbox]
+    F --> G[Debezium i Kafka Connect]
+    G --> E
+    E --> H[Listener odbiorcy]
+```
 Event publikuje zdarzenia w aktywnej transakcji Spring. Najpierw skonfiguruj [Event](../event.md). Wybierz sposób dostarczenia dla konkretnego typu zdarzenia.
 
 ## Zdarzenie lokalne

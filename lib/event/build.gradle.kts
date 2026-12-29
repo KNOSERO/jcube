@@ -6,23 +6,21 @@ plugins {
 val springBootVersion = providers.gradleProperty("springBootVersion").orElse(libs.versions.spring.boot)
 
 dependencies {
-    compileOnly(project(":lib:logger"))
-    compileOnly(libs.spring.context)
-    compileOnly(libs.spring.kafka)
-    compileOnly(kotlin("stdlib"))
-    testImplementation(libs.spring.kafka)
+    implementation(project(":lib:logger"))
+    implementation(libs.spring.context)
+    implementation(libs.spring.kafka)
+    implementation(kotlin("stdlib"))
     compileOnly(project(":lib:data"))
     compileOnly(libs.jakarta.persistence.api)
     compileOnly(libs.hibernate.core)
     compileOnly(libs.spring.jpa.repository)
     compileOnly(libs.querydsl.core)
-    compileOnly(libs.spring.boot.autoconfigure)
+    implementation(libs.spring.boot.autoconfigure)
     annotationProcessor(variantOf(libs.querydsl.apt) { classifier("jakarta") })
     annotationProcessor(libs.jakarta.persistence.api)
     compileOnly(libs.lombok)
     annotationProcessor(libs.lombok)
 
-    testImplementation(project(":lib:logger"))
     testImplementation(project(":test:kafka"))
     testImplementation(project(":test:postgresql"))
     testImplementation(project(":test:awaitility"))
@@ -44,10 +42,10 @@ dependencies {
         testRuntimeOnly(libs.blaze.hibernate)
     }
     if (springBootVersion.get().startsWith("4.")) {
-        testRuntimeOnly("org.springframework.boot:spring-boot-kafka")
+        runtimeOnly("org.springframework.boot:spring-boot-kafka")
     }
-    compileOnly(libs.jackson.databind)
-    compileOnly(libs.spring.tx)
+    implementation(libs.jackson.databind)
+    implementation(libs.spring.tx)
 }
 
 configurations.testImplementation {

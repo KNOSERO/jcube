@@ -1,6 +1,6 @@
 # Konfiguracja Redis, Stream i Pub/Sub
 
-Stream i Pub/Sub korzystają z tego samego połączenia Redis. Dodaj starter `org.springframework.boot:spring-boot-starter-data-redis` i włącz profil `redis`. Dla Stream włącz również `stream`. Spring Boot rejestruje obie konfiguracje automatycznie.
+Stream i Pub/Sub korzystają z tego samego połączenia Redis. Artefakt Stream dostarcza starter Redis podczas działania aplikacji. Włącz profil `redis`. Dla Stream włącz również `stream`. Spring Boot rejestruje obie konfiguracje automatycznie.
 
 Ustaw `spring.application.name` tak samo na wszystkich instancjach danej usługi. Nazwa wyznacza kanał Stream w Redis. Możesz ją też podać przez `ravcube.stream.pubsub.service-name`.
 

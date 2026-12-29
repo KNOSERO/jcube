@@ -6,24 +6,19 @@ Publikacja zdarzeń w transakcji, lokalne listenery, Kafka i trwała publikacja 
 
 ### Zależności
 
-Dodaj zależności do aplikacji. Wersje JCube ustala [BOM](../index.md), a wersje Spring i pozostałych bibliotek odpowiedni BOM aplikacji. JCube nie eksportuje zależności infrastruktury.
+Dodaj Event. Logger, Spring Kafka i Jackson są zależnościami uruchomieniowymi Event. Wersję JCube ustala [BOM](../index.md).
 
 ```kotlin
 dependencies {
     implementation("com.ravcube.jcube:event")
-    implementation("com.ravcube.jcube:logger")
-    implementation("org.springframework:spring-context")
+    // Gdy aplikacja używa @Transactional
     implementation("org.springframework:spring-tx")
-    implementation("org.springframework.kafka:spring-kafka")
-    implementation("org.springframework.boot:spring-boot-autoconfigure")
-    implementation("com.fasterxml.jackson.core:jackson-databind")
-    implementation("org.jetbrains.kotlin:kotlin-stdlib")
 }
 ```
 
 ### Konfiguracja Spring
 
-Spring Boot automatycznie rejestruje `EventPublisher`, gdy dostępne są zależności Event i Logger. Wstrzyknij go do serwisu aplikacji.
+Spring Boot automatycznie rejestruje `EventPublisher` po dodaniu Event. Wstrzyknij go do serwisu aplikacji.
 
 ### application.yml
 
@@ -40,7 +35,11 @@ ravcube:
       trusted-packages: com.example.orders.events
 ```
 
-Dla Kafka w Boot 4 dodaj `runtimeOnly("org.springframework.boot:spring-boot-kafka")` i aktywuj profil `kafka` w odbiorcy. Dla Outbox dodaj stos Data i konfigurację z [przewodnika Outbox](outbox.md). Publikacja wymaga aktywnej transakcji.
+W odbiorcy Kafka aktywuj profil `kafka`. Dla Outbox dodaj Data i konfigurację z [przewodnika Outbox](outbox.md). Publikacja wymaga aktywnej transakcji.
+
+Przy użyciu publikacji JCube zbudowanej z Boot 4 w aplikacji Boot 3 wyklucz
+`org.springframework.boot:spring-boot-kafka` z zależności Event. Boot 3 udostępnia
+autokonfigurację Kafka w swoim starterze.
 
 ## Przewodniki
 

@@ -1,5 +1,21 @@
 # Debezium, tabele i odzyskiwanie
 
+
+## Przepływ trwałego zdarzenia
+
+```mermaid
+sequenceDiagram
+    participant A as Aplikacja
+    participant P as PostgreSQL
+    participant D as Debezium w Kafka Connect
+    participant K as Kafka
+    A->>P: Dane biznesowe i Outbox w transakcji COMMIT
+    P-->>A: Commit
+    P-->>D: Zmiana tabeli przez WAL
+    D->>K: Zdarzenie po transformacji
+    Note over A,P: Dla fazy ROLLBACK próba jest zapisywana niezależnie
+    Note over A,P: Po rollback lub odzyskaniu powstaje wpis Outbox
+```
 ## PostgreSQL i Kafka Connect
 
 Przygotuj PostgreSQL z `wal_level=logical`. Konto replikacji musi mieć uprawnienia do replikacji i odczytu tabeli zdarzeń. Zapewnij możliwość utworzenia publikacji i slotu replikacji zgodnie z zasadami administracji bazy. Kafka Connect musi mieć zainstalowany konektor PostgreSQL Debezium i transformację Outbox Event Router.

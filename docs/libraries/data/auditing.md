@@ -1,5 +1,22 @@
 # Historia i przywracanie
 
+
+## Przywrócenie istniejącej encji
+
+```mermaid
+sequenceDiagram
+    participant A as Aplikacja
+    participant S as AuditedGenericService
+    participant E as Envers
+    participant D as JPA i baza
+    A->>S: restore(id, revisionNumber)
+    S->>E: Odczyt rewizji
+    E-->>S: Stan historyczny
+    S->>D: Odczyt bieżącej encji
+    S->>S: Kopiowanie pól biznesowych
+    S->>D: Flush zmian
+    D-->>E: Nowa rewizja przy zmianie danych
+```
 ## Historia Envers
 
 Gdy encja ma `@Audited` z pakietu `org.hibernate.envers`, dodaj Envers

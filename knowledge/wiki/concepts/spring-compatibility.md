@@ -29,29 +29,16 @@ aplikacja może użyć `enforcedPlatform`, jeżeli wymaga dokładnego wyboru BOM
 
 ## Opcjonalne integracje
 
-[Cache](../../../lib/cache/build.gradle.kts) i
-[Stream](../../../lib/stream/build.gradle.kts) pobierają Spring Data Redis,
-a [Event](../../../lib/event/build.gradle.kts) pobiera Spring
-Kafka przez `implementation`. Serwer Redis, broker Kafka i konfigurację połączeń
-zapewnia aplikacja. W Boot 4 autokonfiguracja Kafka wymaga modułu Boot opisanego
-poniżej.
+[Stream](../../../lib/stream/build.gradle.kts) pobiera starter Redis,
+a [Event](../../../lib/event/build.gradle.kts) pobiera Spring Kafka przez
+`implementation`. [Cache](../../../lib/cache/build.gradle.kts) wymaga
+startera Redis od aplikacji korzystającej z profilu `redis`. Serwer Redis,
+broker Kafka i konfigurację połączeń zapewnia aplikacja. Event zbudowany z Boot 4
+udostępnia moduł `spring-boot-kafka` podczas działania.
 
-Historyczny pomiar `runtimeClasspath` przed przejściem na `implementation`
-porównał ówczesny graf z grafem
-po przywróceniu poprzednich deklaracji Redis i Kafka w skrypcie Gradle.
-Liczby obejmują zewnętrzne artefakty osobno dla każdego modułu.
-
-| Moduł | JAR przed | JAR po | MiB po |
-| --- | --- | --- | --- |
-| Cache API | 49 | 0 | 0,0 |
-| Pub/Sub API | 49 | 0 | 0,0 |
-| Event API | 22 | 15 | 9,5 |
-| Stream API | 71 | 44 | 23,3 |
-| Idempotency Core | 71 | 43 | 19,1 |
-
-Wyniki pomijają artefakty JCube oraz zależności dodane przez aplikację.
-Wartości w tabeli dotyczą poprzedniej konfiguracji. Obecne zależności
-przechodnie zwiększają graf klienta, również przy nieaktywnych profilach.
+Zależności `implementation` są obecne w grafie uruchomieniowym także przy
+nieaktywnych profilach. Aplikacja może wykluczyć zbędne artefakty, uwzględniając
+warunki autokonfiguracji i używane funkcje.
 
 ## Weryfikacja
 
@@ -68,8 +55,8 @@ wybiera integrację 6.2 dla Boot 3 i 7.2 dla Boot 4 przy budowaniu projektu. Dom
 publikacja Boot 4.2 zawiera integrację 7.2. Klient Boot 3 musi wykluczyć
 `com.blazebit:blaze-persistence-integration-hibernate-7.2` ze wszystkich
 ścieżek zależności i dodać `com.blazebit:blaze-persistence-integration-hibernate-6.2`
-w wersji Blaze używanej przez JCube. Dla automatycznej konfiguracji Kafki
-Boot 4 aplikacja potrzebuje modułu `org.springframework.boot:spring-boot-kafka`.
+w wersji Blaze używanej przez JCube. Event zbudowany z Boot 4 zawiera moduł
+Kafki specyficzny dla Boot 4. Przy użyciu z Boot 3 wyklucz ten moduł.
 
 Idempotency korzysta z idempotency4j 0.2.0. Magazyn przechowuje identyfikator
 dzierżawy w rekordzie cache, aby spóźnione żądanie nie mogło zakończyć

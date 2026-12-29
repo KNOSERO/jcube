@@ -1,5 +1,19 @@
 # Repozytoria i serwisy
 
+
+## Odczyt przez serwis Data
+
+```mermaid
+flowchart LR
+    A[Wywołanie aplikacji] --> S[GenericService]
+    S --> R[GenericRepository]
+    R --> J[Spring Data JPA i QueryDSL]
+    J --> D[(Baza danych)]
+    D --> J
+    J --> R
+    R --> S
+    S --> A
+```
 ## Encja
 
 ```java

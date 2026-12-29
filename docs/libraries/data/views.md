@@ -1,23 +1,29 @@
 # Widoki Blaze
 
+
+## Odczyt wybranych pól
+
+```mermaid
+flowchart LR
+    A[Predykat QueryDSL i klasa widoku] --> R[Repozytorium Data]
+    R --> B[Blaze Entity Views]
+    B --> D[(Baza danych)]
+    D --> V[Wyniki widoku]
+    V --> A
+```
 Widoki pobierają wybrane pola encji. Konfiguracja Data rejestruje je wraz z repozytoriami.
 
-## Zależności wykonawcze
+## Zależności
 
-Dla Boot 4 i Hibernate 7.2 dodaj implementacje Blaze. Wersję dopasuj do API Blaze.
+Data dostarcza implementacje Blaze podczas działania. Jeśli definiujesz własne widoki, dodaj API Blaze do ścieżki kompilacji.
 
 ```kotlin
 dependencies {
     implementation("com.blazebit:blaze-persistence-entity-view-api-jakarta:1.6.20")
-    runtimeOnly("com.blazebit:blaze-persistence-integration-entity-view-spring-6.0:1.6.20")
-    runtimeOnly("com.blazebit:blaze-persistence-core-impl-jakarta:1.6.20")
-    runtimeOnly("com.blazebit:blaze-persistence-entity-view-impl-jakarta:1.6.20")
-    runtimeOnly("com.blazebit:blaze-persistence-integration-hibernate-7.2:1.6.20")
-    runtimeOnly("org.springframework:spring-aspects")
 }
 ```
 
-Dla Hibernate 6.2 wybierz integrację `blaze-persistence-integration-hibernate-6.2`. Dobieraj integrację do rzeczywistej wersji Hibernate w aplikacji.
+Dla Hibernate 6.2 wyklucz z zależności Data integrację 7.2 i dodaj `runtimeOnly("com.blazebit:blaze-persistence-integration-hibernate-6.2:1.6.20")`. Publikacja zbudowana z Boot 3 zawiera już integrację 6.2.
 
 ## Definicja widoku
 

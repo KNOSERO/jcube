@@ -1,5 +1,16 @@
 # Redis i profile
 
+
+## Wybór magazynu
+
+```mermaid
+flowchart TD
+    A[CacheStore] --> B{Profil redis?}
+    B -->|Tak| C[Magazyn Redis]
+    B -->|Nie| D[Magazyn lokalny]
+    C --> E[(Wspólny Redis)]
+    D --> F[Pamięć procesu]
+```
 Włącz profil `redis`, aby wszystkie instancje korzystały z tego samego magazynu.
 
 ~~~yaml

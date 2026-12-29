@@ -1,5 +1,18 @@
 # Rejestracja i odkrywanie usług
 
+
+## Odkrywanie instancji
+
+```mermaid
+sequenceDiagram
+    participant A as Usługa A
+    participant E as Eureka
+    participant B as Usługa B
+    B->>E: Rejestracja i odnowienie dzierżawy
+    A->>E: Pobranie rejestru
+    E-->>A: Lista instancji
+    A->>B: Wywołanie przez Feign i LoadBalancer
+```
 Dodaj klienta Eureka i zgodny BOM Spring Cloud według [Eureka](../eureka.md). Profil `eureka` mapuje ustawienia JCube na właściwości klienta Spring Cloud.
 
 ## Adres i nazwa

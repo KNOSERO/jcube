@@ -1,5 +1,16 @@
 # Odporność i OpenFeign
 
+
+## Stany circuit breaker
+
+```mermaid
+stateDiagram-v2
+    [*] --> Closed
+    Closed --> Open: Przekroczony próg błędów
+    Open --> HalfOpen: Upłynął czas oczekiwania
+    HalfOpen --> Closed: Udane próby
+    HalfOpen --> Open: Nieudane próby
+```
 Profil Security konfiguruje circuit breaker Resilience4j dla klientów OpenFeign.
 
 ## Jak zacząć

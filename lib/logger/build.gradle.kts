@@ -3,8 +3,8 @@ plugins {
 }
 
 dependencies {
-    compileOnly(libs.spring.context)
-    compileOnly(libs.spring.boot.autoconfigure)
+    implementation(libs.spring.context)
+    implementation(libs.spring.boot.autoconfigure)
 }
 
 configurations.testImplementation {

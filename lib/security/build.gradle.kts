@@ -3,16 +3,16 @@ plugins {
 }
 
 dependencies {
-    compileOnly(libs.spring.context)
-    compileOnly(libs.spring.boot.security)
-    compileOnly(libs.spring.boot.oauth2.resource.server)
-    compileOnly(libs.spring.web)
+    implementation(libs.spring.context)
+    implementation(libs.spring.boot.security)
+    implementation(libs.spring.boot.oauth2.resource.server)
+    implementation(libs.spring.web)
     compileOnly(libs.jakarta.servlet.api)
 
-    compileOnly(libs.idempotency.spring.boot.starter)
-    compileOnly(libs.idempotency.inmemory)
+    implementation(libs.idempotency.spring.boot.starter)
+    implementation(libs.idempotency.inmemory)
     compileOnly(project(":lib:cache"))
-    compileOnly(libs.spring.cloud.starter.circuitbreaker.resilience4j)
+    testImplementation(libs.spring.cloud.starter.circuitbreaker.resilience4j)
 
     testImplementation(libs.spring.test)
     testImplementation(libs.jakarta.servlet.api)

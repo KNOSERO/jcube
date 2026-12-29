@@ -1,5 +1,19 @@
 # Commit i rollback
 
+
+## Wybór fazy zdarzenia
+
+```mermaid
+flowchart TD
+    A[Aktywna transakcja] --> B[EventPublisher.publish]
+    B --> C{Wynik transakcji}
+    C -->|Commit| D{Faza COMMIT?}
+    C -->|Rollback| E{Faza ROLLBACK?}
+    D -->|Tak| F[Obsługa zdarzenia]
+    E -->|Tak| F
+    D -->|Nie| G[Brak obsługi tej fazy]
+    E -->|Nie| G
+```
 Publikuj przez `EventPublisher` w aktywnej transakcji. Faza należy do typu zdarzenia.
 
 ~~~java

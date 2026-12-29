@@ -6,12 +6,11 @@ Wspólny kontrakt logowania z implementacją Spring Commons Logging.
 
 ### Zależności
 
-Dodaj zależności do aplikacji. Wersje JCube ustala [BOM](../index.md), a wersje Spring i pozostałych bibliotek odpowiedni BOM aplikacji. JCube nie eksportuje zależności infrastruktury.
+Dodaj Logger. Wersję ustala [BOM](../index.md).
 
 ```kotlin
 dependencies {
     implementation("com.ravcube.jcube:logger")
-    implementation("org.springframework:spring-context")
 }
 ```
 

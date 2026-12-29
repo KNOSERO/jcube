@@ -1,5 +1,18 @@
 # Idempotencja HTTP
 
+
+## Obsługa ponowionego żądania
+
+```mermaid
+flowchart TD
+    A[Żądanie z Idempotency-Key] --> B{Stan klucza}
+    B -->|Brak| C[Przejęcie klucza i wykonanie]
+    C --> D[Zapis odpowiedzi z TTL]
+    B -->|Zakończone| E{Zgodna treść?}
+    E -->|Tak| F[Zwrócenie zapisanej odpowiedzi]
+    E -->|Nie| G[Odrzucenie konfliktu]
+    B -->|W toku| H[Oczekiwanie lub timeout]
+```
 Idempotencja jest częścią artefaktu Security. Chroni operacje HTTP przed ponownym wykonaniem z tym samym kluczem.
 
 ## Jak zacząć
@@ -10,12 +23,12 @@ Dodaj zależności i konfigurację JWT z [Security](security.md). Starter idempo
 dependencies {
     implementation("com.ravcube.jcube:security")
     implementation("org.springframework.boot:spring-boot-starter-web")
-    implementation("io.github.josipmusa:idempotency-spring-boot-starter:0.2.0")
-    implementation("io.github.josipmusa:idempotency-inmemory:0.2.0")
+    implementation("io.github.josipmusa:idempotency-spring-web:0.2.0")
 }
 ```
 
-Dla wspólnego magazynu dodaj [Cache](cache.md) i włącz profil `redis`. Cache rejestruje się automatycznie.
+Moduł `idempotency-spring-web` udostępnia adnotację używaną w kodzie aplikacji.
+Dla wspólnego magazynu dodaj [Cache](cache.md), starter Redis i włącz profil `redis`. Cache rejestruje się automatycznie.
 
 ```yaml
 spring:

@@ -6,36 +6,22 @@ Outbox jest częścią artefaktu Event. Zapisuje zdarzenia w PostgreSQL w ramach
 
 ### Zależności
 
-Dodaj stos z [Event](event.md) i [Data](data.md), w tym sterownik PostgreSQL, implementacje Blaze oraz Logger. W aplikacji publikującej wyłącznie przez Outbox Kafka jest obsługiwana przez Kafka Connect. Kafka Connect i Debezium uruchom jako osobne usługi.
+Dodaj [Event](event.md) i [Data](data.md) oraz sterownik PostgreSQL. Kafka Connect i Debezium uruchom jako osobne usługi. Do kompilacji encji i repozytoriów użyj zależności z przewodnika Data.
 
 ```kotlin
 dependencies {
     implementation("com.ravcube.jcube:event")
-    implementation("com.ravcube.jcube:logger")
     implementation("com.ravcube.jcube:data")
     implementation("org.springframework.boot:spring-boot-starter-data-jpa")
-    implementation("org.hibernate.orm:hibernate-envers")
-    implementation("org.springframework.data:spring-data-envers")
-    implementation("com.querydsl:querydsl-core:5.1.0")
-    implementation("com.querydsl:querydsl-jpa:5.1.0:jakarta")
-    implementation("com.blazebit:blaze-persistence-entity-view-api-jakarta:1.6.20")
-    implementation("org.springframework.kafka:spring-kafka")
-    implementation("com.fasterxml.jackson.core:jackson-databind")
-    implementation("org.jetbrains.kotlin:kotlin-stdlib")
-    runtimeOnly("com.blazebit:blaze-persistence-integration-entity-view-spring-6.0:1.6.20")
-    runtimeOnly("com.blazebit:blaze-persistence-core-impl-jakarta:1.6.20")
-    runtimeOnly("com.blazebit:blaze-persistence-entity-view-impl-jakarta:1.6.20")
-    runtimeOnly("com.blazebit:blaze-persistence-integration-hibernate-7.2:1.6.20")
-    runtimeOnly("org.springframework:spring-aspects")
     runtimeOnly("org.postgresql:postgresql")
 
-    annotationProcessor("com.querydsl:querydsl-apt:5.1.0:jakarta")
-    annotationProcessor("jakarta.persistence:jakarta.persistence-api")
-    annotationProcessor("jakarta.annotation:jakarta.annotation-api")
 }
 ```
 
-Wersję integracji Hibernate dobierz według [widoków Blaze](data/views.md). Dla aplikacji odbierającej Kafka dodaj autokonfigurację opisaną w [Kafka](event/kafka.md).
+Outbox nie wymaga procesorów adnotacji w aplikacji. Jeśli aplikacja generuje
+własne klasy Q dla encji QueryDSL, skonfiguruj procesory według
+[Data](data/generation.md). Dla aplikacji odbierającej Kafka włącz profil
+opisany w [Kafka](event/kafka.md).
 
 ### Konfiguracja Spring
 

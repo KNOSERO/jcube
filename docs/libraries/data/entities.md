@@ -1,15 +1,35 @@
 # Encje i cykl życia
 
+
+## Dziedziczenie klas bazowych
+
+```mermaid
+classDiagram
+    BaseEntity <|-- VersionedEntity
+    BaseEntity <|-- SoftDeleteEntity
+    SoftDeleteEntity <|-- SoftVersionedEntity
+    class BaseEntity {
+      createdAt
+      createdBy
+      updatedAt
+      updatedBy
+    }
+    class VersionedEntity {
+      version
+    }
+    class SoftDeleteEntity {
+      softDeleted
+      deletedAt
+      deletedBy
+    }
+    class SoftVersionedEntity {
+      version
+    }
+```
 Data udostępnia klasy bazowe oraz kontrakt identyfikatora. Encja aplikacji wybiera potrzebne zachowanie i definiuje własne ID.
 
 ## Klasy bazowe
 
-```text
-BaseEntity
-├── VersionedEntity
-└── SoftDeleteEntity
-    └── SoftVersionedEntity
-```
 
 `BaseEntity` przechowuje `createdAt`, `createdBy`, `updatedAt` i `updatedBy`. Daty mają typ `Instant`, autorzy `String`. Klasa jest mapowanym nadtypem i udostępnia gettery. `@PrePersist` ustawia daty utworzenia i aktualizacji. `@PreUpdate` odświeża datę aktualizacji. Repozytorium Data wywołuje również `markUpdated()` przy zapisie encji, aby zmienić czas nawet przy niezmienionych pozostałych polach.
 
@@ -53,6 +73,22 @@ Strona z `@ManyToOne` jest właścicielem klucza obcego w tym przykładzie. `map
 `CascadeType.PERSIST` przekazuje zapis nowej encji, `MERGE` scalanie, `REMOVE` usuwanie, `REFRESH` odświeżanie, a `DETACH` odłączenie. `ALL` obejmuje wszystkie te operacje. `orphanRemoval` usuwa odłączone elementy relacji, gdy ich cykl życia należy do właściciela. Dobierz kaskady do własności danych. Strategię pobierania ustawiaj zgodnie z potrzebami zapytania i uważaj na dodatkowe odczyty relacji.
 
 ## Miękkie usuwanie
+
+```mermaid
+sequenceDiagram
+    participant A as Aplikacja
+    participant H as Hibernate i integrator
+    participant D as Baza danych
+    A->>H: remove lub repository.delete
+    H->>H: Ustawienie deletedAt i deletedBy
+    opt SoftVersionedEntity
+        H->>D: Wymuszenie zwiększenia wersji
+    end
+    H->>D: Oznaczenie soft_deleted
+    A->>H: Zwykły odczyt
+    H->>D: Zapytanie z filtrem soft delete
+    D-->>A: Tylko nieusunięte rekordy
+```
 
 `SoftDeleteEntity` używa Hibernate `@SoftDelete` z kolumną `soft_deleted`. Wywołanie `remove` lub `repository.delete` oznacza rekord jako usunięty. Hibernate filtruje go przy zwykłych odczytach. Pole `softDeleted` jest tylko do odczytu. Integrator zapisuje `deletedAt` i `deletedBy` przed usunięciem.
 

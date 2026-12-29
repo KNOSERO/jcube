@@ -5,17 +5,21 @@ plugins {
 val springBootVersion = providers.gradleProperty("springBootVersion").orElse(libs.versions.spring.boot)
 
 dependencies {
-    compileOnly(libs.jakarta.persistence.api)
-    compileOnly(libs.hibernate.core)
-    compileOnly(libs.hibernate.envers)
-    compileOnly(libs.spring.jpa.repository)
-    compileOnly(libs.spring.data.jpa)
-    compileOnly(libs.spring.boot.autoconfigure)
-    compileOnly(libs.spring.data.envers)
-    compileOnly(libs.querydsl.core)
-    compileOnly(variantOf(libs.querydsl.jpa) { classifier("jakarta") })
-    compileOnly(libs.blaze.api)
-    compileOnly(libs.blaze.spring)
+    implementation(libs.spring.data.jpa)
+    implementation(libs.hibernate.envers)
+    implementation(libs.spring.data.envers)
+    implementation(libs.querydsl.core)
+    implementation(variantOf(libs.querydsl.jpa) { classifier("jakarta") })
+    implementation(libs.blaze.api)
+    implementation(libs.blaze.spring)
+    runtimeOnly(libs.blaze.impl)
+    runtimeOnly(libs.blaze.core.impl)
+    runtimeOnly(libs.spring.aspects)
+    if (springBootVersion.get().startsWith("4.")) {
+        runtimeOnly(libs.blaze.hibernate.modern)
+    } else {
+        runtimeOnly(libs.blaze.hibernate)
+    }
 
     compileOnly(libs.lombok)
     annotationProcessor(libs.lombok)

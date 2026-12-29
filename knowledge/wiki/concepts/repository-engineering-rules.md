@@ -46,9 +46,12 @@ Publiczne kontrakty i konfiguracje Spring zachowuj jako stabilne API.
 Implementacje ukrywaj przez widoczność pakietową, gdy współpraca klas na to pozwala.
 Java egzekwuje tę widoczność w obrębie pakietu.
 
-W bibliotekach `lib/` deklaruj zależności produkcyjne jako `compileOnly(...)`.
-Konsument dodaje używane artefakty i frameworki jawnie. Opisuj je w przewodniku
-biblioteki. Konfiguruj zależności testowe niezależnie od publikacji.
+W bibliotekach `lib/` stosuj `implementation(...)` dla wymaganych zależności
+produkcyjnych oraz `runtimeOnly(...)` dla implementacji potrzebnych wyłącznie
+w czasie działania. `compileOnly(...)` zachowuj dla opcjonalnych integracji
+lub zależności dostarczanych przez aplikację. Nie używaj `api(...)` w bibliotekach
+JCube. Konsument dodaje bezpośrednio typy używane w swoim kodzie. Opisuj
+opcjonalne wymagania w przewodniku biblioteki.
 Unikaj cykli między bibliotekami. Konsument dodaje potrzebne artefakty i importuje BOM.
 
 ### Zmiana biblioteki

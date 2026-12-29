@@ -1,5 +1,19 @@
 # Jak zacząć
 
+## Jak uruchamiają się biblioteki
+
+```mermaid
+flowchart TD
+    A[Aplikacja Spring Boot] --> B[Zależności na classpath]
+    B --> C[AutoConfiguration.imports]
+    C --> D[Główna autokonfiguracja modułu]
+    D --> E{Profile i pozostałe warunki}
+    E -->|Spełnione| F[Importowane konfiguracje i beany]
+    E -->|Niespełnione| G[Pomijana konfiguracja lub jej część]
+```
+
+Warunki mogą znajdować się na głównej autokonfiguracji, importowanej konfiguracji lub pojedynczym beanie. Profile włącza aplikacja Spring Boot.
+
 JCube dostarcza biblioteki dla aplikacji Spring Boot. Wybierz moduł w menu i zastosuj jego konfigurację.
 
 ## Wymagania
@@ -29,6 +43,11 @@ dependencies {
 ```
 
 Wersja JCube jest przykładowa. Użyj wersji opublikowanego wydania. Jeśli aplikacja już zarządza wersjami Spring, zachowaj jej konfigurację.
+
+JCube dostarcza wymagane zależności podczas działania aplikacji. Jeśli kod
+aplikacji bezpośrednio używa typów Spring, QueryDSL lub Blaze, dodaj je również
+do zależności kompilacyjnych. Przewodniki wskazują integracje opcjonalne,
+sterowniki i procesory adnotacji.
 
 <details>
 <summary>Maven</summary>

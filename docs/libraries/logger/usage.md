@@ -1,5 +1,15 @@
 # Logowanie w serwisach
 
+
+## Przekazanie wpisu do backendu
+
+```mermaid
+flowchart LR
+    A[Serwis] --> L[Logger]
+    L --> F{Poziom włączony?}
+    F -->|Tak| B[Backend logowania]
+    F -->|Nie| D[Pominięcie wpisu]
+```
 Dodaj [Logger](../logger.md) do aplikacji Spring Boot. Wstrzyknij `LoggerFactory` i utwórz logger dla klasy.
 
 ```java

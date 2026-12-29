@@ -1,5 +1,16 @@
 # Repozytoria i serwis
 
+
+## Zapis i wyszukiwanie dokumentu
+
+```mermaid
+flowchart LR
+    A[Aplikacja] --> S[SearchService]
+    S --> R[SearchRepository]
+    R --> E[(Elasticsearch)]
+    E --> I[Odświeżenie indeksu]
+    I --> Q[Dokument widoczny w wyszukiwaniu]
+```
 ## Dokument
 
 Oznacz dokument adnotacjami Spring Data Elasticsearch i umieść go w pakiecie aplikacji.
