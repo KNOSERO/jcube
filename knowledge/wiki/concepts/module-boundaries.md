@@ -15,10 +15,12 @@ pod współrzędnymi `com.ravcube.jcube:<nazwa>`. Źródła i testy znajdują si
 w standardowych katalogach `src/main` i `src/test`. Organizuj pakiety według
 odpowiedzialności. Nie ma obowiązkowego podziału na moduły api, core i common.
 
-Deklaruj zależności między bibliotekami przez `implementation(project(":lib:nazwa"))`.
-Użyj `api(...)`, gdy typ zależności występuje w publicznej sygnaturze lub
-hierarchii klas. Klient importuje [BOM](../../../bom/build.gradle.kts) i dodaje
-potrzebne biblioteki. Publiczne kontrakty i konfiguracje Spring pozostają
+Deklaruj wymagane zależności przez `implementation(...)`, a implementacje
+potrzebne tylko w czasie działania przez `runtimeOnly(...)`. Integracje
+opcjonalne pozostają `compileOnly(...)`. Biblioteki JCube nie używają `api(...)`.
+Konsument importuje [BOM](../../../bom/build.gradle.kts) i dodaje bezpośrednio
+typy używane w kodzie aplikacji. Opisuj wymagania w przewodnikach publicznych.
+Publiczne kontrakty i konfiguracje Spring pozostają
 dostępne. Implementacje powinny mieć widoczność pakietową.
 Umieszczaj je w tym samym pakiecie Java co klasy, które ich używają.
 
@@ -28,8 +30,8 @@ i sprawdź opublikowane POM oraz metadane Gradle.
 
 ## Rozdzielenie dziedziny i infrastruktury
 
-Reguły biznesowe należą do domeny, a HTTP, Kafka, SSE, Redis, JPA, Keycloak i
-Eureka do adapterów. Kontroler i adapter tłumaczą wejście, a następnie
+Reguły biznesowe należą do domeny, a HTTP, Kafka, SSE, Redis, JPA, Keycloak do adapterów.
+Kontroler i adapter tłumaczą wejście, a następnie
 delegują. Biblioteki mają małe publiczne API; unikaj dublowania współdzielonych
 kontraktów i przenikania frameworków do warstw neutralnych.
 
@@ -44,7 +46,7 @@ biznesowych, tokenów i nagłówków autoryzacyjnych.
 ## Źródła
 
 - [Zasady rozwoju repozytorium](repository-engineering-rules.md)
-- [Mapa projektu](../../../docs/getting-started/project-map.md)
+- [Mapa projektu](../../../docs/index.md)
 - [Event](../../../docs/libraries/event.md)
 - [Przegląd repozytorium](../synthesis/repository-overview.md)
 

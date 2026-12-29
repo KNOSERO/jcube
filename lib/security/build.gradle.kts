@@ -7,12 +7,12 @@ dependencies {
     implementation(libs.spring.boot.security)
     implementation(libs.spring.boot.oauth2.resource.server)
     implementation(libs.spring.web)
-    implementation(libs.jakarta.servlet.api)
+    compileOnly(libs.jakarta.servlet.api)
 
-    api(libs.idempotency.spring.boot.starter)
+    implementation(libs.idempotency.spring.boot.starter)
     implementation(libs.idempotency.inmemory)
-    implementation(project(":lib:cache"))
-    api(libs.spring.cloud.starter.circuitbreaker.resilience4j)
+    compileOnly(project(":lib:cache"))
+    testImplementation(libs.spring.cloud.starter.circuitbreaker.resilience4j)
 
     testImplementation(libs.spring.test)
     testImplementation(libs.jakarta.servlet.api)
@@ -25,4 +25,8 @@ dependencies {
     testImplementation(libs.spring.data.redis)
     testImplementation(libs.spring.cloud.starter.openfeign)
     testImplementation(libs.spring.cloud.starter.loadbalancer)
+}
+
+configurations.testImplementation {
+    extendsFrom(configurations.compileOnly.get())
 }

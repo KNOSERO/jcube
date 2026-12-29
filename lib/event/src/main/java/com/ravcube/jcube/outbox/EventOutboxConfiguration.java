@@ -1,10 +1,10 @@
 package com.ravcube.jcube.outbox;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.ravcube.jcube.data.config.BlazeConfig;
 import com.ravcube.jcube.logger.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
+import org.springframework.boot.autoconfigure.AutoConfigurationPackage;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -16,7 +16,8 @@ import org.springframework.transaction.PlatformTransactionManager;
 @Configuration(proxyBeanMethods = false)
 @EnableScheduling
 @EnableConfigurationProperties(OutboxConnectProperties.class)
-@Import({BlazeConfig.class, OutboxJpaConfiguration.class})
+@AutoConfigurationPackage(basePackageClasses = OutboxEventRepository.class)
+@Import(OutboxJpaConfiguration.class)
 public class EventOutboxConfiguration {
 
     @Bean

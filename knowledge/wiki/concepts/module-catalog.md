@@ -18,7 +18,6 @@ się różnią, potwierdź stan w kodzie builda oraz module.
 | --- | --- |
 | `lib:cache` / `com.ravcube.jcube:cache` | Cache lokalny i Redis |
 | `lib:data` / `com.ravcube.jcube:data` | Repozytoria JPA, QueryDSL i Blaze |
-| `lib:eureka` / `com.ravcube.jcube:eureka` | Rejestracja i odkrywanie usług |
 | `lib:event` / `com.ravcube.jcube:event` | Zdarzenia lokalne, Kafka i trwała publikacja Outbox |
 | `lib:logger` / `com.ravcube.jcube:logger` | Kontrakty i adapter logowania |
 | `lib:search` / `com.ravcube.jcube:search` | Repozytoria i zapytania Elasticsearch |
@@ -38,12 +37,11 @@ Każda biblioteka ma jeden projekt Gradle i jeden publikowany JAR.
 | `test:postgresql` | Prawdziwy PostgreSQL. |
 | `test:elasticsearch` | Prawdziwy Elasticsearch. |
 | `test:keycloak` | Prawdziwy Keycloak. |
-| `test:eureka` | Prawdziwa rejestracja i discovery Eureka. |
 
 ## Źródła
 
 - [`settings.gradle.kts`](../../../settings.gradle.kts)
-- [Mapa projektu](../../../docs/getting-started/project-map.md)
+- [Mapa projektu](../../../docs/index.md)
 - [Indeks przewodników bibliotek](../../../docs/index.md)
-- [Indeks modułów testowych](../../../docs/test-modules/index.md)
+- [Indeks modułów testowych](../../../test)
 - [Przegląd repozytorium](../synthesis/repository-overview.md)

@@ -23,7 +23,7 @@ class ContextFilterTest {
 
     @Test
     void clearsContextWhenRequestFails() {
-        var jwt = Jwt.withTokenValue("token").header("alg", "test").subject("alice").build();
+        Jwt jwt = Jwt.withTokenValue("token").header("alg", "test").subject("alice").build();
         SecurityContextHolder.getContext().setAuthentication(new JwtAuthenticationToken(jwt, java.util.List.of()));
 
         assertThrows(IOException.class, () -> new ContextFilter().doFilter(

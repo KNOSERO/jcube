@@ -9,6 +9,13 @@ public class SpecializedTestItem extends TestItem {
 
     private Long byId;
 
+    protected SpecializedTestItem() {
+    }
+
+    public SpecializedTestItem(Long id) {
+        super(id);
+    }
+
     public Long getById() {
         return byId;
     }

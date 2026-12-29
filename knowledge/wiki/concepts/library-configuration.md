@@ -12,6 +12,14 @@ szczegóły potrzebne przy analizie działania i zmianach bibliotek. Wartości
 domyślne można sprawdzić w plikach `application-*.yml` i konfiguracjach Spring
 w katalogach źródłowych.
 
+Biblioteki rejestrują konfiguracje przez `AutoConfiguration.imports`. Cache i Logger
+działają po dodaniu zależności. Search wymaga profilu `elasticsearch`, Pub/Sub
+profilu `redis`, a Stream profili `stream,redis` oraz Logger. Event wymaga
+Logger i Spring Kafka. Outbox włącza ustawienie `ravcube.event.outbox.connect.url`
+oraz zależności Data i Logger. Security w aplikacji servletowej aktywuje łańcuch
+przy konfiguracji JWT lub własnym `JwtDecoder`. Data wymaga źródła danych i
+klas stosu JPA, Envers, QueryDSL i Blaze. Szczegóły zależności podają przewodniki w `docs/libraries/`.
+
 ## Cache i Pub/Sub
 
 [Cache](../../../lib/cache) udostępnia `CacheStore` z operacjami get, put,
@@ -28,6 +36,8 @@ Konfiguracja połączenia korzysta z `spring.data.redis.*` i ustawień
 [Pub/Sub](../../../lib/stream/src/main/java/com/ravcube/jcube/pubsub) przekazuje tekst aktywnym subskrybentom.
 `MessageHandler.channel()` wskazuje kanał, a `onMessage` odbiera tekst.
 Redis nie przechowuje wiadomości dla rozłączonych odbiorców.
+Publiczny [przewodnik konfiguracji](../../../docs/libraries/stream/configuration.md)
+zawiera wspólny przykład YAML dla Stream i Pub/Sub.
 
 ## Idempotency
 
@@ -40,7 +50,18 @@ potrzebny jest współdzielony magazyn.
 ## Data i Search
 
 [Data](../../../lib/data) łączy Spring Data JPA, QueryDSL i Blaze Entity Views.
-`BlazeConfig` skanuje pakiety z `ravcube.data.base-packages`.
+[`DataAutoConfiguration`](../../../lib/data/src/main/java/com/ravcube/jcube/data/config/DataAutoConfiguration.java)
+jest główną autokonfiguracją Spring Boot i importuje
+[`BlazeConfig`](../../../lib/data/src/main/java/com/ravcube/jcube/data/config/BlazeConfig.java).
+[Rejestrator](../../../lib/data/src/main/java/com/ravcube/jcube/data/config/DataScanningRegistrar.java)
+domyślnie skanuje pakiety autokonfiguracji aplikacji. Właściwość
+`ravcube.data.base-packages` pozwala dodać kolejne pakiety. Klasy Q generuje procesor
+QueryDSL w projekcie konsumenta podczas kompilacji.
+[`build.gradle.kts` Data](../../../lib/data/build.gradle.kts) dostarcza wymagany
+stos JPA, Envers, QueryDSL i Blaze podczas działania aplikacji. Aplikacja dodaje
+typy używane w swoim kodzie i procesor zgodnie z [przewodnikiem Data](../../../docs/libraries/data.md). Envers udostępnia
+`@Audited`, a Jakarta Persistence udostępnia `@OneToMany`, `@ManyToOne`
+i `CascadeType`.
 `GenericService` udostępnia wyszukiwanie, stronicowanie, zapis i usuwanie.
 Widoki można przekazać jako klasę wyniku do `findAll`.
 
@@ -51,16 +72,12 @@ Ustaw `ravcube.search.uris`, dane dostępu oraz opcjonalnie
 `ravcube.search.base-packages`. Predykaty obsługują m.in. term, match, zakresy
 oraz zagnieżdżone pola.
 
-## Security i Eureka
+## Security
 
 [Security](../../../lib/security) udostępnia po imporcie `SecurityConfiguration`
 łańcuch JWT i kontekst żądania. Adres wystawcy ustawia aplikacja przez
 `spring.security.oauth2.resourceserver.jwt.issuer-uri`. Biblioteka nie udostępnia
 endpointów logowania ani klienta dostawcy tożsamości.
-
-[Eureka](../../../lib/eureka) mapuje `ravcube.eureka.default-zones`,
-`ravcube.eureka.app-name` oraz ustawienia odświeżania rejestru i dzierżawy
-na konfigurację klienta Spring Cloud. Profil `eureka` aktywuje ustawienia.
 
 ## Odporność i logowanie
 

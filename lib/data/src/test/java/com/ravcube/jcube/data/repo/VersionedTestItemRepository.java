@@ -1,0 +1,9 @@
+package com.ravcube.jcube.data.repo;
+
+import com.ravcube.jcube.data.entity.VersionedTestItem;
+import com.ravcube.jcube.data.repository.GenericRepository;
+
+import java.util.UUID;
+
+public interface VersionedTestItemRepository extends GenericRepository<VersionedTestItem, UUID> {
+}

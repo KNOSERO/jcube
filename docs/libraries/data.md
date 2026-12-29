@@ -1,67 +1,61 @@
 # Data
 
-Ułatwia tworzenie repozytoriów JPA, zapytań QueryDSL i widoków Blaze Entity Views.
+Repozytoria JPA, predykaty QueryDSL, widoki Blaze oraz historia Envers.
 
-## Instalacja
+## Jak zacząć
 
-~~~kotlin
+### Zależności
+
+Dodaj Data i sterownik bazy. JPA, Envers, QueryDSL oraz Blaze są dostępne podczas działania aplikacji. W przykładzie starter JPA, QueryDSL i API Blaze udostępniają także typy używane bezpośrednio w kodzie aplikacji. Wersje JCube ustala [BOM](../index.md).
+
+```kotlin
 dependencies {
     implementation("com.ravcube.jcube:data")
+    implementation("org.springframework.boot:spring-boot-starter-data-jpa")
+    implementation("org.hibernate.orm:hibernate-envers")
+    implementation("com.querydsl:querydsl-core:5.1.0")
+    implementation("com.blazebit:blaze-persistence-entity-view-api-jakarta:1.6.20")
+    runtimeOnly("org.postgresql:postgresql")
+
+    annotationProcessor("com.querydsl:querydsl-apt:5.1.0:jakarta")
+    annotationProcessor("jakarta.persistence:jakarta.persistence-api")
+    annotationProcessor("jakarta.annotation:jakarta.annotation-api")
 }
-~~~
+```
 
-Wersję ustala [BOM JCube](../index.md). W Maven użyj podanych współrzędnych jako `groupId` i `artifactId`.
+### Konfiguracja Spring
 
-<details>
-<summary>Maven</summary>
+Wystarczy standardowa autokonfiguracja Spring Boot. Umieść klasę aplikacji w pakiecie nadrzędnym dla encji, repozytoriów i widoków.
 
-~~~xml
+```java
+import org.springframework.boot.autoconfigure.SpringBootApplication;
 
-<dependency>
-  <groupId>com.ravcube.jcube</groupId>
-  <artifactId>data</artifactId>
-</dependency>
-~~~
+@SpringBootApplication
+class OrdersApplication {}
+```
 
-</details>
+### application.yml
 
-## Konfiguracja
-
-~~~java
-import com.ravcube.jcube.data.config.BlazeConfig;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Import;
-
-@Configuration
-@Import(BlazeConfig.class)
-class DataConfiguration {}
-~~~
-
-Ustaw pakiet zawierający repozytoria i widoki aplikacji.
-
-~~~yaml
+```yaml
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/orders}
+    username: ${DATABASE_USER}
+    password: ${DATABASE_PASSWORD}
 ravcube:
   data:
     base-packages: com.example.orders
-~~~
+```
 
-Skonfiguruj źródło danych Spring Boot. Encja może implementować `EntityClass<ID>`, jeśli chcesz korzystać z `GenericService`.
+Spring Boot ładuje Data automatycznie po skonfigurowaniu źródła danych i wymaganych klas. Repozytoria i widoki są skanowane w pakietach aplikacji oraz w pakietach podanych w `ravcube.data.base-packages`. Encje spoza pakietów aplikacji obejmij również `@EntityScan`.
 
-## Repozytorium
+Przykład obejmuje PostgreSQL. Publikacja Data z Boot 4 zawiera integrację Blaze dla Hibernate 7.2. Dla Hibernate 6.2 wyklucz tę integrację i dodaj odpowiednią zgodnie z [przewodnikiem Blaze](data/views.md). Konfigurację procesora dla Maven i Kotlin opisuje [generowanie klas Q](data/generation.md).
 
-~~~java
-import com.ravcube.jcube.data.repository.GenericRepository;
+## Przewodniki
 
-interface OrderRepository extends GenericRepository<Order, Long> {}
-~~~
-
-Repozytorium dziedziczy operacje Spring Data JPA i obsługę predykatów QueryDSL. `Order` jest encją JPA aplikacji.
-
-## Więcej
-
-- [Zapytania i serwis](data/queries.md)
-- [Widoki i zależności Hibernate](data/views.md)
-
-## Testy integracyjne
-
-- [PostgreSQL w testach](../test-modules/postgresql.md)
+- [Encje, relacje i cykl życia](data/entities.md)
+- [Repozytoria i serwisy](data/repositories.md)
+- [Predykaty QueryDSL](data/queries.md)
+- [Generowanie klas Q](data/generation.md)
+- [Widoki Blaze](data/views.md)
+- [Audyt, historia i przywracanie](data/auditing.md)

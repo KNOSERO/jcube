@@ -1,5 +1,18 @@
 # Operacje na kluczach
 
+
+## Zapis warunkowy
+
+```mermaid
+flowchart TD
+    A[replace: klucz, wartość oczekiwana, nowa] --> B[Odczyt bieżącej wartości]
+    B --> C{Zgodna z oczekiwaną?}
+    C -->|Nie| D[false]
+    C -->|Tak| E[Próba atomowej zamiany]
+    E --> F{Zamiana powiodła się?}
+    F -->|Tak| G[true]
+    F -->|Nie| D
+```
 `CacheStore` udostępnia odczyt, zapis, usuwanie i operacje warunkowe.
 
 ~~~java

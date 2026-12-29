@@ -1,70 +1,58 @@
 # Outbox
 
-Outbox działa w module `event`, w pakiecie `com.ravcube.jcube.outbox` równoległym do `com.ravcube.jcube.event`. Zapisuje zdarzenia w PostgreSQL. Debezium odczytuje zatwierdzone wpisy i wysyła je do Kafka.
+Outbox jest częścią artefaktu Event. Zapisuje zdarzenia w PostgreSQL w ramach transakcji biznesowej. Kafka Connect z Debezium odczytuje zatwierdzone wpisy i publikuje je do Kafka.
 
-## Instalacja
+## Jak zacząć
 
-~~~kotlin
+### Zależności
+
+Dodaj [Event](event.md) i [Data](data.md) oraz sterownik PostgreSQL. Kafka Connect i Debezium uruchom jako osobne usługi. Do kompilacji encji i repozytoriów użyj zależności z przewodnika Data.
+
+```kotlin
 dependencies {
     implementation("com.ravcube.jcube:event")
-    implementation("com.ravcube.jcube:logger")
+    implementation("com.ravcube.jcube:data")
+    implementation("org.springframework.boot:spring-boot-starter-data-jpa")
+    runtimeOnly("org.postgresql:postgresql")
+
 }
-~~~
+```
 
-Wersję ustala [BOM JCube](../index.md). W Maven użyj podanych współrzędnych jako `groupId` i `artifactId`.
+Outbox nie wymaga procesorów adnotacji w aplikacji. Jeśli aplikacja generuje
+własne klasy Q dla encji QueryDSL, skonfiguruj procesory według
+[Data](data/generation.md). Dla aplikacji odbierającej Kafka włącz profil
+opisany w [Kafka](event/kafka.md).
 
-<details>
-<summary>Maven</summary>
+### Konfiguracja Spring
 
-~~~xml
+Ustawienie `ravcube.event.outbox.connect.url` uruchamia autokonfigurację Outbox, gdy dostępne są Data i Logger. Pozostałe wymagane ustawienia podaj w YAML.
 
-<dependency>
-  <groupId>com.ravcube.jcube</groupId>
-  <artifactId>event</artifactId>
-</dependency>
+### application.yml
 
+```yaml
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/orders}
+    username: ${DATABASE_USER}
+    password: ${DATABASE_PASSWORD}
+ravcube:
+  event:
+    outbox:
+      schema: public
+      event-table: orders_outbox
+      attempt-table: orders_outbox_attempt
+      trusted-event-packages: com.example.orders.events
+      connect:
+        url: ${KAFKA_CONNECT_URL:http://localhost:8083}
+        name: orders-outbox
+        database-host: postgres
+        database-port: 5432
+        database-name: orders
+        database-user: ${OUTBOX_DATABASE_USER}
+        database-password: ${OUTBOX_DATABASE_PASSWORD}
+```
 
-<dependency>
-  <groupId>com.ravcube.jcube</groupId>
-  <artifactId>logger</artifactId>
-</dependency>
-~~~
+## Przewodniki
 
-</details>
-
-## Zależności i konfiguracja
-
-Przykład importuje konfiguracje [Event](event.md) i [Logger](logger.md), dlatego deklaruje ich API. Data i pozostałe zależności wykonawcze są pobierane przechodnio. Skonfiguruj źródło danych Spring Boot, Kafka Connect z konektorem PostgreSQL Debezium oraz logiczną replikację PostgreSQL.
-
-~~~java
-import com.ravcube.jcube.event.EventConfiguration;
-import com.ravcube.jcube.outbox.EventOutboxConfiguration;
-import com.ravcube.jcube.logger.LoggerConfiguration;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Import;
-
-@Configuration
-@Import({EventOutboxConfiguration.class, EventConfiguration.class, LoggerConfiguration.class})
-class OutboxConfiguration {}
-~~~
-
-## Zdarzenie
-
-~~~java
-import com.ravcube.jcube.event.DomainEvent;
-import com.ravcube.jcube.event.Event;
-import com.ravcube.jcube.event.EventType;
-
-@Event(topic = "orders.created", type = EventType.OUTBOX)
-public record OrderCreated(String id) implements DomainEvent {
-    @Override public String getKey() { return id; }
-}
-~~~
-
-Wywołaj `EventPublisher.publish` w transakcji biznesowej. Dla rollback ustaw
-`phase = EventPhase.ROLLBACK`. Skonfiguruj [Debezium i tabele](outbox/configuration.md).
-
-## Testy integracyjne
-
-- [PostgreSQL w testach](../test-modules/postgresql.md)
-- [Kafka w testach](../test-modules/kafka.md)
+- [Konfiguracja Debezium, tabel i odzyskiwanie](outbox/configuration.md)
+- [Definiowanie i publikowanie zdarzeń](event/communication.md)

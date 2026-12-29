@@ -17,6 +17,7 @@ testcontainers = "2.0.5"
 [libraries]
 # Blaze Persistence
 blaze-api = { module = "com.blazebit:blaze-persistence-entity-view-api-jakarta", version.ref = "blaze-persistence" }
+blaze-core-impl = { module = "com.blazebit:blaze-persistence-core-impl-jakarta", version.ref = "blaze-persistence" }
 blaze-hibernate = { module = "com.blazebit:blaze-persistence-integration-hibernate-6.2", version.ref = "blaze-persistence" }
 blaze-hibernate-modern = { module = "com.blazebit:blaze-persistence-integration-hibernate-7.2", version.ref = "blaze-persistence" }
 blaze-impl = { module = "com.blazebit:blaze-persistence-entity-view-impl-jakarta", version.ref = "blaze-persistence" }
@@ -37,6 +38,10 @@ jakarta-annotation-api = { module = "jakarta.annotation:jakarta.annotation-api" 
 jakarta-persistence-api = { module = "jakarta.persistence:jakarta.persistence-api" }
 jakarta-servlet-api = { module = "jakarta.servlet:jakarta.servlet-api" }
 
+# Hibernate
+hibernate-core = { module = "org.hibernate.orm:hibernate-core" }
+hibernate-envers = { module = "org.hibernate.orm:hibernate-envers" }
+
 # QueryDSL
 querydsl-apt = { module = "com.querydsl:querydsl-apt" }
 querydsl-core = { module = "com.querydsl:querydsl-core" }
@@ -52,16 +57,18 @@ spring-boot-configuration-processor = { module = "org.springframework.boot:sprin
 spring-boot-security = { module = "org.springframework.boot:spring-boot-starter-security" }
 spring-boot-oauth2-resource-server = { module = "org.springframework.boot:spring-boot-starter-oauth2-resource-server" }
 spring-cloud-dependencies = { module = "org.springframework.cloud:spring-cloud-dependencies" }
-spring-cloud-starter-eureka-client = { module = "org.springframework.cloud:spring-cloud-starter-netflix-eureka-client" }
 spring-cloud-starter-circuitbreaker-resilience4j = { module = "org.springframework.cloud:spring-cloud-starter-circuitbreaker-resilience4j" }
 spring-cloud-starter-loadbalancer = { module = "org.springframework.cloud:spring-cloud-starter-loadbalancer" }
 spring-cloud-starter-openfeign = { module = "org.springframework.cloud:spring-cloud-starter-openfeign" }
 spring-data-jpa = { module = "org.springframework.boot:spring-boot-starter-data-jpa" }
+spring-jpa-repository = { module = "org.springframework.data:spring-data-jpa" }
+spring-data-envers = { module = "org.springframework.data:spring-data-envers" }
 spring-data-elasticsearch = { module = "org.springframework.boot:spring-boot-starter-data-elasticsearch" }
 spring-data-redis = { module = "org.springframework.boot:spring-boot-starter-data-redis" }
 spring-data-redis-module = { module = "org.springframework.data:spring-data-redis" }
 spring-devtools = { module = "org.springframework.boot:spring-boot-devtools" }
 spring-context = { module = "org.springframework:spring-context" }
+spring-aspects = { module = "org.springframework:spring-aspects" }
 spring-kafka = { module = "org.springframework.kafka:spring-kafka" }
 spring-jdbc = { module = "org.springframework:spring-jdbc" }
 spring-test = { module = "org.springframework.boot:spring-boot-starter-test" }

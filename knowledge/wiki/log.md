@@ -759,3 +759,195 @@ działającego Dockera.
 Uproszczono testy publikacji commit i rollback, wydzielono sprawdzanie
 wiadomości i konfigurację integracji. Recovery i blokady sprawdza osobna klasa
 w pakiecie Outbox. Pełny zestaw Event przeszedł 56 testów.
+
+## [2026-03-19] ci | Tagowanie po scaleniu do release
+
+Workflow uwzględnia gałąź docelową release, zachowując obsługę PR z release.
+Dodano test warunku i wyboru nazwy gałęzi wydania.
+
+## [2026-11-03] data | Kontrakt audytu encji
+
+Dodano `BaseEntity<ID>` rozszerzający `EntityClass<ID>` o daty i autorów
+utworzenia oraz aktualizacji. Uzupełniono opis Data i przewodnik biblioteki.
+Test kontraktu oraz generowanie POM i metadanych zakończyły się pomyślnie.
+
+## [2026-11-03] data | Klasa bazowa JPA
+
+Zmieniono `BaseEntity` na klasę abstrakcyjną z polami i callbackami
+`@PrePersist` oraz `@PreUpdate`. Daty ustawia cykl życia JPA.
+
+## [2026-11-03] data | Czas przy każdym zapisie
+
+Repozytorium Data odświeża `updatedAt` przy `save` również dla encji bez innych
+zmian. Dodano test integracyjny zapisu encji zarządzanej i odłączonej.
+
+## [2026-11-03] refaktoryzacja | Lombok w BaseEntity
+
+Gettery i settery klasy `BaseEntity` generuje Lombok podczas kompilacji.
+Testy klasy bazowej i generowanie metadanych zakończyły się pomyślnie.
+
+## [2026-11-03] data | Ochrona pól audytu
+
+Usunięto publiczne settery pól audytu `BaseEntity`. Czas aktualizacji jest
+ustawiany wewnętrznie przez `markUpdated()` i callbacki JPA.
+
+## [2026-11-03] data | BaseEntity bez identyfikatora
+
+Usunięto identyfikator i parametr typu z `BaseEntity`. Lombok generuje gettery
+pól audytowych. Identyfikator może być mapowany w encji potomnej.
+
+## [2026-11-03] data | Globalny dostawca autora
+
+Włączono audyt Spring Data JPA w `BlazeConfig`. Bean `AuditorAware<String>`
+dostarcza autora dla `createdBy` i `updatedBy` bez zależności od Security.
+Test audytu z H2 potwierdza ustawianie autora przy tworzeniu i aktualizacji.
+
+## [2026-11-03] data | Wersjonowanie i miękkie usuwanie
+
+Dodano klasy `VersionedEntity`, `SoftDeleteEntity` i `SoftVersionedEntity`.
+Repozytoria Data oznaczają rekordy przy `delete`, a Hibernate filtruje je po
+`softDeleted`. Testy H2 sprawdzają blokadę optymistyczną i historię Envers.
+
+## [2026-11-03] data | Ochrona przed fizycznym usunięciem
+
+Callback `@PreRemove` blokuje bezpośrednie usuwanie encji soft delete przez JPA.
+Repozytoria Data nadal wykonują miękkie usuwanie.
+
+## [2026-11-03] data | Natywne usuwanie Hibernate
+
+Zastąpiono obsługę usuwania w repozytorium przez `@SoftDelete` Hibernate.
+Test H2 potwierdza miękkie usunięcie przez bezpośrednie `EntityManager.remove`.
+Envers rejestruje usunięcie jako `DEL` dla encji oznaczonych `@Audited`.
+
+## [2026-11-03] data | Wersja przy miękkim usunięciu
+
+Integracja Hibernate zwiększa wersję `SoftVersionedEntity` przed usunięciem.
+Test H2 potwierdza wzrost wersji i odrzucenie usunięcia nieaktualnej encji.
+Sama zmiana pola w `@PreRemove` nie zwiększała wersji w bazie.
+
+## [2026-11-03] data | Metadane miękkiego usunięcia
+
+Integrator zapisuje `deletedAt` i `deletedBy` przed usunięciem. Autora pobiera
+z `AuditorAware<String>`. Repozytoria Data wykonują usuwanie soft delete
+pojedynczo również dla metod batch, aby zachować metadane.
+
+## [2026-11-03] testy | Niezależny test Envers
+
+Test historii Envers korzysta z osobnej encji `EnversTestItem` oznaczonej
+`@Audited`, bez dziedziczenia po `BaseEntity`. Testy hierarchii sprawdzają
+wersjonowanie i miękkie usuwanie.
+
+## [2026-11-03] data | Identyfikator przez konstruktor
+
+Usunięto `setId` z `EntityClass` i implementacji Outbox. Encje testowe z
+identyfikatorami nadawanymi przez aplikację przyjmują je w konstruktorze.
+
+## [2026-11-03] data | Testy PostgreSQL i Blaze
+
+Testy Data korzystają z PostgreSQL Testcontainers. Sprawdzają projekcje Blaze,
+wersjonowanie, soft delete i rewizje Envers dla audytowanych encji. Usunięto
+testy refleksji i callbacków oraz zależność H2 z modułu Data. Weryfikacja
+`:lib:data:test` zakończyła się pomyślnie na Podmanie.
+
+## [2026-11-03] data | Czytelne scenariusze encji
+
+Test hierarchii rozdzielono według wersjonowania, soft delete i ich połączenia.
+Metadane usunięcia są odczytywane jako nazwane rekordy w testach PostgreSQL.
+
+## [2026-11-03] data | Repozytorium historii Envers
+
+`AuditedGenericRepository` łączy `GenericRepository` z `RevisionRepository`.
+Fabryka Data dołącza implementację Spring Data Envers. Testy PostgreSQL
+sprawdzają odczyt rewizji, ich typy i stronicowanie dla wersjonowanych encji
+oraz encji z soft delete.
+
+## [2026-11-03] data | Serwis historii Envers
+
+`AuditedGenericService` rozszerza `GenericService` o odczyt rewizji przez
+`AuditedGenericRepository`, w tym odczyt stronicowany.
+
+## [2026-11-03] data | Przywracanie pól z rewizji
+
+`AuditedGenericService.restore` kopiuje podstawowe audytowane pola na istniejącą
+encję. Pomija wersję, identyfikator, metadane i relacje. Testy PostgreSQL
+potwierdzają nową rewizję i zachowanie pola `@NotAudited`.
+
+## [2026-11-03] data | Cofnięcie ostatniej zmiany
+
+`AuditedGenericService.restoreLast` przywraca przedostatnią rewizję jako nową
+zmianę. Brak poprzedniej rewizji zgłasza `EntityNotFoundException`.
+
+## [2026-11-03] testy | Jawne typy Java
+
+Deklaracje `var` w testach Java zastąpiono jawnymi typami. Kompilacja testów
+modułów Cache, Data i Security zakończyła się pomyślnie.
+
+## [2026-11-03] data | Uproszczenie testu Envers
+
+Test historii korzysta z `AuditedGenericService`. Usunięto bezpośrednie
+zapytanie `AuditReader` z testów Data.
+
+## [2026-12-29] data | Autokonfiguracja i generowanie QueryDSL
+
+Data skanuje domyślne pakiety Spring Boot i rejestruje repozytoria z fabryką Blaze oraz widoki. Test konsumenta sprawdza repozytorium i widok poza pakietem JCube. Przewodnik opisuje procesor QueryDSL w projekcie aplikacji.
+
+Rejestracja Outbox dodaje swój pakiet do skanowania Spring Boot. Testy Data, Event i pełne check przeszły. Dokumentację zbudowano lokalnie przez npm.
+
+## [2026-12-29] data | Zakres zależności publicznych
+
+Data udostępnia przez api typy JPA, Hibernate integratora, QueryDSL Core i Blaze używane w publicznych sygnaturach. Pozostałe zależności są wewnętrzne. Kompilacja przykładowego konsumenta wariantu java-api przeszła.
+
+## [2026-12-29] data | Envers w publicznym API
+
+Data udostępnia Hibernate Envers przez api. Jakarta Persistence udostępnia adnotacje relacji i CascadeType.
+
+## [2026-12-29] data | Zależności infrastruktury w aplikacji
+
+Decyzja o eksporcie Envers została zastąpiona konfiguracją compileOnly dla całego stosu Data. Przewodnik Data opisuje zależności aplikacji, procesor QueryDSL i adnotacje relacji. Outbox wymaga tego samego stosu.
+
+## [2026-12-29] biblioteki | Zależności deklarowane przez aplikację
+
+Wszystkie osiem bibliotek publikuje JAR bez zależności przechodnich. Zależności
+infrastruktury i między bibliotekami są deklarowane jako `compileOnly`, a przewodniki
+opisują wymagane artefakty aplikacji. Autokonfiguracja Security pomija integracje
+idempotencji, gdy brakuje ich klas. Pełne testy Gradle i kontrola POM oraz metadanych
+przeszły. Docusaurus zbudował się lokalnie, ponieważ zdalny Podman nie obsługuje
+eksportu używanego przez `doc-build`.
+
+## [2026-12-29] dokumentacja | Przewodniki wdrożeniowe modułów
+
+Menu publiczne zawiera Jak zacząć oraz osiem bibliotek na tym samym poziomie.
+Strony modułów opisują zależności, konfigurację Spring i YAML. Szczegóły użycia
+znajdują się na stronach podrzędnych. Usunięto publiczne strony modułów testowych.
+
+## [2026-12-29] dokumentacja | Wspólna konfiguracja Stream i Pub/Sub
+
+Konfiguracja Redis i profili Stream oraz Pub/Sub znajduje się w
+[jednym przewodniku](../../docs/libraries/stream/configuration.md).
+Pozostałe strony odsyłają do wspólnego przykładu YAML.
+
+## [2026-12-29] biblioteki | Autokonfiguracja Spring Boot
+
+Dodano rejestrację konfiguracji Cache, Logger, Search, Security, Event, Outbox,
+Stream i Pub/Sub przez mechanizm Spring Boot. Przewodniki opisują warunki
+aktywacji bez ręcznego `@Import`.
+
+## [2026-12-29] biblioteki | Główna autokonfiguracja Data
+
+DataAutoConfiguration importuje BlazeConfig i przejmuje warunki oraz kolejność autokonfiguracji. Event jest uruchamiany przed Data.
+
+## [2026-12-29] dokumentacja | Diagramy działania bibliotek
+
+Dodano diagramy Mermaid przepływów, cyklu życia i integracji do publicznych przewodników. Składnię sprawdzono w przeglądarce, a dokumentację zbudowano lokalnie.
+
+## [2026-12-29] biblioteki | Zakresy zależności publikowanych
+
+Biblioteki JCube używają implementation dla wymaganych zależności, runtimeOnly dla implementacji wykonawczych oraz compileOnly dla opcjonalnych integracji. Weryfikacja struktury zabrania api i compileOnlyApi w bibliotekach. Opublikowane metadane sprawdzono na niezależnych konsumentach Gradle.
+
+## [2026-12-29] dokumentacja | Encje przykładowe Data
+
+Przykład relacji Purchase i PurchaseLine korzysta z SoftVersionedEntity, EntityClass i Audited.
+
+## [2026-12-29] biblioteki | Usunięcie Eureki
+
+Usunięto bibliotekę Eureka, moduł testowy, przewodniki i zależności konsumentów weryfikacyjnych.

@@ -19,6 +19,9 @@ W GitHub Actions krok `docker info` sprawdza dostępność demona przed testami.
 Testy są wykonywalnym kontraktem zachowania. Testują obserwowalne wyniki przez
 publiczne granice i opisują scenariusz językiem domeny. Nie testują prywatnych
 pól, metod, kolekcji ani przypadkowej liczby wywołań współpracowników.
+W testach Java deklaruj jawne typy zmiennych lokalnych.
+Testy historii Data korzystają z `AuditedGenericService`. Odczyt fizycznych
+rekordów po miękkim usunięciu wymaga zapytania do PostgreSQL.
 
 ## Dobierz test do granicy
 
@@ -48,6 +51,18 @@ chronią ten zasób przez `@ResourceLock`. Nowe testy muszą zachować tę zasad
 Blokady JUnit działają w obrębie jednego procesu testowego. Przy współdzieleniu
 usługi między procesami izoluj również nazwy baz, indeksów i topiców.
 
+## Data i PostgreSQL
+
+Testy `lib:data` używają profilu PostgreSQL z `test:postgresql`. Scenariusze
+sprawdzają publiczne repozytoria, projekcje Blaze, wersjonowanie, miękkie
+usuwanie i historię Envers dla encji z `@Audited`. Autor testowy jest lokalny
+dla wątku, dzięki czemu równoległe klasy nie nadpisują sobie kontekstu audytu.
+Testy bezpośredniego `EntityManager.remove` sprawdzają też zachowanie natywnego
+usuwania Hibernate.
+Scenariusze są rozdzielone na [wersjonowanie](../../../lib/data/src/test/java/com/ravcube/jcube/data/test/VersionedEntityTest.java),
+[soft delete](../../../lib/data/src/test/java/com/ravcube/jcube/data/test/SoftDeleteEntityTest.java)
+i [wersjonowane soft delete](../../../lib/data/src/test/java/com/ravcube/jcube/data/test/SoftVersionedEntityTest.java).
+
 ## Wspólne moduły
 
 `test:common` udostępnia infrastrukturę współdzielonych kontenerów.
@@ -62,7 +77,6 @@ usługę i wstrzykują konfigurację do testu.
 | `test:postgresql` | mapowania, migracje, zapytania SQL lub transakcje. |
 | `test:elasticsearch` | indeksy, mapowania, nested queries lub realne wyszukiwanie. |
 | `test:keycloak` | prawdziwe tokeny, odpowiedzi dostawcy i integrację filtrów. |
-| `test:eureka` | rejestrację, discovery i integrację Feign/LoadBalancer. |
 
 Aktywuj profil produkcyjny wraz ze stałą profilu testowego modułu. Nie kopiuj
 konfiguracji kontenera do każdego testu. Nie uruchamiaj kontenera, jeśli
@@ -92,10 +106,10 @@ a moduł outbox sam rejestruje connector.
 ## Źródła
 
 - [Zasady rozwoju repozytorium](repository-engineering-rules.md)
-- [Mapa projektu](../../../docs/getting-started/project-map.md)
-- [Test Modules](../../../docs/test-modules/index.md)
-- [Test common](../../../docs/test-modules/common.md)
-- [Awaitility](../../../docs/test-modules/awaitility.md)
+- [Mapa projektu](../../../docs/index.md)
+- [Test Modules](../../../test)
+- [Test common](../../../test/common)
+- [Awaitility](../../../test/awaitility)
 - [Stream](../../../docs/libraries/stream.md)
 - [Integracja HTTP Idempotency](../../../lib/security/src/test/java/com/ravcube/jcube/idempotency/IdempotencyWebIntegrationTest.java)
 - [Integracja HTTP Security](../../../lib/security/src/test/java/com/ravcube/jcube/security/test/SecurityApiContainerIntegrationTest.java)

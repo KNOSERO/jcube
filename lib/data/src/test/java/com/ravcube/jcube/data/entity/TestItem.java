@@ -3,8 +3,6 @@ package com.ravcube.jcube.data.entity;
 import com.ravcube.jcube.data.entity.EntityClass;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Inheritance;
 import jakarta.persistence.InheritanceType;
@@ -20,7 +18,6 @@ import java.util.List;
 public class TestItem implements EntityClass<Long> {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     private String name;
@@ -28,8 +25,10 @@ public class TestItem implements EntityClass<Long> {
     @OneToMany(mappedBy = "item", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<TestItemEntry> entries = new ArrayList<>();
 
-    @Override
-    public void setId(Long id) {
+    protected TestItem() {
+    }
+
+    public TestItem(Long id) {
         this.id = id;
     }
 

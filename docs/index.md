@@ -1,106 +1,48 @@
-# Pierwsze kroki
-
-Dodaj JCube do aplikacji Spring Boot i wybierz biblioteki potrzebne w projekcie.
-
-- [Wybierz bibliotekę według potrzeby](getting-started/project-map.md)
-- [Skonfiguruj aplikację i profile](getting-started/configuration.md)
-- [Przejdź do testów integracyjnych](test-modules/index.md)
+# Jak zacząć
 
 ## Wymagania
 
-Przykłady zakładają aplikację Spring Boot z JDK 21. Domyślną wersją projektu jest Boot 4.2.0. JCube wspiera też Boot 3.5.6. Aktualną macierz znajdziesz w [zgodności wersji](getting-started/versions.md).
+Przykłady używają JDK 21 i Gradle Kotlin DSL. Wersje Spring Boot i Spring Cloud dobierz według [zgodności wersji](getting-started/versions.md).
 
-## 1. Skonfiguruj repozytorium
+## Repozytorium i BOM
 
-Z Maven Central można pobierać opublikowane tam pakiety bez tokena. W `settings.gradle.kts` wystarczy dodać:
+W `settings.gradle.kts` skonfiguruj Maven Central.
 
-~~~kotlin
+```kotlin
 dependencyResolutionManagement {
     repositories {
         mavenCentral()
     }
 }
-~~~
+```
 
-Maven ma Central domyślnie skonfigurowane.
+W `build.gradle.kts` zaimportuj BOM Spring Boot i JCube. Dla OpenFeign dodaj zgodny BOM Spring Cloud.
 
-Wersje z gałęzi `release/*` można opublikować w Maven Central ręcznie przez workflow Release JCube. Publikacja korzysta z gotowych artefaktów udanego wydania. Dostępność pakietów zależy od pomyślnego zakończenia publikacji. Dla wydań dostępnych wyłącznie w GitHub Packages użyj konfiguracji poniżej.
-
-<details>
-<summary>Pobieranie z GitHub Packages</summary>
-
-Ustaw `GITHUB_ACTOR` i `GITHUB_TOKEN`. Token musi mieć dostęp do odczytu pakietów. Przechowuj go w sekretach środowiska lub CI.
-
-W Gradle dodaj do sekcji `repositories`:
-
-~~~kotlin
-maven("https://maven.pkg.github.com/knosero/jcube") {
-    credentials {
-        username = providers.environmentVariable("GITHUB_ACTOR").orNull
-        password = providers.environmentVariable("GITHUB_TOKEN").orNull
-    }
-}
-~~~
-
-W Maven dodaj repozytorium w `pom.xml`.
-
-~~~xml
-<repositories>
-  <repository>
-    <id>jcube</id>
-    <url>https://maven.pkg.github.com/knosero/jcube</url>
-  </repository>
-</repositories>
-~~~
-
-W `~/.m2/settings.xml` użyj tego samego identyfikatora.
-
-~~~xml
-<settings>
-  <servers>
-    <server>
-      <id>jcube</id>
-      <username>${env.GITHUB_ACTOR}</username>
-      <password>${env.GITHUB_TOKEN}</password>
-    </server>
-  </servers>
-</settings>
-~~~
-
-</details>
-
-## 2. Dodaj BOM
-
-BOM JCube ustala wersje bibliotek i modułów testowych. Zastąp przykładową wersję wersją wydania JCube, którego używasz.
-
-~~~kotlin
+```kotlin
 dependencies {
     implementation(platform("org.springframework.boot:spring-boot-dependencies:4.2.0"))
     implementation(platform("com.ravcube.jcube:bom:1.2.3"))
+    implementation(platform("org.springframework.cloud:spring-cloud-dependencies:2026.0.0"))
 }
-~~~
+```
 
-Wersje Spring dopasuj do aplikacji zgodnie z [macierzą wersji](getting-started/versions.md). BOM Cloud dodaj, gdy korzystasz z integracji Spring Cloud. Jeśli aplikacja już zarządza tymi wersjami, zachowaj jej konfigurację.
+Wersja JCube jest przykładowa. Użyj wersji opublikowanego wydania. Jeśli aplikacja już zarządza wersjami Spring, zachowaj jej konfigurację.
+
+JCube dostarcza wymagane zależności podczas działania aplikacji. Jeśli kod
+aplikacji bezpośrednio używa typów Spring, QueryDSL lub Blaze, dodaj je również
+do zależności kompilacyjnych. Przewodniki wskazują integracje opcjonalne,
+sterowniki i procesory adnotacji.
 
 <details>
-<summary>Konfiguracja Maven</summary>
+<summary>Maven</summary>
 
-W Maven zaimportuj BOM w `dependencyManagement`. Spring Boot powinien być zarządzany przez rodzica Boot lub jego BOM. Dla integracji Cloud dodaj też BOM zgodny z wersją Boot.
-
-~~~xml
+```xml
 <dependencyManagement>
   <dependencies>
     <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-dependencies</artifactId>
       <version>4.2.0</version>
-      <type>pom</type>
-      <scope>import</scope>
-    </dependency>
-    <dependency>
-      <groupId>org.springframework.cloud</groupId>
-      <artifactId>spring-cloud-dependencies</artifactId>
-      <version>2026.0.0</version>
       <type>pom</type>
       <scope>import</scope>
     </dependency>
@@ -113,37 +55,40 @@ W Maven zaimportuj BOM w `dependencyManagement`. Spring Boot powinien być zarz�
     </dependency>
   </dependencies>
 </dependencyManagement>
-~~~
+```
 
-Jeśli używasz `spring-boot-starter-parent`, możesz pominąć import `spring-boot-dependencies`.
+Dla Spring Cloud dodaj analogiczny import `org.springframework.cloud:spring-cloud-dependencies`. Zależności z przewodników wpisz w `dependencies`, zachowując wskazane klasyfikatory i zakresy.
 
 </details>
 
-## 3. Wybierz biblioteki
+<details>
+<summary>GitHub Packages</summary>
 
-Dodaj wybrane pakiety do zależności aplikacji. BOM JCube ustala ich wersje.
-W Gradle użyj `implementation("grupa:artefakt")`. W Maven wpisz grupę jako
-`groupId`, a artefakt jako `artifactId`. Kliknij nazwę biblioteki, aby przejść
-do konfiguracji i przykładów użycia.
+Dla wydań w GitHub Packages dodaj repozytorium i dane dostępowe z sekretów środowiska.
 
-| Biblioteka | Pakiet Maven / Gradle | Zastosowanie |
-| --- | --- | --- |
-| [Data](libraries/data.md) | `com.ravcube.jcube:data` | Repozytoria JPA, QueryDSL i widoki |
-| [Cache](libraries/cache.md) | `com.ravcube.jcube:cache` | Pamięć lokalna i Redis |
-| [Event](libraries/event.md) | `com.ravcube.jcube:event` | Zdarzenia lokalne, Kafka i [Outbox](libraries/outbox.md) |
-| [Search](libraries/search.md) | `com.ravcube.jcube:search` | Wyszukiwanie w Elasticsearch |
-| [Stream](libraries/stream.md) | `com.ravcube.jcube:stream` | Subskrypcje SSE |
-| [Pub/Sub](libraries/pubsub.md) | `com.ravcube.jcube:stream` | Komunikacja przez Redis Pub/Sub |
-| [Logger](libraries/logger.md) | `com.ravcube.jcube:logger` | Logowanie aplikacyjne |
-| [Idempotency](libraries/idempotency.md) | `com.ravcube.jcube:security` | Ochrona przed powtórzeniem żądania |
-| [Security](libraries/security.md) | `com.ravcube.jcube:security` | Uwierzytelnianie JWT |
-| [Eureka](libraries/eureka.md) | `com.ravcube.jcube:eureka` | Rejestracja i odkrywanie usług |
-| [Odporność](libraries/fault-tolerance.md) | `com.ravcube.jcube:security` | Circuit breaker dla OpenFeign |
+```kotlin
+maven("https://maven.pkg.github.com/knosero/jcube") {
+    credentials {
+        username = providers.environmentVariable("GITHUB_ACTOR").orNull
+        password = providers.environmentVariable("GITHUB_TOKEN").orNull
+    }
+}
+```
 
-Każda biblioteka jest publikowana jako jeden artefakt JAR.
+W Maven ustaw ten URL w `repositories` i zgodny identyfikator serwera w `settings.xml`.
 
-## Co dalej?
+</details>
 
-Konfiguracje i profile znajdziesz w [przewodniku konfiguracji](getting-started/configuration.md).
+## Wybór modułu
 
-Skonfiguruj wybraną bibliotekę lub przejdź do [testów integracyjnych](test-modules/index.md).
+| Moduł | Zastosowanie |
+| --- | --- |
+| [Data](libraries/data.md) | JPA, QueryDSL, Blaze i Envers |
+| [Cache](libraries/cache.md) | Pamięć lokalna i Redis |
+| [Event](libraries/event.md) | Zdarzenia, Kafka i Outbox |
+| [Search](libraries/search.md) | Elasticsearch |
+| [Stream](libraries/stream.md) | SSE i Redis Pub/Sub |
+| [Logger](libraries/logger.md) | Logowanie aplikacyjne |
+| [Security](libraries/security.md) | JWT, idempotencja i odporność |
+
+JCube publikuje własne klasy. Aplikacja deklaruje potrzebne biblioteki Spring, sterowniki i pozostałe integracje. Spring Boot rejestruje konfiguracje automatycznie. Przewodniki pokazują zależności, warunki aktywacji i YAML.

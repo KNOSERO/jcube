@@ -71,7 +71,7 @@ public abstract class GenericService<T extends EntityClass<ID>, Q extends Entity
 
     public boolean exists(Function<Q, Predicate> params) {
         Q path = entityPath();
-        return repository.exists(params.apply(path));
+        return repository.count(params.apply(path)) > 0;
     }
 
     public T create(T obj) {

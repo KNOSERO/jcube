@@ -41,7 +41,7 @@ nie są publikowane.
 ## Dokumentacja publiczna
 
 Przewodniki są w `docs/`, a nawigacja w `docs-site/sidebars.js`. Biblioteki
-opisuj w `docs/libraries/`, moduły testowe w `docs/test-modules/`, a orientację
+opisuj w `docs/libraries/`, a orientację
 w `docs/getting-started/`. Przy zmianie strony aktualizuj sidebar. Używaj
 rzeczywistych nazw modułów, pakietów, właściwości, endpointów, beanów i zdarzeń.
 Strona [Pierwsze kroki](../../../docs/index.md) jest wejściem do instalacji i pierwszego użycia. Publiczny przewodnik opisuje użycie; szczegółowe reguły architektury znajdują
@@ -80,7 +80,12 @@ CI uruchamia wersje Springa na osobnych runnerach. Każdy build używa
 limitu 8 workerów.
 
 [Workflow wydania](../../../.github/workflows/release.yml) tworzy tag i wydanie
-GitHub po scaleniu PR z `release/MAJOR.MINOR.PATCH`. Tag wskazuje commit scalenia.
+GitHub po scaleniu PR do lub z `release/MAJOR.MINOR.PATCH` w tym samym
+repozytorium. Przy scaleniu do `release` wersja pochodzi z gałęzi docelowej,
+a przy scaleniu z `release` z gałęzi źródłowej. Nowy tag wskazuje commit scalenia.
+Przy scaleniu `release` do `master` istniejący tag jest promowany, gdy zawartość
+drzewa scalenia odpowiada otagowanemu commitowi źródłowemu. Gdy zawartość się
+różni lub tag źródłowy jest niedostępny, powstaje nowy tag scalenia.
 Skrypt zwiększa PATCH w danej parze MAJOR.MINOR. Dla `release/3.8.0`
 i istniejącego `v3.8.1` tworzy `v3.8.2`.
 

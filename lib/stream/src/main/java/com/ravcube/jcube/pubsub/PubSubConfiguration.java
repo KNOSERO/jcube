@@ -1,5 +1,6 @@
 package com.ravcube.jcube.pubsub;
 
+import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import org.springframework.context.annotation.Bean;
@@ -11,6 +12,8 @@ import org.springframework.data.redis.listener.ChannelTopic;
 import org.springframework.data.redis.listener.RedisMessageListenerContainer;
 
 @Configuration(proxyBeanMethods = false)
+@Profile("redis")
+@ConditionalOnClass(name = "org.springframework.data.redis.core.StringRedisTemplate")
 @Import(RedisPublisher.class)
 public class PubSubConfiguration {
 

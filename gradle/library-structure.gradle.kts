@@ -11,6 +11,11 @@ val verifyLibraryStructure by tasks.registering {
         val paths = libraries.map { it.path }.toSet()
         val violations = mutableListOf<String>()
         val graph = libraries.associate { library ->
+            listOf("api", "compileOnlyApi").forEach { scope ->
+                if (library.configurations.findByName(scope)?.dependencies?.isNotEmpty() == true) {
+                    violations += "${library.path} must use implementation or compileOnly instead of $scope"
+                }
+            }
             if (library.subprojects.isNotEmpty()) {
                 violations += "${library.path} must not contain Gradle subprojects"
             }

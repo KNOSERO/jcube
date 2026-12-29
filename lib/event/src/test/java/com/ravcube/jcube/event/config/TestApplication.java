@@ -6,12 +6,10 @@ import com.ravcube.jcube.event.listener.KafkaRollbackListener;
 import com.ravcube.jcube.event.listener.SpringCommitAuditListener;
 import com.ravcube.jcube.event.listener.SpringCommitListener;
 import com.ravcube.jcube.event.listener.SpringRollbackListener;
-import com.ravcube.jcube.logger.LoggerConfiguration;
 import org.springframework.boot.SpringBootConfiguration;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Import;
-import com.ravcube.jcube.event.EventConfiguration;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.TransactionDefinition;
 import org.springframework.transaction.support.AbstractPlatformTransactionManager;
@@ -24,8 +22,6 @@ import org.springframework.transaction.support.TransactionTemplate;
         "org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration"
 })
 @Import({
-        EventConfiguration.class,
-        LoggerConfiguration.class,
         KafkaCommitAuditListener.class,
         KafkaCommitListener.class,
         KafkaRollbackListener.class,

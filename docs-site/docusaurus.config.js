@@ -38,19 +38,19 @@ module.exports = {
     navbar: {
       title: 'JCube',
       items: [
-        {to: '/', label: 'Pierwsze kroki', position: 'left'},
-        {to: '/getting-started/project-map', label: 'Biblioteki', position: 'left'},
-        {to: '/test-modules', label: 'Testy', position: 'left'},
+        {to: '/', label: 'Dokumentacja', position: 'left'},
       ],
     },
     footer: {
       style: 'dark',
       links: [
         {
-          title: 'Biblioteki',
+          title: 'Dokumentacja',
           items: [
-            {label: 'Biblioteki produkcyjne', to: '/libraries/cache'},
-            {label: 'Narzędzia do testów', to: '/test-modules'},
+            {label: 'Jak zacząć', to: '/'},
+            {label: 'Data', to: '/libraries/data'},
+            {label: 'Event', to: '/libraries/event'},
+            {label: 'Stream', to: '/libraries/stream'},
           ],
         },
       ],

@@ -12,11 +12,11 @@ CI sprawdza następujące pary.
 | 4.1.3 | 2025.1.5 |
 | 4.2.0 | 2026.0.0 |
 
-Aktualną macierz znajdziesz w [workflow CI](https://github.com/KNOSERO/jcube/blob/master/.github/workflows/ci.yml). Domyślna publikacja Data korzysta z Hibernate 7.2. Dla Boot 3.5 zastosuj wariant Hibernate 6.2 zgodnie z [przewodnikiem Data](../libraries/data/views.md).
+Aktualną macierz znajdziesz w [workflow CI](https://github.com/KNOSERO/jcube/blob/master/.github/workflows/ci.yml). Dla Hibernate 7.2 lub 6.2 wybierz odpowiednią integrację Blaze zgodnie z [przewodnikiem Data](../libraries/data/views.md).
 
 ## Profile
 
-Profil wybiera zachowanie biblioteki. Aktywuj go w aplikacji, w środowisku lub w teście.
+Profil wybiera zachowanie biblioteki. Aktywuj go w aplikacji lub w środowisku wdrożenia.
 
 ~~~yaml
 spring:
@@ -32,4 +32,4 @@ ravcube:
 
 Alternatywnie ustaw `SPRING_PROFILES_ACTIVE=redis,stream`. Dla różnych środowisk używaj plików `application-dev.yml` i `application-prod.yml`. Hasła przekazuj przez zmienne środowiskowe lub magazyn sekretów.
 
-Profile dostępne w JCube obejmują `redis`, `kafka`, `stream`, `elasticsearch`, `eureka` i `fault-tolerance`. Niektóre wybierają implementację lub konfigurację połączenia, inne dostarczają ustawienia dla danego środowiska. Zawsze sprawdź przewodnik biblioteki.
+Profile dostępne w JCube obejmują `redis`, `kafka`, `stream`, `elasticsearch` i `fault-tolerance`. Niektóre wybierają implementację lub konfigurację połączenia, inne dostarczają ustawienia dla danego środowiska. Zawsze sprawdź przewodnik biblioteki.
