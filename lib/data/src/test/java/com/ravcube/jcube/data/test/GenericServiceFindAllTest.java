@@ -92,7 +92,7 @@ class GenericServiceFindAllTest extends GenericServiceContainerTestBase {
         service.create(first);
         TestItem second = testItem("alpha");
         service.create(second);
-        Sort sort = Sort.by(Sort.Order.asc("id"));
+        Sort sort = Sort.by(Sort.Order.asc("name"));
 
         // when
         List<TestItem> result = StreamSupport
@@ -101,8 +101,8 @@ class GenericServiceFindAllTest extends GenericServiceContainerTestBase {
 
         // then
         assertEquals(2, result.size());
-        assertEquals("beta", result.get(0).getName());
-        assertEquals("alpha", result.get(1).getName());
+        assertEquals("alpha", result.get(0).getName());
+        assertEquals("beta", result.get(1).getName());
     }
 
     @Test

@@ -10,7 +10,9 @@ import java.time.Duration;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 
 import static com.ravcube.jcube.test.awaitility.Eventually.untilAsserted;
@@ -123,8 +125,8 @@ class RedisCacheStoreTest {
                 return 0;
             }
         };
-        try (var executor = Executors.newSingleThreadExecutor()) {
-            var replacement = executor.submit(() -> cacheStore.replace(key, expected, "replacement", Duration.ofMinutes(1)));
+        try (ExecutorService executor = Executors.newSingleThreadExecutor()) {
+            Future<Boolean> replacement = executor.submit(() -> cacheStore.replace(key, expected, "replacement", Duration.ofMinutes(1)));
             try {
                 assertTrue(compared.await(10, TimeUnit.SECONDS));
                 cacheStore.put(key, "concurrent", Duration.ofMinutes(1));

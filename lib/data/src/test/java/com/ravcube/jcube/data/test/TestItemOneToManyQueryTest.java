@@ -17,9 +17,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class TestItemOneToManyQueryTest extends GenericServiceContainerTestBase {
 
-
-
-
     @Test
     void shouldFindAllItemsByEntryValue() {
         // given

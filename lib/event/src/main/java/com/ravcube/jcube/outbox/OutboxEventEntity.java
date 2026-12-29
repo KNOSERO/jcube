@@ -10,7 +10,6 @@ import jakarta.persistence.Table;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import lombok.Setter;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
@@ -21,7 +20,6 @@ class OutboxEventEntity implements EntityClass<UUID> {
 
     @Id
     @Getter
-    @Setter
     private UUID id;
 
     @Column(name = "aggregatetype", nullable = false)

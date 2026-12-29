@@ -12,6 +12,7 @@ import org.junit.jupiter.api.parallel.ResourceLock;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
+import java.util.concurrent.ThreadLocalRandom;
 
 import static com.ravcube.jcube.test.postgresql.PostgresqlTestProfiles.TEST_POSTGRESQL_PROFILE;
 
@@ -39,13 +40,13 @@ abstract class GenericServiceContainerTestBase {
         }
 
         static TestItem testItem(String name) {
-            TestItem item = new TestItem();
+            TestItem item = new TestItem(newId());
             item.setName(name);
             return item;
         }
 
         static SpecializedTestItem specializedItem(String name, Long byId) {
-            SpecializedTestItem item = new SpecializedTestItem();
+            SpecializedTestItem item = new SpecializedTestItem(newId());
             item.setName(name);
             item.setById(byId);
             return item;
@@ -55,6 +56,10 @@ abstract class GenericServiceContainerTestBase {
             TestItemEntry entry = new TestItemEntry();
             entry.setValue(value);
             return entry;
+        }
+
+        private static long newId() {
+            return ThreadLocalRandom.current().nextLong(1, Long.MAX_VALUE);
         }
     }
 

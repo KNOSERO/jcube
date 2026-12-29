@@ -19,6 +19,9 @@ W GitHub Actions krok `docker info` sprawdza dostępność demona przed testami.
 Testy są wykonywalnym kontraktem zachowania. Testują obserwowalne wyniki przez
 publiczne granice i opisują scenariusz językiem domeny. Nie testują prywatnych
 pól, metod, kolekcji ani przypadkowej liczby wywołań współpracowników.
+W testach Java deklaruj jawne typy zmiennych lokalnych.
+Testy historii Data korzystają z `AuditedGenericService`. Odczyt fizycznych
+rekordów po miękkim usunięciu wymaga zapytania do PostgreSQL.
 
 ## Dobierz test do granicy
 
@@ -47,6 +50,18 @@ unikalne identyfikatory. Klasy czyszczące wspólną bazę, indeks lub stan zdar
 chronią ten zasób przez `@ResourceLock`. Nowe testy muszą zachować tę zasadę.
 Blokady JUnit działają w obrębie jednego procesu testowego. Przy współdzieleniu
 usługi między procesami izoluj również nazwy baz, indeksów i topiców.
+
+## Data i PostgreSQL
+
+Testy `lib:data` używają profilu PostgreSQL z `test:postgresql`. Scenariusze
+sprawdzają publiczne repozytoria, projekcje Blaze, wersjonowanie, miękkie
+usuwanie i historię Envers dla encji z `@Audited`. Autor testowy jest lokalny
+dla wątku, dzięki czemu równoległe klasy nie nadpisują sobie kontekstu audytu.
+Testy bezpośredniego `EntityManager.remove` sprawdzają też zachowanie natywnego
+usuwania Hibernate.
+Scenariusze są rozdzielone na [wersjonowanie](../../../lib/data/src/test/java/com/ravcube/jcube/data/test/VersionedEntityTest.java),
+[soft delete](../../../lib/data/src/test/java/com/ravcube/jcube/data/test/SoftDeleteEntityTest.java)
+i [wersjonowane soft delete](../../../lib/data/src/test/java/com/ravcube/jcube/data/test/SoftVersionedEntityTest.java).
 
 ## Wspólne moduły
 

@@ -26,12 +26,12 @@ class IdempotencyLocalTest {
     @Test
     void replaysResponseWithCacheStore() throws Exception {
         assertInstanceOf(CachedStore.class, store);
-        var request = HttpRequest.newBuilder(URI.create("http://localhost:" + port + "/shots"))
+        HttpRequest request = HttpRequest.newBuilder(URI.create("http://localhost:" + port + "/shots"))
                 .header("Idempotency-Key", UUID.randomUUID().toString())
                 .POST(HttpRequest.BodyPublishers.noBody()).build();
-        try (var client = HttpClient.newHttpClient()) {
-            var first = client.send(request, HttpResponse.BodyHandlers.ofString());
-            var second = client.send(request, HttpResponse.BodyHandlers.ofString());
+        try (HttpClient client = HttpClient.newHttpClient()) {
+            HttpResponse<String> first = client.send(request, HttpResponse.BodyHandlers.ofString());
+            HttpResponse<String> second = client.send(request, HttpResponse.BodyHandlers.ofString());
             assertEquals(200, first.statusCode());
             assertEquals(200, second.statusCode());
             assertEquals(first.body(), second.body());
