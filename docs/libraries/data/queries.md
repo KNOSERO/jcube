@@ -1,6 +1,6 @@
 # Zapytania i serwis
 
-`GenericService` łączy repozytorium z predykatami QueryDSL. Wygeneruj klasy Q dla encji w swoim projekcie.
+`GenericService` łączy repozytorium z predykatami QueryDSL. Skonfiguruj [procesor QueryDSL](../data.md#generowanie-klas-querydsl), aby wygenerować klasy Q dla encji w swoim projekcie.
 
 ~~~java
 import com.ravcube.jcube.data.service.GenericService;

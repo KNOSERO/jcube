@@ -1,6 +1,6 @@
 # Widoki i wersja Hibernate
 
-Blaze Entity Views pozwala pobrać projekcję encji. Umieść widoki w pakiecie wskazanym przez `ravcube.data.base-packages`. Konfiguracja [Data](../data.md) rejestruje widoki wraz z repozytoriami.
+Blaze Entity Views pozwala pobrać projekcję encji. Umieść widoki w pakiecie aplikacji Spring Boot lub wskaż pakiety przez `ravcube.data.base-packages`. Konfiguracja [Data](../data.md) rejestruje widoki wraz z repozytoriami.
 
 ~~~java
 import com.blazebit.persistence.view.EntityView;

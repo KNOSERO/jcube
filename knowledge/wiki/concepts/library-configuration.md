@@ -40,7 +40,16 @@ potrzebny jest współdzielony magazyn.
 ## Data i Search
 
 [Data](../../../lib/data) łączy Spring Data JPA, QueryDSL i Blaze Entity Views.
-`BlazeConfig` skanuje pakiety z `ravcube.data.base-packages`.
+[`BlazeConfig`](../../../lib/data/src/main/java/com/ravcube/jcube/data/config/BlazeConfig.java)
+jest autokonfiguracją Spring Boot. [Rejestrator](../../../lib/data/src/main/java/com/ravcube/jcube/data/config/DataScanningRegistrar.java)
+domyślnie skanuje pakiety autokonfiguracji aplikacji. Właściwość
+`ravcube.data.base-packages` pozwala dodać kolejne pakiety. Klasy Q generuje procesor
+QueryDSL w projekcie konsumenta podczas kompilacji.
+[`build.gradle.kts` Data](../../../lib/data/build.gradle.kts) deklaruje biblioteki
+infrastruktury jako `compileOnly`. Aplikacja dodaje wymagane biblioteki i procesor
+zgodnie z [przewodnikiem Data](../../../docs/libraries/data.md). Envers udostępnia
+`@Audited`, a Jakarta Persistence udostępnia `@OneToMany`, `@ManyToOne`
+i `CascadeType`.
 `GenericService` udostępnia wyszukiwanie, stronicowanie, zapis i usuwanie.
 Widoki można przekazać jako klasę wyniku do `findAll`.
 

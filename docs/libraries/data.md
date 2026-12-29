@@ -12,6 +12,72 @@ dependencies {
 
 Wersję ustala [BOM JCube](../index.md). W Maven użyj podanych współrzędnych jako `groupId` i `artifactId`.
 
+Data kompiluje się z bibliotekami infrastruktury jako `compileOnly`.
+Aplikacja deklaruje używany stos we własnych zależnościach. Poniższy przykład
+obejmuje JPA, Envers, QueryDSL i Blaze dla Spring Boot 4.
+
+~~~kotlin
+dependencies {
+    implementation("com.ravcube.jcube:data")
+    implementation("org.springframework.boot:spring-boot-starter-data-jpa")
+    implementation("org.hibernate.orm:hibernate-envers")
+    implementation("org.springframework.data:spring-data-envers")
+    implementation("com.querydsl:querydsl-core:5.1.0")
+    implementation("com.querydsl:querydsl-jpa:5.1.0:jakarta")
+    implementation("com.blazebit:blaze-persistence-entity-view-api-jakarta:1.6.20")
+    runtimeOnly("com.blazebit:blaze-persistence-integration-entity-view-spring-6.0:1.6.20")
+    runtimeOnly("com.blazebit:blaze-persistence-core-impl-jakarta:1.6.20")
+    runtimeOnly("com.blazebit:blaze-persistence-entity-view-impl-jakarta:1.6.20")
+    runtimeOnly("com.blazebit:blaze-persistence-integration-hibernate-7.2:1.6.20")
+    runtimeOnly("org.springframework:spring-aspects")
+    runtimeOnly("org.postgresql:postgresql")
+}
+~~~
+
+Wersje Spring i Hibernate ustala BOM Spring Boot. Dla Spring Boot 3 użyj
+`blaze-persistence-integration-hibernate-6.2` zgodnie z wersją Hibernate
+obsługiwaną przez aplikację. Sterownik bazy dobierz do używanego silnika.
+
+## Adnotacje encji
+
+`@Entity`, `@Id`, `@OneToMany`, `@ManyToOne` i `CascadeType` pochodzą z
+`jakarta.persistence`. Zapewnia je starter JPA z przykładu. Jeśli potrzebujesz
+samych adnotacji przy kompilacji, artefakt to
+`jakarta.persistence:jakarta.persistence-api`.
+
+~~~java
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import org.hibernate.envers.Audited;
+import java.util.ArrayList;
+import java.util.List;
+
+@Audited
+@Entity
+class Order {
+    @Id
+    private Long id;
+
+    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<OrderLine> lines = new ArrayList<>();
+}
+
+@Audited
+@Entity
+class OrderLine {
+    @Id
+    private Long id;
+
+    @ManyToOne
+    private Order order;
+}
+~~~
+
+Przykład pokazuje relację z kaskadowym zapisem i usuwaniem elementów.
+
 <details>
 <summary>Maven</summary>
 
@@ -27,23 +93,47 @@ Wersję ustala [BOM JCube](../index.md). W Maven użyj podanych współrzędnych
 
 ## Konfiguracja
 
-~~~java
-import com.ravcube.jcube.data.config.BlazeConfig;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Import;
+Spring Boot ładuje konfigurację Data automatycznie po dodaniu biblioteki
+i skonfigurowaniu źródła danych. Repozytoria i widoki Blaze są skanowane
+od pakietów autokonfiguracji aplikacji, zwykle pakietu klasy
+`@SpringBootApplication` i jego podpakietów.
 
-@Configuration
-@Import(BlazeConfig.class)
-class DataConfiguration {}
-~~~
-
-Ustaw pakiet zawierający repozytoria i widoki aplikacji.
+Jeśli repozytoria i widoki znajdują się w innym miejscu, można dodać pakiety
+jawnie do skanowania.
 
 ~~~yaml
 ravcube:
   data:
-    base-packages: com.example.orders
+    base-packages: com.example.orders,com.example.billing
 ~~~
+
+Encje spoza pakietów aplikacji dodaj również do skanowania JPA przez
+`@EntityScan`, uwzględniając pakiet encji aplikacji.
+
+## Generowanie klas QueryDSL
+
+Klasy `QOrder` implementujące `EntityPath<Order>` generuje procesor
+QueryDSL podczas kompilacji encji aplikacji. W Gradle dla Javy dodaj procesor
+do konfiguracji kompilatora.
+
+~~~kotlin
+dependencies {
+    implementation("com.ravcube.jcube:data")
+    annotationProcessor("com.querydsl:querydsl-apt:5.1.0:jakarta")
+    annotationProcessor("jakarta.persistence:jakarta.persistence-api")
+    annotationProcessor("jakarta.annotation:jakarta.annotation-api")
+}
+~~~
+
+Wersje Jakarta ustala BOM Spring Boot. Jeśli encje testowe wymagają klas Q, dodaj
+te same zależności jako `testAnnotationProcessor`. W Maven skonfiguruj
+procesor QueryDSL Jakarta i zależności Jakarta w `annotationProcessorPaths` w
+`maven-compiler-plugin`. Dla encji Kotlin
+skonfiguruj procesor przez kapt. Zależność runtime nie uruchamia procesora
+kompilacji w projekcie konsumenta.
+
+Blaze Entity Views są rejestrowane podczas uruchamiania aplikacji. Procesor
+QueryDSL generuje ścieżki encji Q, a nie metamodel widoków Blaze.
 
 Skonfiguruj źródło danych Spring Boot. Encja może implementować `EntityClass<ID>`, jeśli chcesz korzystać z `GenericService`.
 `EntityClass` udostępnia wyłącznie `getId()`. Identyfikator nadawany przez
@@ -142,7 +232,18 @@ Repozytorium dziedziczy operacje Spring Data JPA i obsługę predykatów QueryDS
 
 ## Historia Envers
 
-Gdy encja ma `@Audited`, użyj `AuditedGenericRepository`. Zachowuje operacje
+Gdy encja ma `@Audited` z pakietu `org.hibernate.envers`, dodaj Envers
+do zależności kompilacji aplikacji. W Gradle, przy użyciu BOM Spring Boot
+zarządzającego wersją Hibernate
+
+~~~kotlin
+dependencies {
+    implementation("com.ravcube.jcube:data")
+    implementation("org.hibernate.orm:hibernate-envers")
+}
+~~~
+
+Użyj `AuditedGenericRepository`. Repozytorium zachowuje operacje
 `GenericRepository` i udostępnia metody historii Spring Data `RevisionRepository`.
 
 ~~~java
