@@ -25,6 +25,8 @@ Wersję ustala [BOM JCube](../index.md). W Maven użyj podanych współrzędnych
 
 </details>
 
+Logger wymaga Spring Context. Starter Spring Boot zwykle go dostarcza. Przy ręcznej konfiguracji dodaj `org.springframework:spring-context`. Biblioteka nie eksportuje zależności przechodnich.
+
 ## Konfiguracja
 
 ~~~java

@@ -26,6 +26,10 @@ Wersję ustala [BOM JCube](../index.md). W Maven użyj podanych współrzędnych
 
 </details>
 
+Dodaj `io.github.josipmusa:idempotency-spring-boot-starter:0.2.0` i
+`io.github.josipmusa:idempotency-inmemory:0.2.0` oraz starter Spring Boot Web.
+Pełna lista zależności znajduje się w [Security](security.md).
+
 ## Użycie
 
 Konfiguracja Spring Boot włącza obsługę adnotacji automatycznie.

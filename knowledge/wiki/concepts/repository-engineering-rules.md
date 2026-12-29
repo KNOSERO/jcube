@@ -46,8 +46,9 @@ Publiczne kontrakty i konfiguracje Spring zachowuj jako stabilne API.
 Implementacje ukrywaj przez widoczność pakietową, gdy współpraca klas na to pozwala.
 Java egzekwuje tę widoczność w obrębie pakietu.
 
-Używaj `implementation(...)` dla zależności produkcyjnych. Gdy typ zależności
-jest częścią publicznej sygnatury lub hierarchii klas, stosuj `api(...)`.
+W bibliotekach `lib/` deklaruj zależności produkcyjne jako `compileOnly(...)`.
+Konsument dodaje używane artefakty i frameworki jawnie. Opisuj je w przewodniku
+biblioteki. Konfiguruj zależności testowe niezależnie od publikacji.
 Unikaj cykli między bibliotekami. Konsument dodaje potrzebne artefakty i importuje BOM.
 
 ### Zmiana biblioteki

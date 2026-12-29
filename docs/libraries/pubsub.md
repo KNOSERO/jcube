@@ -9,6 +9,7 @@ Rozsyła tekstowe sygnały pomiędzy aktywnymi subskrybentami Redis.
 ~~~kotlin
 dependencies {
     implementation("com.ravcube.jcube:stream")
+    implementation("org.springframework.boot:spring-boot-starter-data-redis")
 }
 ~~~
 

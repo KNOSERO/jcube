@@ -25,6 +25,15 @@ Wersję ustala [BOM JCube](../index.md). W Maven użyj podanych współrzędnych
 
 </details>
 
+Dodaj starter Spring Data Elasticsearch i Kotlin stdlib. Wersje ustala BOM aplikacji i wersja Kotlina.
+
+~~~kotlin
+dependencies {
+    implementation("org.springframework.boot:spring-boot-starter-data-elasticsearch")
+    implementation("org.jetbrains.kotlin:kotlin-stdlib")
+}
+~~~
+
 ## Konfiguracja
 
 ~~~java

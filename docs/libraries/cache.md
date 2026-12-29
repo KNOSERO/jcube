@@ -31,7 +31,7 @@ Konfiguracja Cache wymaga Spring Context. Aplikacja Spring Boot otrzymuje go
 z własnego startera Boot. Przy ręcznej konfiguracji dodaj
 `org.springframework:spring-context`.
 
-Lokalny cache działa bez serwera Redis. Biblioteka pobiera zależności Spring Data Redis przechodnio.
+Lokalny cache działa bez serwera Redis. Biblioteka nie publikuje zależności przechodnich.
 Aby użyć profilu `redis`, dodaj do aplikacji starter Boot i skonfiguruj połączenie:
 
 ~~~kotlin

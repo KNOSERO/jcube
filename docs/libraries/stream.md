@@ -8,6 +8,10 @@ Wysyła sygnały odświeżenia zasobów przez SSE. Redis Pub/Sub przekazuje sygn
 dependencies {
     implementation("com.ravcube.jcube:stream")
     implementation("com.ravcube.jcube:logger")
+    implementation("org.springframework.boot:spring-boot-starter-web")
+    implementation("org.springframework.boot:spring-boot-starter-data-redis")
+    implementation("org.springframework:spring-tx")
+    implementation("com.fasterxml.jackson.core:jackson-databind")
 }
 ~~~
 
@@ -32,7 +36,7 @@ Wersje ustala [BOM JCube](../index.md).
 
 </details>
 
-Pakiet Pub/Sub jest częścią artefaktu Stream. Deklaracja Logger API pozwala importować `LoggerConfiguration` w przykładzie.
+Pakiet Pub/Sub jest częścią artefaktu Stream. Zależności Spring, Redis i Logger dodaj do aplikacji zgodnie z przykładem Gradle.
 
 ## Konfiguracja
 
@@ -48,7 +52,6 @@ class ApplicationStreamConfiguration {}
 ~~~
 
 Włącz profile `stream` i `redis`. Nazwę aplikacji i połączenie Redis ustaw zgodnie z [przykładem konfiguracji](stream/refresh.md).
-Dodaj również `org.springframework.boot:spring-boot-starter-data-redis` do aplikacji.
 
 ## Jak Stream współpracuje z Pub/Sub
 

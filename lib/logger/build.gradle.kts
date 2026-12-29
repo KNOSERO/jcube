@@ -3,6 +3,9 @@ plugins {
 }
 
 dependencies {
-    api(libs.spring.context)
-    implementation(libs.spring.context)
+    compileOnly(libs.spring.context)
+}
+
+configurations.testImplementation {
+    extendsFrom(configurations.compileOnly.get())
 }

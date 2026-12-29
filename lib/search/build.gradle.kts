@@ -4,9 +4,13 @@ plugins {
 }
 
 dependencies {
-    api(libs.spring.data.elasticsearch)
-    implementation(libs.spring.data.elasticsearch)
+    compileOnly(libs.spring.data.elasticsearch)
+    compileOnly(kotlin("stdlib"))
 
     testImplementation(project(":test:awaitility"))
     testImplementation(project(":test:elasticsearch"))
+}
+
+configurations.testImplementation {
+    extendsFrom(configurations.compileOnly.get())
 }

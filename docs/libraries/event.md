@@ -31,11 +31,23 @@ Wersję ustala [BOM JCube](../index.md). W Maven użyj podanych współrzędnych
 
 </details>
 
+Dodaj zależności używane przez Event. Biblioteki JCube i frameworki są deklarowane przez aplikację.
+
+~~~kotlin
+dependencies {
+    implementation("com.ravcube.jcube:logger")
+    implementation("org.springframework:spring-context")
+    implementation("org.springframework:spring-tx")
+    implementation("org.springframework.kafka:spring-kafka")
+    implementation("com.fasterxml.jackson.core:jackson-databind")
+    implementation("org.jetbrains.kotlin:kotlin-stdlib")
+    implementation("org.springframework.boot:spring-boot-autoconfigure")
+}
+~~~
+
 ### Kafka w aplikacji
 
-Logger jest pobierany przechodnio. Jeśli aplikacja bezpośrednio importuje jego konfigurację, dodaj bibliotekę Logger zgodnie z [Logger](logger.md).
-
-Spring Kafka jest pobierana przechodnio. Dla integracji Kafka skonfiguruj autokonfigurację Boot:
+Logger opisano w [Logger](logger.md). Dla integracji Kafka skonfiguruj autokonfigurację Boot:
 
 ~~~kotlin
 dependencies {

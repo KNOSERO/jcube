@@ -26,6 +26,10 @@ Wersję ustala [BOM JCube](../index.md). W Maven użyj podanych współrzędnych
 
 </details>
 
+Dodaj `org.springframework.cloud:spring-cloud-starter-openfeign` oraz
+`org.springframework.cloud:spring-cloud-starter-circuitbreaker-resilience4j`.
+Wersje wybierz z BOM Spring Cloud zgodnego z wersją Spring Boot.
+
 ## Konfiguracja
 
 Włącz profil `fault-tolerance`. Jeżeli korzystasz z Eureka, aktywuj oba profile.

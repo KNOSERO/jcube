@@ -25,6 +25,17 @@ Wersję ustala [BOM JCube](../index.md). W Maven użyj podanych współrzędnych
 
 </details>
 
+Dodaj klienta Eureka do aplikacji i zarządzaj wersjami przez zgodny z Boot BOM Spring Cloud (`org.springframework.cloud:spring-cloud-dependencies`). Dla OpenFeign dodaj również jego starter.
+
+~~~kotlin
+dependencies {
+    implementation(platform("org.springframework.cloud:spring-cloud-dependencies" + ":2026.0.0"))
+    implementation("org.springframework.cloud:spring-cloud-starter-netflix-eureka-client")
+    // Opcjonalnie, dla klientów Feign
+    implementation("org.springframework.cloud:spring-cloud-starter-openfeign")
+}
+~~~
+
 ## Konfiguracja
 
 Włącz profil `eureka` i ustaw adres serwera.

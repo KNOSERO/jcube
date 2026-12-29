@@ -1,5 +1,8 @@
 # Outbox
 
+Outbox korzysta z JPA i konfiguracji Data. Dodaj do aplikacji zależności
+infrastruktury opisane w [Data](data.md).
+
 Outbox działa w module `event`, w pakiecie `com.ravcube.jcube.outbox` równoległym do `com.ravcube.jcube.event`. Zapisuje zdarzenia w PostgreSQL. Debezium odczytuje zatwierdzone wpisy i wysyła je do Kafka.
 
 ## Instalacja
@@ -8,6 +11,7 @@ Outbox działa w module `event`, w pakiecie `com.ravcube.jcube.outbox` równoleg
 dependencies {
     implementation("com.ravcube.jcube:event")
     implementation("com.ravcube.jcube:logger")
+    implementation("com.ravcube.jcube:data")
 }
 ~~~
 
@@ -28,13 +32,18 @@ Wersję ustala [BOM JCube](../index.md). W Maven użyj podanych współrzędnych
   <groupId>com.ravcube.jcube</groupId>
   <artifactId>logger</artifactId>
 </dependency>
+
+<dependency>
+  <groupId>com.ravcube.jcube</groupId>
+  <artifactId>data</artifactId>
+</dependency>
 ~~~
 
 </details>
 
 ## Zależności i konfiguracja
 
-Przykład importuje konfiguracje [Event](event.md) i [Logger](logger.md), dlatego deklaruje ich API. Data i pozostałe zależności wykonawcze są pobierane przechodnio. Skonfiguruj źródło danych Spring Boot, Kafka Connect z konektorem PostgreSQL Debezium oraz logiczną replikację PostgreSQL.
+Dodaj zależności z przewodników [Event](event.md) i [Data](data.md). Skonfiguruj źródło danych Spring Boot, Kafka Connect z konektorem PostgreSQL Debezium oraz logiczną replikację PostgreSQL.
 
 ~~~java
 import com.ravcube.jcube.event.EventConfiguration;

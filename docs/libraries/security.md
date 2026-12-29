@@ -25,6 +25,21 @@ Wersję ustala [BOM JCube](../index.md). W Maven użyj podanych współrzędnych
 
 </details>
 
+Dodaj startery Spring Security i Web oraz zależności idempotencji. Biblioteka nie eksportuje ich przechodnio.
+
+~~~kotlin
+dependencies {
+    implementation("org.springframework.boot:spring-boot-starter-web")
+    implementation("org.springframework.boot:spring-boot-starter-security")
+    implementation("org.springframework.boot:spring-boot-starter-oauth2-resource-server")
+    implementation("io.github.josipmusa:idempotency-spring-boot-starter:0.2.0")
+    implementation("io.github.josipmusa:idempotency-inmemory:0.2.0")
+}
+~~~
+
+Opcjonalnie dodaj [Cache](cache.md) dla współdzielonego magazynu idempotencji.
+Dla [odporności](fault-tolerance.md) dodaj startery Spring Cloud OpenFeign i CircuitBreaker.
+
 ## Konfiguracja
 
 ~~~java
@@ -72,7 +87,7 @@ mapowanych ze scope tokenu na uprawnienia `SCOPE_*`.
 ## Migracja
 
 Zastąp zależności `com.ravcube.jcube:idempotency` i
-`com.ravcube.jcube:fault-tolerance` zależnością `com.ravcube.jcube:security`.
+`com.ravcube.jcube:fault-tolerance` zależnością `com.ravcube.jcube:security` i dodaj wymagane startery zgodnie z powyższą konfiguracją.
 Importuj `com.ravcube.jcube.security.SecurityConfiguration` zamiast
 `SecurityApiConfiguration`. Idempotencja włącza się przez autokonfigurację
 Spring Boot. Ustawienia odporności nadal wymagają profilu `fault-tolerance`.

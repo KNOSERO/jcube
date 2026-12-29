@@ -886,3 +886,30 @@ modułów Cache, Data i Security zakończyła się pomyślnie.
 
 Test historii korzysta z `AuditedGenericService`. Usunięto bezpośrednie
 zapytanie `AuditReader` z testów Data.
+
+## [2026-12-29] data | Autokonfiguracja i generowanie QueryDSL
+
+Data skanuje domyślne pakiety Spring Boot i rejestruje repozytoria z fabryką Blaze oraz widoki. Test konsumenta sprawdza repozytorium i widok poza pakietem JCube. Przewodnik opisuje procesor QueryDSL w projekcie aplikacji.
+
+Rejestracja Outbox dodaje swój pakiet do skanowania Spring Boot. Testy Data, Event i pełne check przeszły. Dokumentację zbudowano lokalnie przez npm.
+
+## [2026-12-29] data | Zakres zależności publicznych
+
+Data udostępnia przez api typy JPA, Hibernate integratora, QueryDSL Core i Blaze używane w publicznych sygnaturach. Pozostałe zależności są wewnętrzne. Kompilacja przykładowego konsumenta wariantu java-api przeszła.
+
+## [2026-12-29] data | Envers w publicznym API
+
+Data udostępnia Hibernate Envers przez api. Jakarta Persistence udostępnia adnotacje relacji i CascadeType.
+
+## [2026-12-29] data | Zależności infrastruktury w aplikacji
+
+Decyzja o eksporcie Envers została zastąpiona konfiguracją compileOnly dla całego stosu Data. Przewodnik Data opisuje zależności aplikacji, procesor QueryDSL i adnotacje relacji. Outbox wymaga tego samego stosu.
+
+## [2026-12-29] biblioteki | Zależności deklarowane przez aplikację
+
+Wszystkie osiem bibliotek publikuje JAR bez zależności przechodnich. Zależności
+infrastruktury i między bibliotekami są deklarowane jako `compileOnly`, a przewodniki
+opisują wymagane artefakty aplikacji. Autokonfiguracja Security pomija integracje
+idempotencji, gdy brakuje ich klas. Pełne testy Gradle i kontrola POM oraz metadanych
+przeszły. Docusaurus zbudował się lokalnie, ponieważ zdalny Podman nie obsługuje
+eksportu używanego przez `doc-build`.
