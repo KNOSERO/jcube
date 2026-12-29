@@ -28,7 +28,7 @@ service discovery, fault tolerance i logging.
 
 ## Jak wybierać bibliotekę
 
-Zacznij od [mapy projektu](../../../docs/getting-started/project-map.md),
+Zacznij od [mapy projektu](../../../docs/index.md),
 następnie czytaj przewodnik odpowiedniej biblioteki w
 [`docs/libraries/`](../../../docs/libraries/). Zależności i rzeczywistą listę
 modułów potwierdzaj w [`settings.gradle.kts`](../../../settings.gradle.kts).

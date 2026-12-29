@@ -13,7 +13,7 @@ bezpośrednio na aktualnym kodzie i dokumentacji; strony o wzorcu cytują
   wybory zależne od tematu, źródeł, skali i preferowanego nadzoru.
 - [Przegląd repozytorium](synthesis/repository-overview.md) — cel projektu,
   obszary odpowiedzialności, licencja i wejścia do dokumentacji.
-- [Pierwsze kroki JCube](../../docs/index.md) — instalacja, BOM i pakiety bibliotek.
+- [Jak zacząć z JCube](../../docs/index.md) — instalacja, BOM, autokonfiguracja i przewodniki modułów z diagramami przepływu.
 
 ## Pojęcia i procesy
 
@@ -31,7 +31,7 @@ bezpośrednio na aktualnym kodzie i dokumentacji; strony o wzorcu cytują
   na podstawie Gradle oraz pakietów `com.ravcube.jcube.<nazwa>`.
 - [Możliwości bibliotek](concepts/library-capabilities.md) — zakres każdej
   rodziny, historię i cofanie zmian Data, nazwy API Search oraz odnośniki do przewodników.
-- [Konfiguracja bibliotek](concepts/library-configuration.md) — zachowanie,
+- [Konfiguracja bibliotek](concepts/library-configuration.md) — zachowanie Data i skanowanie Spring Boot,
   ustawienia JWT, idempotencji, odporności i kolizje transakcji Redis.
 - [Szczegóły Event](concepts/event-reference.md) i
   [Stream](concepts/stream-reference.md) — pakiety Stream i Pub/Sub, rejestr SSE i konfiguracja Redis, definicje i trasy Kotlin, fazy transakcji i
@@ -40,8 +40,8 @@ bezpośrednio na aktualnym kodzie i dokumentacji; strony o wzorcu cytują
   i kontenery.
 - [Strategia testowania](concepts/testing-strategy.md) — równoległość i
   izolacja tematów Kafka w testach Event.
-- [Granice i zależności bibliotek](concepts/module-boundaries.md) — kontrakty w
-  `common`/`api`, pakowanie common w API i implementacje w `core`.
+- [Granice i zależności bibliotek](concepts/module-boundaries.md) — publikacja
+  pojedynczych JAR, zakresy zależności i granice infrastruktury.
 - [Zasady rozwoju repozytorium](concepts/repository-engineering-rules.md) —
   szczegółowe reguły inżynieryjne przeniesione z głównego `AGENTS.md`.
 - [Testowanie i test-support](concepts/testing-strategy.md) — granice i

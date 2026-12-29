@@ -41,7 +41,7 @@ nie są publikowane.
 ## Dokumentacja publiczna
 
 Przewodniki są w `docs/`, a nawigacja w `docs-site/sidebars.js`. Biblioteki
-opisuj w `docs/libraries/`, moduły testowe w `docs/test-modules/`, a orientację
+opisuj w `docs/libraries/`, a orientację
 w `docs/getting-started/`. Przy zmianie strony aktualizuj sidebar. Używaj
 rzeczywistych nazw modułów, pakietów, właściwości, endpointów, beanów i zdarzeń.
 Strona [Pierwsze kroki](../../../docs/index.md) jest wejściem do instalacji i pierwszego użycia. Publiczny przewodnik opisuje użycie; szczegółowe reguły architektury znajdują

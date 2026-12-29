@@ -4,7 +4,6 @@ plugins {
 
 dependencies {
     implementation(project(":lib:logger"))
-    testImplementation(project(":lib:logger"))
 
     testImplementation(project(":test:awaitility"))
     testImplementation(project(":test:redis"))
@@ -19,5 +18,9 @@ dependencies {
     implementation(libs.spring.tx)
     implementation(libs.spring.web)
     implementation(libs.spring.boot.autoconfigure)
-    implementation(libs.spring.data.redis.module)
+    implementation(libs.spring.data.redis)
+}
+
+configurations.testImplementation {
+    extendsFrom(configurations.compileOnly.get())
 }

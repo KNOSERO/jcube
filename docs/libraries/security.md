@@ -1,78 +1,39 @@
 # Security
 
-Zabezpiecza żądania Spring tokenem JWT i udostępnia dane uwierzytelnionego użytkownika. Artefakt zawiera też [Idempotency](idempotency.md) i [Odporność](fault-tolerance.md).
+Uwierzytelnianie JWT, kontekst użytkownika oraz integracje idempotencji i odporności.
 
-## Instalacja
+## Jak zacząć
 
-~~~kotlin
+### Zależności
+
+Dodaj Security. Wersję ustala [BOM](../index.md). Startery Security, OAuth2 i idempotencji są zależnościami uruchomieniowymi. Starter Web udostępnia typy HTTP w aplikacji.
+
+```kotlin
 dependencies {
     implementation("com.ravcube.jcube:security")
+    implementation("org.springframework.boot:spring-boot-starter-web")
 }
-~~~
+```
 
-Wersję ustala [BOM JCube](../index.md). W Maven użyj podanych współrzędnych jako `groupId` i `artifactId`.
+### Konfiguracja Spring
 
-<details>
-<summary>Maven</summary>
+W aplikacji servletowej konfiguracja JWT włącza domyślny łańcuch Security. Własny `SecurityFilterChain` zastępuje domyślny. Konfiguracja działa także z własnym beanem `JwtDecoder`.
 
-~~~xml
+### application.yml
 
-<dependency>
-  <groupId>com.ravcube.jcube</groupId>
-  <artifactId>security</artifactId>
-</dependency>
-~~~
-
-</details>
-
-## Konfiguracja
-
-~~~java
-import com.ravcube.jcube.security.SecurityConfiguration;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Import;
-
-@Configuration
-@Import(SecurityConfiguration.class)
-class SecurityConfiguration {}
-~~~
-
-Skonfiguruj adres wystawcy tokenów OIDC w ustawieniach Spring Security.
-
-~~~yaml
+```yaml
 spring:
   security:
     oauth2:
       resourceserver:
         jwt:
-          issuer-uri: https://identity.example.com/realms/orders
-~~~
+          issuer-uri: ${OIDC_ISSUER_URI}
+```
 
-Po zaimportowaniu konfiguracji żądania wymagają tokenu w nagłówku
-`Authorization: Bearer <token>`. Logowanie i odświeżanie tokenów obsługuje
-klient lub dostawca tożsamości.
+Dla współdzielonej idempotencji skonfiguruj również [Cache](cache.md). Dla OpenFeign i CircuitBreaker dodaj startery Spring Cloud opisane w [odporności](fault-tolerance.md).
 
-Jeśli aplikacja definiuje własny `SecurityFilterChain`, konfiguracja domyślna
-wycofuje się. W takim przypadku aplikacja odpowiada również za udostępnienie
-danych w `SecurityContext`.
+## Przewodniki
 
-## Dane użytkownika
-
-~~~java
-import com.ravcube.jcube.security.SecurityContext;
-
-var roles = SecurityContext.getRoles();
-var claims = SecurityContext.getClaims();
-~~~
-
-Kontekst jest dostępny podczas obsługi uwierzytelnionego żądania i jest czyszczony
-po jego zakończeniu. Role pochodzą z authorities Spring Security, domyślnie
-mapowanych ze scope tokenu na uprawnienia `SCOPE_*`.
-
-## Migracja
-
-Zastąp zależności `com.ravcube.jcube:idempotency` i
-`com.ravcube.jcube:fault-tolerance` zależnością `com.ravcube.jcube:security`.
-Importuj `com.ravcube.jcube.security.SecurityConfiguration` zamiast
-`SecurityApiConfiguration`. Idempotencja włącza się przez autokonfigurację
-Spring Boot. Ustawienia odporności nadal wymagają profilu `fault-tolerance`.
+- [JWT i kontekst użytkownika](security/jwt.md)
+- [Idempotencja HTTP](idempotency.md)
+- [Circuit breaker i OpenFeign](fault-tolerance.md)

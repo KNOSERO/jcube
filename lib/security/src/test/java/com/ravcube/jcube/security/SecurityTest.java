@@ -51,7 +51,7 @@ class SecurityTest {
 
     @SpringBootConfiguration
     @EnableAutoConfiguration
-    @Import({SecurityConfiguration.class, ContextController.class})
+    @Import(ContextController.class)
     static class Application {
 
         @Bean

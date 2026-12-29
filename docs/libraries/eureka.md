@@ -1,47 +1,44 @@
 # Eureka
 
-Rejestruje usługę w Eureka i pozwala odkrywać inne usługi po nazwie.
+Rejestracja aplikacji i odkrywanie usług przez klienta Eureka.
 
-## Instalacja
+## Jak zacząć
 
-~~~kotlin
+### Zależności
+
+Dodaj Eureka. Wersję JCube ustala [BOM](../index.md), a wersję klienta Eureka zgodny BOM Spring Cloud.
+
+```kotlin
 dependencies {
     implementation("com.ravcube.jcube:eureka")
 }
-~~~
+```
 
-Wersję ustala [BOM JCube](../index.md). W Maven użyj podanych współrzędnych jako `groupId` i `artifactId`.
+### Konfiguracja Spring
 
-<details>
-<summary>Maven</summary>
+Starter Eureka uruchamia autokonfigurację klienta. Klasa aplikacji wymaga standardowego uruchomienia Spring Boot.
 
-~~~xml
+```java
+import org.springframework.boot.autoconfigure.SpringBootApplication;
 
-<dependency>
-  <groupId>com.ravcube.jcube</groupId>
-  <artifactId>eureka</artifactId>
-</dependency>
-~~~
+@SpringBootApplication
+class OrdersApplication {}
+```
 
-</details>
+### application.yml
 
-## Konfiguracja
-
-Włącz profil `eureka` i ustaw adres serwera.
-
-~~~yaml
+```yaml
 spring:
-  application:
-    name: orders
   profiles:
     active: eureka
 ravcube:
   eureka:
-    default-zones: http://localhost:8761/eureka/
-~~~
+    app-name: orders
+    default-zones: ${EUREKA_URL:http://localhost:8761/eureka/}
+```
 
-Przy uruchomieniu klient rejestruje usługę i pobiera rejestr. W aplikacji z OpenFeign możesz wskazać nazwę usługi w `@FeignClient(name = "payments")`. Dodaj konfigurację klientów Feign w aplikacji.
+Zaimportuj zgodny ze Spring Boot BOM `org.springframework.cloud:spring-cloud-dependencies`. Autokonfigurację klienta zapewnia starter. Dla wywołań przez Feign dodaj `spring-cloud-starter-openfeign` i skonfiguruj klientów aplikacji.
 
-## Testy integracyjne
+## Przewodniki
 
-- [Eureka w testach](../test-modules/eureka.md)
+- [Rejestracja i ustawienia klienta](eureka/configuration.md)

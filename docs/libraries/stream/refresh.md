@@ -1,24 +1,32 @@
 # Zgłaszanie odświeżenia
 
+
+## Przepływ sygnału po zmianie zasobu
+
+```mermaid
+sequenceDiagram
+    participant S as Serwis
+    participant T as Transakcja
+    participant R as Redis Pub/Sub
+    participant A as Stream na instancjach
+    participant C as Klient SSE
+    S->>T: Zapis i publish(Refresh)
+    alt Commit
+        T->>R: Sygnał po zatwierdzeniu
+        R->>A: Przekazanie do aktywnych instancji
+        A->>C: refresh z ID i wersją
+        C->>S: Odczyt aktualnego stanu przez API
+    else Rollback
+        T-->>S: Bez publikacji
+    end
+```
 Załóżmy, że klient obserwuje zamówienie `42` przez `GET /streams/orders/42`. Po zmianie zamówienia aplikacja zgłasza jego nową wersję. Stream dostarcza klientowi sygnał SSE, a klient pobiera zamówienie z API.
 
 ## 1. Skonfiguruj Stream
 
-Dodaj zależności i importy z [przewodnika Stream](../stream.md). Włącz profile `stream,redis` i ustaw połączenie z Redis.
+Dodaj zależności z [przewodnika Stream](../stream.md). Połączenie Redis i profile ustaw według [wspólnej konfiguracji Stream i Pub/Sub](configuration.md).
 
-~~~yaml
-spring:
-  application:
-    name: orders
-  profiles:
-    active: stream,redis
-ravcube:
-  redis:
-    host: ${REDIS_HOST:localhost}
-    port: ${REDIS_PORT:6379}
-~~~
-
-Stream sam importuje Pub/Sub. Przy zwykłym zgłaszaniu zmian nie dodajesz osobnej konfiguracji publishera ani listenera Redis.
+Spring Boot rejestruje Stream i Pub/Sub. Przy zgłaszaniu zmian nie dodajesz osobnej konfiguracji publishera ani listenera Redis.
 
 ## 2. `RefreshNotifier.publish(...)` w serwisie
 
@@ -57,7 +65,7 @@ class OrderService {
 ## 3. Co dzieje się po wywołaniu
 
 1. `RefreshNotifier` rejestruje publikację po zatwierdzeniu transakcji.
-2. Po commit adapter serializuje sygnał do JSON i wysyła go przez `Publisher` do kanału `ravcube:stream:refresh:orders`.
+2. Po commit adapter serializuje sygnał do JSON i wysyła go przez `Publisher` do kanału `ravcube:stream:refresh:{service-name}`. Dla `service-name: orders` kanał ma nazwę `ravcube:stream:refresh:orders`.
 3. Redis przekazuje wiadomość wszystkim aktywnym instancjom usługi. Każda instancja Stream odbiera ją przez Pub/Sub.
 4. Każda instancja wysyła zdarzenie SSE `refresh` do swoich klientów subskrybujących `orders/42`.
 5. Klient pobiera aktualny stan, na przykład przez `GET /orders/42`.

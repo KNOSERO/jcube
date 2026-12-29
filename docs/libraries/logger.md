@@ -1,70 +1,33 @@
 # Logger
 
-Udostępnia neutralny interfejs logowania z domyślną implementacją Spring.
+Wspólny kontrakt logowania z implementacją Spring Commons Logging.
 
-## Instalacja
+## Jak zacząć
 
-~~~kotlin
+### Zależności
+
+Dodaj Logger. Wersję ustala [BOM](../index.md).
+
+```kotlin
 dependencies {
     implementation("com.ravcube.jcube:logger")
 }
-~~~
+```
 
-Wersję ustala [BOM JCube](../index.md). W Maven użyj podanych współrzędnych jako `groupId` i `artifactId`.
+### Konfiguracja Spring
 
-<details>
-<summary>Maven</summary>
+Spring Boot automatycznie rejestruje `LoggerFactory`. Możesz dostarczyć własny bean `LoggerFactory`, aby zastąpić domyślną implementację.
 
-~~~xml
+### application.yml
 
-<dependency>
-  <groupId>com.ravcube.jcube</groupId>
-  <artifactId>logger</artifactId>
-</dependency>
-~~~
+```yaml
+logging:
+  level:
+    com.example.orders: INFO
+```
 
-</details>
+Starter Spring Boot zwykle dostarcza Spring Context i backend logowania. Poziomy ustawiaj w konfiguracji aplikacji.
 
-## Konfiguracja
+## Przewodniki
 
-~~~java
-import com.ravcube.jcube.logger.LoggerConfiguration;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Import;
-
-@Configuration
-@Import(LoggerConfiguration.class)
-class LoggingConfiguration {}
-~~~
-
-## Użycie
-
-Wstrzyknij `LoggerFactory` i utwórz logger dla klasy.
-
-~~~java
-var logger = loggerFactory.getLogger(OrderService.class);
-logger.info("Zapisano zamówienie {}", orderId);
-~~~
-
-Poziomy logowania ustaw w konfiguracji Spring Boot. Nie przekazuj tokenów ani danych wrażliwych do logów.
-
-## Przykład serwisu
-
-~~~java
-import com.ravcube.jcube.logger.Logger;
-import com.ravcube.jcube.logger.LoggerFactory;
-import org.springframework.stereotype.Service;
-
-@Service
-class OrderService {
-    private final Logger logger;
-
-    OrderService(LoggerFactory factory) {
-        this.logger = factory.getLogger(OrderService.class);
-    }
-
-    void confirm(String id) {
-        logger.info("Potwierdzono zamówienie {}", id);
-    }
-}
-~~~
+- [Logowanie w serwisach](logger/usage.md)

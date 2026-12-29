@@ -43,7 +43,7 @@ Każda biblioteka ma jeden projekt Gradle i jeden publikowany JAR.
 ## Źródła
 
 - [`settings.gradle.kts`](../../../settings.gradle.kts)
-- [Mapa projektu](../../../docs/getting-started/project-map.md)
+- [Mapa projektu](../../../docs/index.md)
 - [Indeks przewodników bibliotek](../../../docs/index.md)
-- [Indeks modułów testowych](../../../docs/test-modules/index.md)
+- [Indeks modułów testowych](../../../test)
 - [Przegląd repozytorium](../synthesis/repository-overview.md)

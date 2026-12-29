@@ -46,8 +46,12 @@ Publiczne kontrakty i konfiguracje Spring zachowuj jako stabilne API.
 Implementacje ukrywaj przez widoczność pakietową, gdy współpraca klas na to pozwala.
 Java egzekwuje tę widoczność w obrębie pakietu.
 
-Używaj `implementation(...)` dla zależności produkcyjnych. Gdy typ zależności
-jest częścią publicznej sygnatury lub hierarchii klas, stosuj `api(...)`.
+W bibliotekach `lib/` stosuj `implementation(...)` dla wymaganych zależności
+produkcyjnych oraz `runtimeOnly(...)` dla implementacji potrzebnych wyłącznie
+w czasie działania. `compileOnly(...)` zachowuj dla opcjonalnych integracji
+lub zależności dostarczanych przez aplikację. Nie używaj `api(...)` w bibliotekach
+JCube. Konsument dodaje bezpośrednio typy używane w swoim kodzie. Opisuj
+opcjonalne wymagania w przewodniku biblioteki.
 Unikaj cykli między bibliotekami. Konsument dodaje potrzebne artefakty i importuje BOM.
 
 ### Zmiana biblioteki
@@ -102,9 +106,13 @@ Unikaj cykli między bibliotekami. Konsument dodaje potrzebne artefakty i import
 ## Dokumentacja
 
 Publiczna dokumentacja znajduje się w `docs/` i jest publikowana przez
-Docusaurus. Przewodniki bibliotek należą do `docs/libraries/`, modułów testowych
-do `docs/test-modules/`, orientacja projektu do `docs/getting-started/`; zmiany
+Docusaurus. Przewodniki bibliotek należą do `docs/libraries/`, orientacja projektu
+do `docs/index.md` i `docs/getting-started/`; zmiany
 stron wymagają aktualizacji `docs-site/sidebars.js`.
+
+Każda biblioteka ma stronę wejściową z zależnościami, warunkami autokonfiguracji i YAML.
+Szczegóły użycia umieszczaj na stronach podrzędnych. Dokumentacja publiczna
+koncentruje się na bibliotekach aplikacyjnych.
 
 Przewodniki opisują użycie i zachowanie widoczne dla konsumenta. Wewnętrzne
 szczegóły konfiguracji, architektury i testów zapisuj w `knowledge/wiki/`.

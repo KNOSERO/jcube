@@ -107,10 +107,10 @@ a moduł outbox sam rejestruje connector.
 ## Źródła
 
 - [Zasady rozwoju repozytorium](repository-engineering-rules.md)
-- [Mapa projektu](../../../docs/getting-started/project-map.md)
-- [Test Modules](../../../docs/test-modules/index.md)
-- [Test common](../../../docs/test-modules/common.md)
-- [Awaitility](../../../docs/test-modules/awaitility.md)
+- [Mapa projektu](../../../docs/index.md)
+- [Test Modules](../../../test)
+- [Test common](../../../test/common)
+- [Awaitility](../../../test/awaitility)
 - [Stream](../../../docs/libraries/stream.md)
 - [Integracja HTTP Idempotency](../../../lib/security/src/test/java/com/ravcube/jcube/idempotency/IdempotencyWebIntegrationTest.java)
 - [Integracja HTTP Security](../../../lib/security/src/test/java/com/ravcube/jcube/security/test/SecurityApiContainerIntegrationTest.java)

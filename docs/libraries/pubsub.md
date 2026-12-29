@@ -1,60 +1,41 @@
-# Pub/Sub
+# Redis Pub/Sub
 
-Pakiet `com.ravcube.jcube.pubsub` jest częścią modułu [Stream](stream.md). Udostępnia komunikację między instancjami przez Redis.
 
-Rozsyła tekstowe sygnały pomiędzy aktywnymi subskrybentami Redis.
+## Dostarczenie wiadomości
 
-## Instalacja
+```mermaid
+flowchart LR
+    P[Publisher] --> R[(Redis)]
+    R --> A[Aktywny MessageHandler A]
+    R --> B[Aktywny MessageHandler B]
+    R -.-> C[Odłączony odbiorca]
+    C -. Brak odtwarzania .-> D[Po ponownym połączeniu brak historii]
+```
+Pakiet `com.ravcube.jcube.pubsub` jest częścią Stream. Rozsyła tekstowe wiadomości między aktywnymi subskrybentami Redis.
 
-~~~kotlin
+## Jak zacząć
+
+```kotlin
 dependencies {
     implementation("com.ravcube.jcube:stream")
 }
-~~~
+```
 
-Wersję ustala [BOM JCube](../index.md). W Maven użyj podanych współrzędnych jako `groupId` i `artifactId`.
+Spring Boot rejestruje `Publisher` i odbiorców `MessageHandler` automatycznie po włączeniu profilu `redis`. Stream dostarcza starter Redis podczas działania aplikacji.
 
-<details>
-<summary>Maven</summary>
-
-~~~xml
-
-<dependency>
-  <groupId>com.ravcube.jcube</groupId>
-  <artifactId>stream</artifactId>
-</dependency>
-~~~
-
-</details>
-
-## Konfiguracja
-
-~~~java
-import com.ravcube.jcube.pubsub.PubSubConfiguration;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Import;
-
-@Configuration
-@Import(PubSubConfiguration.class)
-class ApplicationPubSubConfiguration {}
-~~~
-
-Włącz profil `redis`. Ustaw połączenie według [Cache](cache/redis.md).
-Dodaj do aplikacji `org.springframework.boot:spring-boot-starter-data-redis`.
-Moduł Stream nie pobiera startera Redis w czasie uruchomienia.
-Przy ręcznej konfiguracji dostarcz również Spring Context i Spring Data Redis.
+Konfigurację połączenia i profilu znajdziesz we wspólnym przewodniku [Redis, Stream i Pub/Sub](stream/configuration.md). Przy samym Pub/Sub pomiń ustawienia Stream i włącz profil `redis`.
 
 ## Publikacja i odbiór
 
 Wstrzyknij `Publisher` i wyślij wiadomość.
 
-~~~java
+```java
 long notified = publisher.publish("orders.changed", orderId);
-~~~
+```
 
 Zarejestruj odbiorcę jako bean.
 
-~~~java
+```java
 import com.ravcube.jcube.pubsub.MessageHandler;
 import org.springframework.stereotype.Component;
 
@@ -63,10 +44,6 @@ class OrdersHandler implements MessageHandler {
     public String channel() { return "orders.changed"; }
     public void onMessage(String message) { /* odśwież dane */ }
 }
-~~~
+```
 
-Redis Pub/Sub dostarcza wiadomości aktywnym odbiorcom. Po rozłączeniu odbiorca może stracić sygnał.
-
-## Testy integracyjne
-
-- [Redis w testach](../test-modules/redis.md)
+Wynik publikacji pochodzi z Redis i informuje o liczbie odbiorców. Po rozłączeniu odbiorca może stracić wiadomości. Użyj [Outbox](outbox.md), gdy wymagana jest trwała publikacja. Przy użyciu [Stream](stream.md) konfiguracja Pub/Sub jest importowana automatycznie.

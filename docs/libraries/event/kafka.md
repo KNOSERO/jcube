@@ -1,9 +1,25 @@
-# Kafka i trwała publikacja
+# Kafka
 
-Zaimportuj `EventConfiguration` i aktywuj profil `kafka` w odbiorcy.
-Skonfiguruj adres brokera, grupę konsumenta i zaufane pakiety zdarzeń.
 
-~~~yaml
+## Publikacja i odbiór przez Kafka
+
+```mermaid
+sequenceDiagram
+    participant P as Producent
+    participant T as Transakcja
+    participant K as Kafka
+    participant C as Konsument
+    P->>T: Rejestracja zdarzenia KAFKA
+    T-->>P: Zakończenie w wybranej fazie
+    P->>K: Wiadomość z kluczem
+    K->>C: Odczyt w grupie konsumentów
+    C->>C: EventListener
+```
+## Konfiguracja odbiorcy
+
+Dodaj zależności z [Event](../event.md). Włącz profil `kafka`.
+
+```yaml
 spring:
   profiles:
     active: kafka
@@ -14,12 +30,15 @@ ravcube:
     consumer:
       group-id: orders
       trusted-packages: com.example.orders.events
-~~~
+      auto-offset-reset: latest
+```
 
-`EventType.KAFKA` wysyła wiadomość po commit lub rollback. Awaria procesu przed
-wysłaniem może spowodować utratę wiadomości. Dla trwałej publikacji ustaw
-`EventType.OUTBOX` i skonfiguruj [Outbox](../outbox.md).
+Każda usługa, która ma otrzymać wszystkie zdarzenia, używa własnej grupy. Instancje tej samej usługi mogą współdzielić grupę. Ustaw zaufane pakiety zgodnie z klasami zdarzeń i ogranicz dostęp do brokera.
 
-Temat zawiera sufiks `.commit` lub `.rollback`. Ustaw osobną grupę konsumentów
-dla każdej usługi, która ma otrzymać wszystkie wiadomości. W Boot 4 automatyczna
-konfiguracja Kafka wymaga `org.springframework.boot:spring-boot-kafka`.
+## Publikacja i odbiór
+
+Adnotacja `@Event(type = EventType.KAFKA, topic = "orders.created")` kieruje zdarzenie do KafkaTemplate. Faza COMMIT dodaje do nazwy tematu `.commit`, a ROLLBACK dodaje `.rollback`. Klucz pochodzi z `DomainEvent.getKey()`. Upewnij się, że temat istnieje i konto aplikacji ma uprawnienia do zapisu lub odczytu.
+
+Odbiorca rejestruje `EventListener<E>` dla klasy zdarzenia. Event tworzy kontener dla tematów typów używanych przez listenery. Serializacja JSON korzysta z konfiguracji profilu Kafka. Uzgodnij format, nazwę klasy i nagłówki typu między producentem a odbiorcą.
+
+Bezpośrednia publikacja odbywa się po zakończeniu transakcji. Błąd wysyłki jest logowany, a aplikacja może utracić wiadomość. Dla trwałej publikacji skonfiguruj [Outbox](../outbox.md). Przy ponownym dostarczeniu zabezpiecz operacje biznesowe przed duplikatami.

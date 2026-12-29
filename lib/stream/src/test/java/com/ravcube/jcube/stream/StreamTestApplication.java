@@ -1,10 +1,8 @@
 package com.ravcube.jcube.stream;
 
-import com.ravcube.jcube.logger.LoggerConfiguration;
 import org.springframework.boot.SpringBootConfiguration;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
 import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Import;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.TransactionDefinition;
 import org.springframework.transaction.support.AbstractPlatformTransactionManager;
@@ -13,10 +11,6 @@ import org.springframework.transaction.support.TransactionTemplate;
 
 @SpringBootConfiguration
 @EnableAutoConfiguration
-@Import({
-        StreamConfiguration.class,
-        LoggerConfiguration.class
-})
 class StreamTestApplication {
 
     @Bean

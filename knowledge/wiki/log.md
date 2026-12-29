@@ -886,3 +886,64 @@ modułów Cache, Data i Security zakończyła się pomyślnie.
 
 Test historii korzysta z `AuditedGenericService`. Usunięto bezpośrednie
 zapytanie `AuditReader` z testów Data.
+
+## [2026-12-29] data | Autokonfiguracja i generowanie QueryDSL
+
+Data skanuje domyślne pakiety Spring Boot i rejestruje repozytoria z fabryką Blaze oraz widoki. Test konsumenta sprawdza repozytorium i widok poza pakietem JCube. Przewodnik opisuje procesor QueryDSL w projekcie aplikacji.
+
+Rejestracja Outbox dodaje swój pakiet do skanowania Spring Boot. Testy Data, Event i pełne check przeszły. Dokumentację zbudowano lokalnie przez npm.
+
+## [2026-12-29] data | Zakres zależności publicznych
+
+Data udostępnia przez api typy JPA, Hibernate integratora, QueryDSL Core i Blaze używane w publicznych sygnaturach. Pozostałe zależności są wewnętrzne. Kompilacja przykładowego konsumenta wariantu java-api przeszła.
+
+## [2026-12-29] data | Envers w publicznym API
+
+Data udostępnia Hibernate Envers przez api. Jakarta Persistence udostępnia adnotacje relacji i CascadeType.
+
+## [2026-12-29] data | Zależności infrastruktury w aplikacji
+
+Decyzja o eksporcie Envers została zastąpiona konfiguracją compileOnly dla całego stosu Data. Przewodnik Data opisuje zależności aplikacji, procesor QueryDSL i adnotacje relacji. Outbox wymaga tego samego stosu.
+
+## [2026-12-29] biblioteki | Zależności deklarowane przez aplikację
+
+Wszystkie osiem bibliotek publikuje JAR bez zależności przechodnich. Zależności
+infrastruktury i między bibliotekami są deklarowane jako `compileOnly`, a przewodniki
+opisują wymagane artefakty aplikacji. Autokonfiguracja Security pomija integracje
+idempotencji, gdy brakuje ich klas. Pełne testy Gradle i kontrola POM oraz metadanych
+przeszły. Docusaurus zbudował się lokalnie, ponieważ zdalny Podman nie obsługuje
+eksportu używanego przez `doc-build`.
+
+## [2026-12-29] dokumentacja | Przewodniki wdrożeniowe modułów
+
+Menu publiczne zawiera Jak zacząć oraz osiem bibliotek na tym samym poziomie.
+Strony modułów opisują zależności, konfigurację Spring i YAML. Szczegóły użycia
+znajdują się na stronach podrzędnych. Usunięto publiczne strony modułów testowych.
+
+## [2026-12-29] dokumentacja | Wspólna konfiguracja Stream i Pub/Sub
+
+Konfiguracja Redis i profili Stream oraz Pub/Sub znajduje się w
+[jednym przewodniku](../../docs/libraries/stream/configuration.md).
+Pozostałe strony odsyłają do wspólnego przykładu YAML.
+
+## [2026-12-29] biblioteki | Autokonfiguracja Spring Boot
+
+Dodano rejestrację konfiguracji Cache, Logger, Search, Security, Event, Outbox,
+Stream i Pub/Sub przez mechanizm Spring Boot. Przewodniki opisują warunki
+aktywacji bez ręcznego `@Import`.
+
+## [2026-12-29] biblioteki | Główna autokonfiguracja Data
+
+DataAutoConfiguration importuje BlazeConfig i przejmuje warunki oraz kolejność autokonfiguracji. Event jest uruchamiany przed Data.
+
+## [2026-12-29] dokumentacja | Diagramy działania bibliotek
+
+Dodano diagramy Mermaid przepływów, cyklu życia i integracji do publicznych przewodników. Składnię sprawdzono w przeglądarce, a dokumentację zbudowano lokalnie.
+
+## [2026-12-29] biblioteki | Zakresy zależności publikowanych
+
+Biblioteki JCube używają implementation dla wymaganych zależności, runtimeOnly dla implementacji wykonawczych oraz compileOnly dla opcjonalnych integracji. Weryfikacja struktury zabrania api i compileOnlyApi w bibliotekach. Opublikowane metadane sprawdzono na niezależnych konsumentach Gradle.
+
+## [2026-12-29] dokumentacja | Encje przykładowe Data
+
+Przykład relacji Purchase i PurchaseLine korzysta z SoftVersionedEntity, EntityClass i Audited.
