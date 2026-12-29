@@ -38,33 +38,71 @@ Data udostępnia klasy bazowe oraz kontrakt identyfikatora. Encja aplikacji wybi
 ## Relacje JPA
 
 Adnotacje relacji pochodzą z `jakarta.persistence` i są dostępne przez starter JPA.
+W przykładzie obie encje dziedziczą po `SoftVersionedEntity` i implementują
+`EntityClass<Long>`. Dzięki `@Audited` Envers zapisuje historię obu encji.
 
 ```java
+import com.ravcube.jcube.data.entity.EntityClass;
+import com.ravcube.jcube.data.entity.SoftVersionedEntity;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import java.util.ArrayList;
 import java.util.List;
+import org.hibernate.envers.Audited;
 
 @Entity
-class Purchase {
-    @Id Long id;
+@Audited
+class Purchase extends SoftVersionedEntity implements EntityClass<Long> {
+    @Id
+    private Long id;
 
     @OneToMany(mappedBy = "purchase", cascade = CascadeType.ALL, orphanRemoval = true)
-    List<PurchaseLine> lines = new ArrayList<>();
+    private List<PurchaseLine> lines = new ArrayList<>();
+
+    protected Purchase() {}
+
+    Purchase(Long id) {
+        this.id = id;
+    }
+
+    @Override
+    public Long getId() {
+        return id;
+    }
 
     void addLine(PurchaseLine line) {
         lines.add(line);
-        line.purchase = this;
+        line.attachTo(this);
     }
 }
 
 @Entity
-class PurchaseLine {
-    @Id Long id;
-    @ManyToOne Purchase purchase;
+@Audited
+class PurchaseLine extends SoftVersionedEntity implements EntityClass<Long> {
+    @Id
+    private Long id;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    private Purchase purchase;
+
+    protected PurchaseLine() {}
+
+    PurchaseLine(Long id) {
+        this.id = id;
+    }
+
+    @Override
+    public Long getId() {
+        return id;
+    }
+
+    void attachTo(Purchase purchase) {
+        this.purchase = purchase;
+    }
 }
 ```
 

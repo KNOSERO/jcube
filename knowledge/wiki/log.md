@@ -943,3 +943,7 @@ Dodano diagramy Mermaid przepływów, cyklu życia i integracji do publicznych p
 ## [2026-12-29] biblioteki | Zakresy zależności publikowanych
 
 Biblioteki JCube używają implementation dla wymaganych zależności, runtimeOnly dla implementacji wykonawczych oraz compileOnly dla opcjonalnych integracji. Weryfikacja struktury zabrania api i compileOnlyApi w bibliotekach. Opublikowane metadane sprawdzono na niezależnych konsumentach Gradle.
+
+## [2026-12-29] dokumentacja | Encje przykładowe Data
+
+Przykład relacji Purchase i PurchaseLine korzysta z SoftVersionedEntity, EntityClass i Audited.
