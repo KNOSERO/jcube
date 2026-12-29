@@ -43,7 +43,7 @@ Szczegóły konfiguracji znajdziesz w przewodniku danej rodziny.
 
 ## Źródła
 
-- [Mapa projektu](../../../docs/getting-started/project-map.md)
+- [Mapa projektu](../../../docs/index.md)
 - [Indeks dokumentacji](../../../docs/index.md)
 - [Katalog modułów](module-catalog.md)
 - [Granice modułów](module-boundaries.md)

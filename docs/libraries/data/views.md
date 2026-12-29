@@ -1,8 +1,27 @@
-# Widoki i wersja Hibernate
+# Widoki Blaze
 
-Blaze Entity Views pozwala pobrać projekcję encji. Umieść widoki w pakiecie aplikacji Spring Boot lub wskaż pakiety przez `ravcube.data.base-packages`. Konfiguracja [Data](../data.md) rejestruje widoki wraz z repozytoriami.
+Widoki pobierają wybrane pola encji. Konfiguracja Data rejestruje je wraz z repozytoriami.
 
-~~~java
+## Zależności wykonawcze
+
+Dla Boot 4 i Hibernate 7.2 dodaj implementacje Blaze. Wersję dopasuj do API Blaze.
+
+```kotlin
+dependencies {
+    implementation("com.blazebit:blaze-persistence-entity-view-api-jakarta:1.6.20")
+    runtimeOnly("com.blazebit:blaze-persistence-integration-entity-view-spring-6.0:1.6.20")
+    runtimeOnly("com.blazebit:blaze-persistence-core-impl-jakarta:1.6.20")
+    runtimeOnly("com.blazebit:blaze-persistence-entity-view-impl-jakarta:1.6.20")
+    runtimeOnly("com.blazebit:blaze-persistence-integration-hibernate-7.2:1.6.20")
+    runtimeOnly("org.springframework:spring-aspects")
+}
+```
+
+Dla Hibernate 6.2 wybierz integrację `blaze-persistence-integration-hibernate-6.2`. Dobieraj integrację do rzeczywistej wersji Hibernate w aplikacji.
+
+## Definicja widoku
+
+```java
 import com.blazebit.persistence.view.EntityView;
 import com.blazebit.persistence.view.IdMapping;
 
@@ -11,28 +30,17 @@ interface OrderView {
     @IdMapping Long getId();
     boolean getPaid();
 }
-~~~
+```
 
-Repozytorium udostępnia operacje `EntityViewExecutor`. Przykładowo:
+Umieść widok w skanowanym pakiecie. Dla innych nazw właściwości użyj `@Mapping` Blaze. Widoki mogą zawierać podwidoki i kolekcje, jeśli mapowanie odpowiada modelowi encji.
 
-~~~java
-var views = orderRepository.findAll(predicate, OrderView.class);
-~~~
+## Odczyt
 
-## Spring Boot 3.5
+```java
+Optional<OrderView> one = repository.findOne(QOrder.order.id.eq(id), OrderView.class);
+Iterable<OrderView> all = repository.findAll(QOrder.order.paid.isTrue(), OrderView.class);
+Page<OrderView> page = repository.findAll(
+        QOrder.order.paid.isTrue(), OrderView.class, pageable);
+```
 
-Domyślna publikacja Data zawiera integrację Blaze dla Hibernate 7.2 i jest przeznaczona dla Boot 4. W aplikacji Boot 3.5 wyklucz `com.blazebit:blaze-persistence-integration-hibernate-7.2` ze wszystkich ścieżek i dodaj `com.blazebit:blaze-persistence-integration-hibernate-6.2` w wersji Blaze używanej przez wydanie JCube. Sprawdź wersję w [katalogu projektu](https://github.com/KNOSERO/jcube/blob/master/gradle/libs.versions.toml).
-
-W Gradle wykluczenie może objąć konfiguracje aplikacji.
-
-~~~kotlin
-configurations.configureEach {
-    exclude(group = "com.blazebit", module = "blaze-persistence-integration-hibernate-7.2")
-}
-
-dependencies {
-    runtimeOnly("com.blazebit:blaze-persistence-integration-hibernate-6.2:1.6.20")
-}
-~~~
-
-W Maven dodaj wykluczenie do każdej zależności wprowadzającej integrację 7.2 i dodaj zależność integracji 6.2 z właściwą wersją.
+Repozytorium musi rozszerzać `GenericRepository`. Dostępne są również warianty sortowania przez Spring `Sort` i QueryDSL `OrderSpecifier`. Serwis Data udostępnia też `findAll(predicateBuilder, OrderView.class)`. Widok odczytowy nie zastępuje zapisu encji.

@@ -1,35 +1,25 @@
 # Logger
 
-Udostępnia neutralny interfejs logowania z domyślną implementacją Spring.
+Wspólny kontrakt logowania z implementacją Spring Commons Logging.
 
-## Instalacja
+## Jak zacząć
 
-~~~kotlin
+### Zależności
+
+Dodaj zależności do aplikacji. Wersje JCube ustala [BOM](../index.md), a wersje Spring i pozostałych bibliotek odpowiedni BOM aplikacji. JCube nie eksportuje zależności infrastruktury.
+
+```kotlin
 dependencies {
     implementation("com.ravcube.jcube:logger")
+    implementation("org.springframework:spring-context")
 }
-~~~
+```
 
-Wersję ustala [BOM JCube](../index.md). W Maven użyj podanych współrzędnych jako `groupId` i `artifactId`.
+### Konfiguracja Spring
 
-<details>
-<summary>Maven</summary>
+Zaimportuj konfigurację w klasie aplikacji lub osobnej klasie `@Configuration`.
 
-~~~xml
-
-<dependency>
-  <groupId>com.ravcube.jcube</groupId>
-  <artifactId>logger</artifactId>
-</dependency>
-~~~
-
-</details>
-
-Logger wymaga Spring Context. Starter Spring Boot zwykle go dostarcza. Przy ręcznej konfiguracji dodaj `org.springframework:spring-context`. Biblioteka nie eksportuje zależności przechodnich.
-
-## Konfiguracja
-
-~~~java
+```java
 import com.ravcube.jcube.logger.LoggerConfiguration;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
@@ -37,36 +27,18 @@ import org.springframework.context.annotation.Import;
 @Configuration
 @Import(LoggerConfiguration.class)
 class LoggingConfiguration {}
-~~~
+```
 
-## Użycie
+### application.yml
 
-Wstrzyknij `LoggerFactory` i utwórz logger dla klasy.
+```yaml
+logging:
+  level:
+    com.example.orders: INFO
+```
 
-~~~java
-var logger = loggerFactory.getLogger(OrderService.class);
-logger.info("Zapisano zamówienie {}", orderId);
-~~~
+Starter Spring Boot zwykle dostarcza Spring Context i backend logowania. Poziomy ustawiaj w konfiguracji aplikacji.
 
-Poziomy logowania ustaw w konfiguracji Spring Boot. Nie przekazuj tokenów ani danych wrażliwych do logów.
+## Przewodniki
 
-## Przykład serwisu
-
-~~~java
-import com.ravcube.jcube.logger.Logger;
-import com.ravcube.jcube.logger.LoggerFactory;
-import org.springframework.stereotype.Service;
-
-@Service
-class OrderService {
-    private final Logger logger;
-
-    OrderService(LoggerFactory factory) {
-        this.logger = factory.getLogger(OrderService.class);
-    }
-
-    void confirm(String id) {
-        logger.info("Potwierdzono zamówienie {}", id);
-    }
-}
-~~~
+- [Logowanie w serwisach](logger/usage.md)

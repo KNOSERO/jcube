@@ -103,9 +103,13 @@ Unikaj cykli między bibliotekami. Konsument dodaje potrzebne artefakty i import
 ## Dokumentacja
 
 Publiczna dokumentacja znajduje się w `docs/` i jest publikowana przez
-Docusaurus. Przewodniki bibliotek należą do `docs/libraries/`, modułów testowych
-do `docs/test-modules/`, orientacja projektu do `docs/getting-started/`; zmiany
+Docusaurus. Przewodniki bibliotek należą do `docs/libraries/`, orientacja projektu
+do `docs/index.md` i `docs/getting-started/`; zmiany
 stron wymagają aktualizacji `docs-site/sidebars.js`.
+
+Każda biblioteka ma stronę wejściową z zależnościami, importami konfiguracji i YAML.
+Szczegóły użycia umieszczaj na stronach podrzędnych. Dokumentacja publiczna
+koncentruje się na bibliotekach aplikacyjnych.
 
 Przewodniki opisują użycie i zachowanie widoczne dla konsumenta. Wewnętrzne
 szczegóły konfiguracji, architektury i testów zapisuj w `knowledge/wiki/`.

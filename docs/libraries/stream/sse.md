@@ -14,4 +14,6 @@ stream.addEventListener("refresh", async event => {
 
 Adres subskrypcji określa nazwę zasobu. Dane zdarzenia SSE zawierają identyfikator i wersję. Po ponownym połączeniu pobierz aktualny stan z API, ponieważ sygnał mógł zostać pominięty. Zabezpiecz endpoint zgodnie z uprawnieniami użytkownika w aplikacji.
 
+Natywny `EventSource` nie pozwala ustawić własnego nagłówka Authorization. Przy JWT w nagłówku użyj klienta obsługującego strumień przez `fetch` albo odpowiednio zabezpieczonego mechanizmu sesji. Sprawdzaj uprawnienia do każdego subskrybowanego zasobu.
+
 [Zgłaszanie odświeżenia](refresh.md) pokazuje, jak aplikacja wysyła sygnał przez Pub/Sub do Stream.

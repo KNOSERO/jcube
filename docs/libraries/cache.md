@@ -1,51 +1,26 @@
 # Cache
 
-Przechowuje wartości lokalnie lub we współdzielonym Redisie.
+Magazyn klucz–wartość w pamięci aplikacji albo w Redisie.
 
-## Instalacja
+## Jak zacząć
 
-~~~kotlin
+### Zależności
+
+Dodaj zależności do aplikacji. Wersje JCube ustala [BOM](../index.md), a wersje Spring i pozostałych bibliotek odpowiedni BOM aplikacji. JCube nie eksportuje zależności infrastruktury.
+
+```kotlin
 dependencies {
     implementation("com.ravcube.jcube:cache")
-}
-~~~
-
-Wersję ustala [BOM JCube](../index.md). W Maven użyj podanych współrzędnych jako `groupId` i `artifactId`.
-
-<details>
-<summary>Maven</summary>
-
-~~~xml
-
-<dependency>
-  <groupId>com.ravcube.jcube</groupId>
-  <artifactId>cache</artifactId>
-</dependency>
-~~~
-
-</details>
-
-### Redis w aplikacji
-
-Konfiguracja Cache wymaga Spring Context. Aplikacja Spring Boot otrzymuje go
-z własnego startera Boot. Przy ręcznej konfiguracji dodaj
-`org.springframework:spring-context`.
-
-Lokalny cache działa bez serwera Redis. Biblioteka nie publikuje zależności przechodnich.
-Aby użyć profilu `redis`, dodaj do aplikacji starter Boot i skonfiguruj połączenie:
-
-~~~kotlin
-dependencies {
+    implementation("org.springframework:spring-context")
     implementation("org.springframework.boot:spring-boot-starter-data-redis")
 }
-~~~
+```
 
-Możesz też dostarczyć własny `RedisConnectionFactory` i zależności Spring Data
-Redis. Wersję wybiera BOM aplikacji.
+### Konfiguracja Spring
 
-## Konfiguracja
+Zaimportuj konfigurację w klasie aplikacji lub osobnej klasie `@Configuration`.
 
-~~~java
+```java
 import com.ravcube.jcube.cache.config.CacheApiConfiguration;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
@@ -53,41 +28,27 @@ import org.springframework.context.annotation.Import;
 @Configuration
 @Import(CacheApiConfiguration.class)
 class CacheConfiguration {}
-~~~
+```
 
-Bez profilu `redis` każda instancja ma własną pamięć. Profil `redis` wybiera magazyn Redis.
+### application.yml
 
-## Zapis i odczyt
+```yaml
+spring:
+  profiles:
+    active: redis
+ravcube:
+  redis:
+    host: ${REDIS_HOST:localhost}
+    port: ${REDIS_PORT:6379}
+    database: 0
+    username: ${REDIS_USERNAME:}
+    password: ${REDIS_PASSWORD:}
+    timeout: 2s
+```
 
-~~~java
-import com.ravcube.jcube.cache.CacheStore;
-import org.springframework.stereotype.Service;
-import java.time.Duration;
-import java.util.Optional;
+Dla pamięci lokalnej pomiń starter Redis i profil `redis`. Każda instancja ma wtedy osobny magazyn.
 
-@Service
-class ProductCache {
-    private final CacheStore cache;
+## Przewodniki
 
-    ProductCache(CacheStore cache) {
-        this.cache = cache;
-    }
-
-    void save(String id, String name) {
-        cache.put("product:" + id, name, Duration.ofMinutes(5));
-    }
-
-    Optional<String> find(String id) {
-        return cache.get("product:" + id, String.class);
-    }
-}
-~~~
-
-## Więcej
-
-- [Redis i profile](cache/redis.md)
 - [Operacje na kluczach](cache/operations.md)
-
-## Testy integracyjne
-
-- [Redis w testach](../test-modules/redis.md)
+- [Redis i profile](cache/redis.md)

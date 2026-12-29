@@ -8,7 +8,7 @@ tags: [testing, testcontainers]
 # Konfiguracja modułów testowych
 
 Moduły [test](../../../test) są wewnętrzne i nie są publikowane ani objęte BOM.
-[Przewodnik](../../../docs/test-modules/index.md) pokazuje zależności projektowe i profile. Profile uruchamiają odpowiednie
+[Przewodnik](../../../test) pokazuje zależności projektowe i profile. Profile uruchamiają odpowiednie
 źródła właściwości Spring. Stałe profili znajdują się w klasach
 `*TestProfiles` modułów.
 

@@ -13,7 +13,7 @@ bezpośrednio na aktualnym kodzie i dokumentacji; strony o wzorcu cytują
   wybory zależne od tematu, źródeł, skali i preferowanego nadzoru.
 - [Przegląd repozytorium](synthesis/repository-overview.md) — cel projektu,
   obszary odpowiedzialności, licencja i wejścia do dokumentacji.
-- [Pierwsze kroki JCube](../../docs/index.md) — instalacja, BOM i pakiety bibliotek.
+- [Jak zacząć z JCube](../../docs/index.md) — instalacja, BOM i wejścia do przewodników modułów.
 
 ## Pojęcia i procesy
 

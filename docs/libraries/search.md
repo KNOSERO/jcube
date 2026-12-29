@@ -1,77 +1,52 @@
 # Search
 
-Udostępnia repozytoria Elasticsearch oraz predykaty wyszukiwania.
+Repozytoria Elasticsearch i typowane predykaty wyszukiwania.
 
-## Instalacja
+## Jak zacząć
 
-~~~kotlin
+### Zależności
+
+Dodaj zależności do aplikacji. Wersje JCube ustala [BOM](../index.md), a wersje Spring i pozostałych bibliotek odpowiedni BOM aplikacji. JCube nie eksportuje zależności infrastruktury.
+
+```kotlin
 dependencies {
     implementation("com.ravcube.jcube:search")
-}
-~~~
-
-Wersję ustala [BOM JCube](../index.md). W Maven użyj podanych współrzędnych jako `groupId` i `artifactId`.
-
-<details>
-<summary>Maven</summary>
-
-~~~xml
-
-<dependency>
-  <groupId>com.ravcube.jcube</groupId>
-  <artifactId>search</artifactId>
-</dependency>
-~~~
-
-</details>
-
-Dodaj starter Spring Data Elasticsearch i Kotlin stdlib. Wersje ustala BOM aplikacji i wersja Kotlina.
-
-~~~kotlin
-dependencies {
     implementation("org.springframework.boot:spring-boot-starter-data-elasticsearch")
     implementation("org.jetbrains.kotlin:kotlin-stdlib")
 }
-~~~
+```
 
-## Konfiguracja
+### Konfiguracja Spring
 
-~~~java
+Zaimportuj konfigurację w klasie aplikacji lub osobnej klasie `@Configuration`.
+
+```java
 import com.ravcube.jcube.search.config.SearchConfiguration;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
 
 @Configuration
 @Import(SearchConfiguration.class)
-class ApplicationSearchConfiguration {}
-~~~
+class SearchConfig {}
+```
 
-Włącz profil `elasticsearch` i wskaż pakiet repozytoriów.
+### application.yml
 
-~~~yaml
+```yaml
 spring:
   profiles:
     active: elasticsearch
 ravcube:
   search:
     base-packages: com.example.orders.search
-    uris: http://localhost:9200
-~~~
+    uris: ${RAVCUBE_SEARCH_URIS:http://localhost:9200}
+    username: ${RAVCUBE_SEARCH_USERNAME:}
+    password: ${RAVCUBE_SEARCH_PASSWORD:}
+    connection-timeout: 1s
+    socket-timeout: 30s
+```
 
-## Repozytorium
+## Przewodniki
 
-~~~java
-import com.ravcube.jcube.search.repository.SearchRepository;
-
-interface OrderSearchRepository extends SearchRepository<OrderDocument, String> {}
-~~~
-
-`OrderDocument` to dokument aplikacji oznaczony adnotacjami Spring Data Elasticsearch.
-
-## Więcej
-
-- [Predykaty wyszukiwania](search/queries.md)
-
-## Testy integracyjne
-
-- [Elasticsearch w testach](../test-modules/elasticsearch.md)
+- [Repozytoria i serwis](search/repositories.md)
+- [Predykaty](search/queries.md)

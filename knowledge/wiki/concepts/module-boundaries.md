@@ -45,7 +45,7 @@ biznesowych, tokenów i nagłówków autoryzacyjnych.
 ## Źródła
 
 - [Zasady rozwoju repozytorium](repository-engineering-rules.md)
-- [Mapa projektu](../../../docs/getting-started/project-map.md)
+- [Mapa projektu](../../../docs/index.md)
 - [Event](../../../docs/libraries/event.md)
 - [Przegląd repozytorium](../synthesis/repository-overview.md)
 

@@ -913,3 +913,9 @@ opisują wymagane artefakty aplikacji. Autokonfiguracja Security pomija integrac
 idempotencji, gdy brakuje ich klas. Pełne testy Gradle i kontrola POM oraz metadanych
 przeszły. Docusaurus zbudował się lokalnie, ponieważ zdalny Podman nie obsługuje
 eksportu używanego przez `doc-build`.
+
+## [2026-12-29] dokumentacja | Przewodniki wdrożeniowe modułów
+
+Menu publiczne zawiera Jak zacząć oraz osiem bibliotek na tym samym poziomie.
+Strony modułów opisują zależności, konfigurację Spring i YAML. Szczegóły użycia
+znajdują się na stronach podrzędnych. Usunięto publiczne strony modułów testowych.

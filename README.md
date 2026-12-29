@@ -6,7 +6,7 @@
 
 Cache, dane, zdarzenia, wyszukiwanie i SSE w jednym zestawie bibliotek.
 
-[**Dokumentacja**](https://jcube.ravcube.com) · [Pierwsze kroki](docs/index.md) · [Biblioteki](docs/getting-started/project-map.md) · [Tagi](https://github.com/KNOSERO/jcube/tags)
+[**Dokumentacja**](https://jcube.ravcube.com) · [Jak zacząć](docs/index.md) · [Biblioteki](docs/index.md#wybór-modułu) · [Tagi](https://github.com/KNOSERO/jcube/tags)
 
 [![Maven](https://badges.mvnrepository.com/badge/com.ravcube.jcube/bom/badge.svg?label=Maven&color=green)](https://mvnrepository.com/artifact/com.ravcube.jcube/bom)
 [![Licencja PolyForm Noncommercial](https://img.shields.io/badge/licencja-PolyForm%20Noncommercial-blue.svg)](LICENSE)
@@ -53,9 +53,8 @@ class JcubeConfiguration {}
 | Logowanie i ochrona przed duplikatami | [Logger](docs/libraries/logger.md) · [Idempotency](docs/libraries/idempotency.md) |
 | Bezpieczeństwo i wykrywanie usług | [Security](docs/libraries/security.md) · [Eureka](docs/libraries/eureka.md) |
 | Odporność integracji | [Fault Tolerance](docs/libraries/fault-tolerance.md) |
-| Testy z kontenerami | [Moduły testowe](docs/test-modules/index.md) |
 
-Więcej informacji o profilach i wspieranych wersjach znajdziesz w [przewodniku konfiguracji](docs/getting-started/configuration.md) i [macierzy Spring](docs/getting-started/versions.md).
+Konfigurację znajdziesz w przewodnikach poszczególnych bibliotek oraz w [macierzy Spring](docs/getting-started/versions.md).
 
 ## Uruchomienie lokalne
 
