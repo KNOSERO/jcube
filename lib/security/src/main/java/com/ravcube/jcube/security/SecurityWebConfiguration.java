@@ -11,7 +11,7 @@ import org.springframework.context.annotation.Import;
 
 @Configuration(proxyBeanMethods = false)
 @ConditionalOnWebApplication(type = ConditionalOnWebApplication.Type.SERVLET)
-@Conditional(SecurityWebConfiguration.JwtConfigured.class)
+@Conditional(SecurityWebConfiguration.TokenConfigured.class)
 @ConditionalOnClass(name = {
         "org.springframework.security.config.annotation.web.builders.HttpSecurity",
         "org.springframework.security.oauth2.server.resource.web.authentication.BearerTokenAuthenticationFilter"
@@ -19,8 +19,8 @@ import org.springframework.context.annotation.Import;
 @Import(SecurityConfiguration.class)
 class SecurityWebConfiguration {
 
-    static class JwtConfigured extends AnyNestedCondition {
-        JwtConfigured() {
+    static class TokenConfigured extends AnyNestedCondition {
+        TokenConfigured() {
             super(ConfigurationPhase.REGISTER_BEAN);
         }
 
@@ -32,5 +32,8 @@ class SecurityWebConfiguration {
 
         @ConditionalOnBean(type = "org.springframework.security.oauth2.jwt.JwtDecoder")
         static class Decoder {}
+
+        @ConditionalOnProperty(prefix = "ravcube.security.opaque", name = "enabled", havingValue = "true")
+        static class Opaque {}
     }
 }

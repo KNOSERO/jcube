@@ -1,1 +1,2 @@
+com.ravcube.jcube.security.local.LocalSecurityAutoConfiguration
 com.ravcube.jcube.security.SecurityAutoConfiguration
