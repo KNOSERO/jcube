@@ -957,3 +957,8 @@ Usunięto bibliotekę Eureka, moduł testowy, przewodniki i zależności konsume
 Dodano opcjonalne lokalne logowanie Spring Security z JWT oraz konfigurację
 introspekcji tokenów opaque. Zewnętrzne JWT nadal korzystają z JwtDecoder.
 Przewodnik Security opisuje konfigurację i punkty rozszerzeń.
+
+## [2027-01-02] dokumentacja | Eksport przez Podman remote
+
+Skrypt Windows kopiuje statyczną stronę z kontenera obrazu docs-build.
+Zweryfikowano zadanie doc-build z Podmanem remote.

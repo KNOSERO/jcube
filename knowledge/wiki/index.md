@@ -47,7 +47,7 @@ bezpośrednio na aktualnym kodzie i dokumentacji; strony o wzorcu cytują
 - [Testowanie i test-support](concepts/testing-strategy.md) — granice i
   równoległość testów, typy Java, serwisy Data, Testcontainers i moduły `test:*`.
 - [Rozwój i dokumentacja](concepts/development-workflow.md) — języki, Gradle,
-  tagowanie po scaleniu do i z gałęzi release,
+  budowanie dokumentacji przez Podman remote, tagowanie po scaleniu do i z gałęzi release,
   limity workerów, wydania Latest i Pre-release oraz domena dokumentacji,
   GitHub Packages i Maven Central.
 - [BOM i zgodność ze Springiem](concepts/spring-compatibility.md) — publikacja
