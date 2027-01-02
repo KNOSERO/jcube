@@ -38,6 +38,13 @@ class SecurityTest {
     }
 
     @Test
+    void isolatesContextsBetweenRequests() throws Exception {
+        assertTrue(get("valid").body().contains("alice"));
+        assertTrue(get("bob").body().contains("bob"));
+        assertTrue(get("valid").body().contains("alice"));
+    }
+
+    @Test
     void rejectsMissingAndInvalidTokens() throws Exception {
         assertEquals(401, get(null).statusCode());
         assertEquals(401, get("invalid").statusCode());
@@ -57,10 +64,10 @@ class SecurityTest {
         @Bean
         JwtDecoder jwtDecoder() {
             return token -> {
-                if (!token.equals("valid")) throw new BadJwtException("Invalid token");
+                if (!token.equals("valid") && !token.equals("bob")) throw new BadJwtException("Invalid token");
                 Instant now = Instant.now();
                 return Jwt.withTokenValue(token).header("alg", "test")
-                        .subject("alice").claim("scope", "read")
+                        .subject(token.equals("bob") ? "bob" : "alice").claim("scope", "read")
                         .issuedAt(now).expiresAt(now.plusSeconds(60)).build();
             };
         }
@@ -69,9 +76,15 @@ class SecurityTest {
     @RestController
     static class ContextController {
 
+        private final SecurityContext securityContext;
+
+        ContextController(SecurityContext securityContext) {
+            this.securityContext = securityContext;
+        }
+
         @GetMapping("/context")
         String context() {
-            return SecurityContext.getRoles() + " " + SecurityContext.getClaims().get("sub");
+            return securityContext.getRoles() + " " + securityContext.getClaims().get("sub");
         }
     }
 }

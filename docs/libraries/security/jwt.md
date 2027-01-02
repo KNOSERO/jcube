@@ -12,10 +12,10 @@ sequenceDiagram
     C->>S: Authorization Bearer JWT
     S->>S: Weryfikacja tokenu
     alt Token poprawny i dostęp dozwolony
-        S->>X: Role i claims
+        A->>X: Odczyt bean żądania
         S->>A: Żądanie
         A-->>C: Odpowiedź
-        S->>X: Wyczyszczenie kontekstu
+        X-->>X: Koniec zakresu żądania
     else Brak dostępu
         S-->>C: 401 lub 403
     end
@@ -39,14 +39,34 @@ Domyślny łańcuch wymaga uwierzytelnienia i włącza JWT. Klient wysyła nagł
 
 ## Role i claims
 
+Wstrzyknij `SecurityContext` przez konstruktor. Bean ma zakres żądania Spring
+i udostępnia niezmienny odczyt danych uwierzytelnienia.
+
 ```java
 import com.ravcube.jcube.security.SecurityContext;
+import org.springframework.stereotype.Service;
 
-List<String> roles = SecurityContext.getRoles();
-Map<String, Object> claims = SecurityContext.getClaims();
+@Service
+class AccountService {
+    private final SecurityContext securityContext;
+
+    AccountService(SecurityContext securityContext) {
+        this.securityContext = securityContext;
+    }
+
+    String currentUser() {
+        return (String) securityContext.getClaims().get("sub");
+    }
+}
 ```
 
-Filtr mapuje authorities z uwierzytelnienia JWT na role i kopiuje claims. Spring domyślnie mapuje scope na authorities z prefiksem `SCOPE_`. Kontekst jest czyszczony po obsłudze żądania. Dla pracy asynchronicznej przekaż potrzebne dane jawnie.
+`getRoles()` zwraca authorities, a `getClaims()` atrybuty tokenu. Spring domyślnie
+mapuje scope na authorities z prefiksem `SCOPE_`. Dla uwierzytelnienia bez tokenu
+`sub` zawiera nazwę użytkownika. Przy braku uwierzytelnienia obie kolekcje są puste.
+
+Spring tworzy obiekt przy pierwszym użyciu w żądaniu i usuwa go po zakończeniu
+żądania. Dane są odczytywane z uwierzytelnienia Spring Security w chwili utworzenia
+beana. Przy pracy asynchronicznej przekaż potrzebne dane jawnie.
 
 W trybie lokalnym role pochodzą z `authorities`. Dla tokenów opaque kontekst
 otrzymuje atrybuty i uprawnienia zwrócone przez introspekcję. Dla zewnętrznych
@@ -55,15 +75,9 @@ specyficzne dla wystawcy. JCube nie zakłada struktury ról danego dostawcy.
 
 ## Własne reguły
 
-Jeśli aplikacja definiuje własny `SecurityFilterChain`, domyślna konfiguracja
-wycofuje się. Skonfiguruj uwierzytelnienie i reguły dostępu, w tym dostęp do
-lokalnego `POST /auth/login`, jeśli jest włączony. Aby zachować kontekst JCube,
-dodaj `new ContextFilter()` po `BearerTokenAuthenticationFilter` przez
-`addFilterAfter`. Określ uprawnienia dla endpointów aplikacji, w tym subskrypcji
-SSE. Domyślny łańcuch jest bezstanowy i przeznaczony dla tokenów Bearer.
+Bean działa również z własnym `SecurityFilterChain`, w tym z `httpBasic` lub
+`formLogin`. Skonfiguruj uwierzytelnienie i reguły dostępu aplikacji. Domyślny
+łańcuch JWT jest bezstanowy i przeznaczony dla tokenów Bearer.
 
-Możesz również użyć zwykłego Spring Security z `httpBasic` lub `formLogin`.
-W takim łańcuchu dodaj `ContextFilter` po odpowiednim filtrze uwierzytelniania,
-np. `BasicAuthenticationFilter`. Dla uwierzytelnienia bez tokenu kontekst
-zawiera authorities i nazwę użytkownika w `sub`. Zasady sesji i CSRF ustaw
-zgodnie ze sposobem użycia aplikacji.
+Wywołuj kontekst po uwierzytelnieniu. Jeśli używasz go w filtrze, który działa
+przed uwierzytelnieniem, bean zapamięta stan anonimowy do końca żądania.

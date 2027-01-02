@@ -76,9 +76,15 @@ class LocalSecurityTest {
 
     @RestController
     static class ContextController {
+
+        private final SecurityContext securityContext;
+
+        ContextController(SecurityContext securityContext) {
+            this.securityContext = securityContext;
+        }
         @GetMapping("/context")
         String context() {
-            return SecurityContext.getRoles() + " " + SecurityContext.getClaims().get("sub");
+            return securityContext.getRoles() + " " + securityContext.getClaims().get("sub");
         }
     }
 }

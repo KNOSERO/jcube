@@ -9,5 +9,5 @@ import org.springframework.context.annotation.Import;
         "org.springframework.boot.security.autoconfigure.SecurityAutoConfiguration",
         "io.github.josipmusa.idempotency.springboot.IdempotencyAutoConfiguration"
 })
-@Import({SecurityWebConfiguration.class, IdempotencyConfiguration.class})
+@Import({SecurityContextConfiguration.class, SecurityWebConfiguration.class, IdempotencyConfiguration.class})
 class SecurityAutoConfiguration {}

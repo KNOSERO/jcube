@@ -962,3 +962,8 @@ Przewodnik Security opisuje konfigurację i punkty rozszerzeń.
 
 Skrypt Windows kopiuje statyczną stronę z kontenera obrazu docs-build.
 Zweryfikowano zadanie doc-build z Podmanem remote.
+
+## [2027-01-02] security | Kontekst żądania Spring
+
+SecurityContext jest beanem RequestScope. Aplikacje wstrzykują go przez konstruktor.
+Usunięto statyczny ThreadLocal i ContextFilter.

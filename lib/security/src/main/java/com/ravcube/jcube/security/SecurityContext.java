@@ -1,42 +1,44 @@
 package com.ravcube.jcube.security;
 
+import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import org.springframework.security.authentication.AnonymousAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.oauth2.server.resource.authentication.AbstractOAuth2TokenAuthenticationToken;
 
-public final class SecurityContext {
+public class SecurityContext {
 
-    private static final ThreadLocal<List<String>> ROLES = ThreadLocal.withInitial(List::of);
-    private static final ThreadLocal<Map<String, Object>> CLAIMS = ThreadLocal.withInitial(Map::of);
+    private final List<String> roles;
+    private final Map<String, Object> claims;
 
-    private SecurityContext() {
-    }
-
-    public static List<String> getRoles() {
-        return ROLES.get();
-    }
-
-    public static void setRoles(List<String> roles) {
-        if (roles == null || roles.isEmpty()) {
-            ROLES.set(List.of());
+    SecurityContext(Authentication authentication) {
+        if (authentication == null || !authentication.isAuthenticated()
+                || authentication instanceof AnonymousAuthenticationToken) {
+            roles = List.of();
+            claims = Map.of();
             return;
         }
-        ROLES.set(List.copyOf(roles));
-    }
 
-    public static Map<String, Object> getClaims() {
-        return CLAIMS.get();
-    }
-
-    public static void setClaims(Map<String, Object> claims) {
-        if (claims == null || claims.isEmpty()) {
-            CLAIMS.set(Map.of());
-            return;
+        roles = authentication.getAuthorities().stream()
+                .map(GrantedAuthority::getAuthority)
+                .filter(java.util.Objects::nonNull)
+                .distinct()
+                .toList();
+        if (authentication instanceof AbstractOAuth2TokenAuthenticationToken<?> token) {
+            claims = Collections.unmodifiableMap(new LinkedHashMap<>(token.getTokenAttributes()));
+        } else {
+            claims = authentication.getName() == null ? Map.of() : Map.of("sub", authentication.getName());
         }
-        CLAIMS.set(Map.copyOf(claims));
     }
 
-    public static void clear() {
-        ROLES.remove();
-        CLAIMS.remove();
+    public List<String> getRoles() {
+        return roles;
+    }
+
+    public Map<String, Object> getClaims() {
+        return claims;
     }
 }

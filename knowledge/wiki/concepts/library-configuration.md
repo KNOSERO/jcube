@@ -76,9 +76,11 @@ oraz zagnieżdżone pola.
 ## Security
 
 [Security](../../../lib/security) udostępnia po imporcie `SecurityConfiguration`
-łańcuch JWT i kontekst żądania. Adres wystawcy ustawia aplikacja przez
-`spring.security.oauth2.resourceserver.jwt.issuer-uri`. Biblioteka nie udostępnia
-endpointów logowania ani klienta dostawcy tożsamości.
+łańcuch JWT. Adres wystawcy ustawia aplikacja przez
+`spring.security.oauth2.resourceserver.jwt.issuer-uri`. `SecurityContext` jest
+beanem `@RequestScope` i odczytuje uwierzytelnienie przy pierwszym użyciu.
+Aplikacja wstrzykuje go przez konstruktor. Kontekst nie przechowuje stanu we
+własnym ThreadLocal.
 
 Lokalne logowanie można włączyć przez `ravcube.security.local.enabled`.
 [Adapter lokalny](../../../lib/security/src/main/java/com/ravcube/jcube/security/local)

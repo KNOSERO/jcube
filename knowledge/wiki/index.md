@@ -32,7 +32,7 @@ bezpośrednio na aktualnym kodzie i dokumentacji; strony o wzorcu cytują
 - [Możliwości bibliotek](concepts/library-capabilities.md) — zakres każdej
   rodziny, historię i cofanie zmian Data, nazwy API Search oraz odnośniki do przewodników.
 - [Konfiguracja bibliotek](concepts/library-configuration.md) — zachowanie Data i skanowanie Spring Boot,
-  lokalne i zewnętrzne uwierzytelnianie, idempotencja, odporność i kolizje transakcji Redis.
+  lokalne i zewnętrzne uwierzytelnianie, kontekst żądania, idempotencja, odporność i kolizje transakcji Redis.
 - [Szczegóły Event](concepts/event-reference.md) i
   [Stream](concepts/stream-reference.md) — pakiety Stream i Pub/Sub, rejestr SSE i konfiguracja Redis, definicje i trasy Kotlin, fazy transakcji i
   [przewodnik komunikacji Event](../../docs/libraries/event/communication.md).
