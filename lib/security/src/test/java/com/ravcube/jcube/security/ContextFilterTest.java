@@ -6,6 +6,8 @@ import org.junit.jupiter.api.Test;
 import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 
@@ -34,5 +36,19 @@ class ContextFilterTest {
 
         assertTrue(SecurityContext.getClaims().isEmpty());
         assertTrue(SecurityContext.getRoles().isEmpty());
+    }
+
+    @Test
+    void mapsSpringPasswordAuthentication() throws Exception {
+        SecurityContextHolder.getContext().setAuthentication(UsernamePasswordAuthenticationToken.authenticated(
+                "alice", null, java.util.List.of(new SimpleGrantedAuthority("ROLE_USER"))));
+
+        new ContextFilter().doFilter(new MockHttpServletRequest(), new MockHttpServletResponse(), (request, response) -> {
+            assertEquals(java.util.List.of("ROLE_USER"), SecurityContext.getRoles());
+            assertEquals("alice", SecurityContext.getClaims().get("sub"));
+        });
+
+        assertTrue(SecurityContext.getRoles().isEmpty());
+        assertTrue(SecurityContext.getClaims().isEmpty());
     }
 }

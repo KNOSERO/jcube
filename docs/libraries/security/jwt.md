@@ -20,7 +20,9 @@ sequenceDiagram
         S-->>C: 401 lub 403
     end
 ```
-Dodaj startery z [Security](../security.md). Spring Boot rejestruje konfigurację Security po ustawieniu wystawcy JWT lub dostarczeniu własnego `JwtDecoder`. Aplikacja potrzebuje dostępnych kluczy podpisu.
+Dodaj zależność z [Security](../security.md). Konfiguracja działa po ustawieniu
+wystawcy JWT, dostarczeniu `JwtDecoder` lub włączeniu lokalnego logowania albo
+introspekcji tokenów opaque.
 
 ## Wystawca
 
@@ -46,6 +48,22 @@ Map<String, Object> claims = SecurityContext.getClaims();
 
 Filtr mapuje authorities z uwierzytelnienia JWT na role i kopiuje claims. Spring domyślnie mapuje scope na authorities z prefiksem `SCOPE_`. Kontekst jest czyszczony po obsłudze żądania. Dla pracy asynchronicznej przekaż potrzebne dane jawnie.
 
+W trybie lokalnym role pochodzą z `authorities`. Dla tokenów opaque kontekst
+otrzymuje atrybuty i uprawnienia zwrócone przez introspekcję. Dla zewnętrznych
+JWT można dostarczyć bean `JwtAuthenticationConverter`, aby mapować claims
+specyficzne dla wystawcy. JCube nie zakłada struktury ról danego dostawcy.
+
 ## Własne reguły
 
-Jeśli aplikacja definiuje własny `SecurityFilterChain`, domyślna konfiguracja wycofuje się. Wtedy skonfiguruj uwierzytelnienie, reguły dostępu i mapowanie kontekstu we własnej integracji. Określ uprawnienia dla endpointów aplikacji, w tym subskrypcji SSE.
+Jeśli aplikacja definiuje własny `SecurityFilterChain`, domyślna konfiguracja
+wycofuje się. Skonfiguruj uwierzytelnienie i reguły dostępu, w tym dostęp do
+lokalnego `POST /auth/login`, jeśli jest włączony. Aby zachować kontekst JCube,
+dodaj `new ContextFilter()` po `BearerTokenAuthenticationFilter` przez
+`addFilterAfter`. Określ uprawnienia dla endpointów aplikacji, w tym subskrypcji
+SSE. Domyślny łańcuch jest bezstanowy i przeznaczony dla tokenów Bearer.
+
+Możesz również użyć zwykłego Spring Security z `httpBasic` lub `formLogin`.
+W takim łańcuchu dodaj `ContextFilter` po odpowiednim filtrze uwierzytelniania,
+np. `BasicAuthenticationFilter`. Dla uwierzytelnienia bez tokenu kontekst
+zawiera authorities i nazwę użytkownika w `sub`. Zasady sesji i CSRF ustaw
+zgodnie ze sposobem użycia aplikacji.

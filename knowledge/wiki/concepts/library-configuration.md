@@ -17,7 +17,8 @@ działają po dodaniu zależności. Search wymaga profilu `elasticsearch`, Pub/S
 profilu `redis`, a Stream profili `stream,redis` oraz Logger. Event wymaga
 Logger i Spring Kafka. Outbox włącza ustawienie `ravcube.event.outbox.connect.url`
 oraz zależności Data i Logger. Security w aplikacji servletowej aktywuje łańcuch
-przy konfiguracji JWT lub własnym `JwtDecoder`. Data wymaga źródła danych i
+przy konfiguracji JWT, własnym `JwtDecoder`, lokalnym logowaniu lub introspekcji
+tokenów opaque. Data wymaga źródła danych i
 klas stosu JPA, Envers, QueryDSL i Blaze. Szczegóły zależności podają przewodniki w `docs/libraries/`.
 
 ## Cache i Pub/Sub
@@ -78,6 +79,14 @@ oraz zagnieżdżone pola.
 łańcuch JWT i kontekst żądania. Adres wystawcy ustawia aplikacja przez
 `spring.security.oauth2.resourceserver.jwt.issuer-uri`. Biblioteka nie udostępnia
 endpointów logowania ani klienta dostawcy tożsamości.
+
+Lokalne logowanie można włączyć przez `ravcube.security.local.enabled`.
+[Adapter lokalny](../../../lib/security/src/main/java/com/ravcube/jcube/security/local)
+korzysta z `UserDetailsService`, `PasswordEncoder` i podpisuje JWT HS256.
+Dla zewnętrznych JWT Spring używa `JwtDecoder`. Introspekcja tokenów opaque
+jest dostępna po ustawieniu `ravcube.security.opaque.enabled`.
+[Przewodnik Security](../../../docs/libraries/security.md) opisuje konfigurację
+oraz wybór jednego trybu walidacji.
 
 ## Odporność i logowanie
 

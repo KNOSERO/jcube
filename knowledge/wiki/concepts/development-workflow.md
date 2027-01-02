@@ -55,6 +55,8 @@ skrypt PowerShell na Windows oraz Bash na pozostałych platformach. Narzędzia
 dokumentacji działają w Dockerze lub Podmanie; wynik builda trafia do
 `docs-site/build/`. Domyślny port serwera developerskiego to `3000`, można go
 zmienić przez `-PdocsPort=...`.
+Na Windows skrypt buduje obraz `docs-build` i kopiuje wynik przez `create` oraz
+`cp`, co działa także z Podmanem remote. Zobacz [skrypt](../../../scripts/docs.ps1).
 
 Wersja Mermaid jest przypięta w [package.json](../../../docs-site/package.json),
 a zależności instalowane przez `npm ci` z

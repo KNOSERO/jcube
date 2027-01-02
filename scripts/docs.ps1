@@ -174,17 +174,45 @@ function Stop-DocsContainers {
 function Invoke-StaticSiteBuild {
     param([string] $Command)
 
-    Remove-Item -LiteralPath "docs-site/build" -Recurse -Force -ErrorAction SilentlyContinue
+    $buildImage = "core-java-ravcube-docs-build:local"
     Invoke-Container $Command @(
         "build",
-        "--target",
-        "docs-export",
-        "--output",
-        "type=local,dest=docs-site/build",
-        "-f",
-        "docs-site/Dockerfile",
+        "--target", "docs-build",
+        "-t", $buildImage,
+        "-f", "docs-site/Dockerfile",
         "."
     )
+
+    $docsDirectory = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot "../docs-site")).Path
+    $outputDirectory = Join-Path $docsDirectory "build"
+    $stagingDirectory = Join-Path $docsDirectory (".build-" + [guid]::NewGuid().ToString("N"))
+    $containerId = $null
+    try {
+        $created = & $Command create $buildImage
+        if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($created)) {
+            throw "Could not create documentation export container."
+        }
+        $containerId = $created.Trim()
+        New-Item -ItemType Directory -Path $stagingDirectory | Out-Null
+        Invoke-Container $Command @("cp", "${containerId}:/workspace/docs-site/build/.", $stagingDirectory)
+
+        if ((Split-Path -Parent $outputDirectory) -ne $docsDirectory -or
+                (Split-Path -Parent $stagingDirectory) -ne $docsDirectory) {
+            throw "Invalid documentation output path."
+        }
+        if (Test-Path -LiteralPath $outputDirectory) {
+            Remove-Item -LiteralPath $outputDirectory -Recurse -Force
+        }
+        Move-Item -LiteralPath $stagingDirectory -Destination $outputDirectory
+    } finally {
+        if ($containerId) {
+            Invoke-ContainerIgnoringFailure $Command @("rm", "-f", $containerId)
+        }
+        if ((Split-Path -Parent $stagingDirectory) -eq $docsDirectory -and
+                (Test-Path -LiteralPath $stagingDirectory)) {
+            Remove-Item -LiteralPath $stagingDirectory -Recurse -Force
+        }
+    }
 }
 
 function Invoke-DocsDev {

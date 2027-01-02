@@ -951,3 +951,14 @@ Przykład relacji Purchase i PurchaseLine korzysta z SoftVersionedEntity, Entity
 ## [2026-12-29] biblioteki | Usunięcie Eureki
 
 Usunięto bibliotekę Eureka, moduł testowy, przewodniki i zależności konsumentów weryfikacyjnych.
+
+## [2026-12-31] security | Wybór sposobu uwierzytelniania
+
+Dodano opcjonalne lokalne logowanie Spring Security z JWT oraz konfigurację
+introspekcji tokenów opaque. Zewnętrzne JWT nadal korzystają z JwtDecoder.
+Przewodnik Security opisuje konfigurację i punkty rozszerzeń.
+
+## [2027-01-02] dokumentacja | Eksport przez Podman remote
+
+Skrypt Windows kopiuje statyczną stronę z kontenera obrazu docs-build.
+Zweryfikowano zadanie doc-build z Podmanem remote.

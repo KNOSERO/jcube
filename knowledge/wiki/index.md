@@ -32,7 +32,7 @@ bezpośrednio na aktualnym kodzie i dokumentacji; strony o wzorcu cytują
 - [Możliwości bibliotek](concepts/library-capabilities.md) — zakres każdej
   rodziny, historię i cofanie zmian Data, nazwy API Search oraz odnośniki do przewodników.
 - [Konfiguracja bibliotek](concepts/library-configuration.md) — zachowanie Data i skanowanie Spring Boot,
-  ustawienia JWT, idempotencji, odporności i kolizje transakcji Redis.
+  lokalne i zewnętrzne uwierzytelnianie, idempotencja, odporność i kolizje transakcji Redis.
 - [Szczegóły Event](concepts/event-reference.md) i
   [Stream](concepts/stream-reference.md) — pakiety Stream i Pub/Sub, rejestr SSE i konfiguracja Redis, definicje i trasy Kotlin, fazy transakcji i
   [przewodnik komunikacji Event](../../docs/libraries/event/communication.md).
@@ -47,7 +47,7 @@ bezpośrednio na aktualnym kodzie i dokumentacji; strony o wzorcu cytują
 - [Testowanie i test-support](concepts/testing-strategy.md) — granice i
   równoległość testów, typy Java, serwisy Data, Testcontainers i moduły `test:*`.
 - [Rozwój i dokumentacja](concepts/development-workflow.md) — języki, Gradle,
-  tagowanie po scaleniu do i z gałęzi release,
+  budowanie dokumentacji przez Podman remote, tagowanie po scaleniu do i z gałęzi release,
   limity workerów, wydania Latest i Pre-release oraz domena dokumentacji,
   GitHub Packages i Maven Central.
 - [BOM i zgodność ze Springiem](concepts/spring-compatibility.md) — publikacja
